@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.learnandquiz.mapper.QuizMapper">
+
+    <resultMap id="QuizResultMap" type="com.example.learnandquiz.entity.Quiz">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="description" column="description"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <select id="selectQuizById" resultMap="QuizResultMap">
+        SELECT * FROM quizzes WHERE id = #{id}
+    </select>
+
+    <select id="selectAllQuizzes" resultMap="QuizResultMap">
+        SELECT * FROM quizzes
+    </select>
+
+    <insert id="insertQuiz" parameterType="com.example.learnandquiz.entity.Quiz">
+        INSERT INTO quizzes (title, description, status)
+        VALUES (#{title}, #{description}, #{status})
+    </insert>
+
+    <update id="updateQuiz" parameterType="com.example.learnandquiz.entity.Quiz">
+        UPDATE quizzes
+        SET title = #{title}, description = #{description}, status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteQuiz" parameterType="long">
+        DELETE FROM quizzes WHERE id = #{id}
+    </delete>
+
+</mapper>
+

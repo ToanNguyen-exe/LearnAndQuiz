@@ -1,0 +1,117 @@
+package com.example.learnandquiz.service.impl;
+
+import com.example.learnandquiz.dto.UserDTO;
+import com.example.learnandquiz.entity.User;          // ← THÊM DÒNG NÀY
+import com.example.learnandquiz.repository.UserRepository;
+import com.example.learnandquiz.service.UserService;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.*;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Collections;
+import java.util.List;
+@Service
+@Transactional
+public class UserServiceImpl implements UserService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        System.out.println("=== ĐANG TÌM USER: " + username + " ===");
+
+        com.example.learnandquiz.entity.User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> {
+                    System.out.println("=== KHÔNG TÌM THẤY USER: " + username + " ===");
+                    return new UsernameNotFoundException("Không tìm thấy: " + username);
+                });
+
+        System.out.println("=== TÌM THẤY USER: " + user.getUsername() + " ===");
+        System.out.println("=== IS_ACTIVE: " + user.getIsActive() + " ===");
+        System.out.println("=== ROLE: " + user.getRole() + " ===");
+        System.out.println("=== PASSWORD_HASH: " + user.getPasswordHash() + " ===");
+
+        if (!user.getIsActive()) {
+            throw new UsernameNotFoundException("Tài khoản đã bị vô hiệu hóa");
+        }
+
+        String roleName = "ROLE_" + user.getRole().name().toUpperCase();
+        System.out.println("=== ROLE_NAME: " + roleName + " ===");
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getUsername(),
+                user.getPasswordHash(),
+                Collections.singletonList(new SimpleGrantedAuthority(roleName))
+        );
+    }
+
+    @Override
+    public com.example.learnandquiz.entity.User register(UserDTO dto) {
+        if (existsByUsername(dto.getUsername())) {
+            throw new IllegalArgumentException("Tên đăng nhập đã tồn tại");
+        }
+        if (existsByEmail(dto.getEmail())) {
+            throw new IllegalArgumentException("Email đã được sử dụng");
+        }
+
+        User user = User.builder()
+                .username(dto.getUsername())
+                .passwordHash(passwordEncoder.encode(dto.getPassword()))
+                .email(dto.getEmail())
+                .fullName(dto.getFullName())
+                .role(User.Role.user)
+                .isActive(true)
+                .build();
+
+        return userRepository.save(user);
+    }
+
+    @Override
+    public com.example.learnandquiz.entity.User findByUsername(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Không tìm thấy: " + username));
+    }
+
+    @Override
+    public User findById(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new UsernameNotFoundException("Không tìm thấy user: " + userId));
+    }
+
+    @Override
+    public List<com.example.learnandquiz.entity.User> findAll() {
+        return userRepository.findAll();
+    }
+
+    @Override
+    public void toggleActive(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy user"));
+        user.setIsActive(!user.getIsActive());
+        userRepository.save(user);
+    }
+
+    @Override
+    public void deleteUser(Long userId) {
+        userRepository.deleteById(userId);
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return userRepository.existsByUsername(username);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return userRepository.existsByEmail(email);
+    }
+
+}

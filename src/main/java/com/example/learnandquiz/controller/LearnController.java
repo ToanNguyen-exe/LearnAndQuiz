@@ -1,0 +1,71 @@
+ package com.example.learnandquiz.controller;
+
+import com.example.learnandquiz.entity.Category;
+import com.example.learnandquiz.entity.Material;
+import com.example.learnandquiz.entity.User;
+import com.example.learnandquiz.repository.CategoryRepository;
+import com.example.learnandquiz.service.MaterialService;
+import com.example.learnandquiz.service.UserService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
+
+@Controller
+@RequestMapping("/learn")
+public class LearnController {
+
+    private final CategoryRepository categoryRepository;
+    private final MaterialService materialService;
+    private final UserService userService;
+
+    public LearnController(CategoryRepository categoryRepository, MaterialService materialService, UserService userService) {
+        this.categoryRepository = categoryRepository;
+        this.materialService = materialService;
+        this.userService = userService;
+    }
+
+    @GetMapping
+    public String learnHome(@RequestParam(required = false) String search, Model model) {
+        List<Category> categories = categoryRepository.findAll();
+        model.addAttribute("categories", categories);
+        model.addAttribute("search", search);
+        return "learn/learn-index";
+    }
+
+    @GetMapping("/category/{categoryId}")
+    public String categoryMaterials(@PathVariable Long categoryId,
+                                    @RequestParam(required = false) String search,
+                                    @AuthenticationPrincipal UserDetails userDetails,
+                                    Model model) {
+        User currentUser = userService.findByUsername(userDetails.getUsername());
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy category"));
+        List<Material> materials = materialService.searchVisibleInCategory(categoryId, search, currentUser.getId());
+        model.addAttribute("category", category);
+        model.addAttribute("materials", materials);
+        model.addAttribute("search", search);
+        return "learn/learn-category";
+    }
+
+    @GetMapping("/material/{id}")
+    public String viewMaterial(@PathVariable Long id,
+                               @AuthenticationPrincipal UserDetails userDetails,
+                               Model model,
+                               RedirectAttributes ra) {
+        User currentUser = userService.findByUsername(userDetails.getUsername());
+        Material material = materialService.findById(id);
+        if (materialService.isLockedForUser(id, currentUser.getId())) {
+            ra.addFlashAttribute("error", "Bạn không có quyền truy cập bài học này.");
+            return "redirect:/learn/category/" + material.getCategory().getId();
+        }
+        List<Material> siblings = materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId());
+        model.addAttribute("material", material);
+        model.addAttribute("siblings", siblings);
+        return "learn/learn-view";
+    }
+}

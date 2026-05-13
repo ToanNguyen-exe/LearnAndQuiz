@@ -1,0 +1,486 @@
+06-May-2026 14:25:37.747 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:25:37.751 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:25:37.752 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:25:37.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=54383:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:25:37.764 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:25:37.771 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:25:37.937 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:25:37.965 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [390] milliseconds
+06-May-2026 14:25:38.025 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:25:38.026 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:25:38.039 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml]
+06-May-2026 14:25:38.372 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml] has finished in [333] ms
+06-May-2026 14:25:38.376 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:25:38.422 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [457] milliseconds
+06-May-2026 14:26:13.861 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:26:14.028 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:26:14.036 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:26:14.039 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:26:15.050 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:26:15.056 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:26:15.056 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:26:15.056 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:26:15.056 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:26:15.056 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:26:15.057 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:26:15.057 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:26:15.057 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:26:15.057 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:26:15.057 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:26:15.064 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:26:15.064 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:26:15.066 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=58734:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:26:15.067 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:26:15.074 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:26:15.262 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:26:15.284 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [394] milliseconds
+06-May-2026 14:26:15.345 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:26:15.345 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:26:15.363 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\learnAndQuiz.xml]
+06-May-2026 14:26:15.737 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\learnAndQuiz.xml] has finished in [372] ms
+06-May-2026 14:26:15.740 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:26:15.788 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [503] milliseconds
+06-May-2026 14:27:00.585 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:27:00.748 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:27:00.753 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:27:00.756 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:27:01.778 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:27:01.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:27:01.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:27:01.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:27:01.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:27:01.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:27:01.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:27:01.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:27:01.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:27:01.784 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:27:01.784 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:27:01.793 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:27:01.793 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:27:01.793 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:27:01.793 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:27:01.793 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:27:01.793 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:27:01.793 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:27:01.793 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:27:01.794 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:27:01.794 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:27:01.794 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=63670:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:27:01.794 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:27:01.804 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:27:02.000 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:27:02.026 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [419] milliseconds
+06-May-2026 14:27:02.091 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:27:02.091 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:27:02.103 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\learnAndQuiz.xml]
+06-May-2026 14:27:02.471 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\learnAndQuiz.xml] has finished in [368] ms
+06-May-2026 14:27:02.476 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:27:02.524 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [497] milliseconds
+06-May-2026 14:27:55.523 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:27:55.677 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:27:55.685 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:27:55.688 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:28:34.760 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:28:34.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:28:34.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:28:34.763 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:28:34.764 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:28:34.764 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:28:34.764 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:28:34.764 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:28:34.764 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:28:34.764 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:28:34.764 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:28:34.771 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=65039:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:28:34.772 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:28:34.780 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:28:34.952 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:28:34.978 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [376] milliseconds
+06-May-2026 14:28:35.042 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:28:35.042 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:28:35.056 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml]
+06-May-2026 14:28:35.411 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml] has finished in [354] ms
+06-May-2026 14:28:35.416 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:28:35.465 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [487] milliseconds
+06-May-2026 14:28:55.001 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:28:55.167 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:28:55.174 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:28:55.177 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:28:56.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:28:56.164 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:28:56.164 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:28:56.165 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:28:56.165 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:28:56.165 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:28:56.165 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:28:56.165 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:28:56.165 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:28:56.165 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:28:56.165 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:28:56.172 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:28:56.172 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:28:56.172 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:28:56.172 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:28:56.173 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:28:56.173 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:28:56.173 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:28:56.173 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:28:56.173 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:28:56.173 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:28:56.173 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=51036:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:28:56.173 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:28:56.181 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:28:56.362 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:28:56.383 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [375] milliseconds
+06-May-2026 14:28:56.451 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:28:56.451 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:28:56.466 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml]
+06-May-2026 14:28:56.832 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml] has finished in [366] ms
+06-May-2026 14:28:56.837 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:28:56.887 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [505] milliseconds
+06-May-2026 14:34:27.140 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:34:27.305 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:34:27.311 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:34:27.314 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:34:29.877 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:34:29.880 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:34:29.880 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:34:29.880 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:34:29.880 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:34:29.880 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:34:29.881 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:34:29.881 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:34:29.881 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:34:29.881 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:34:29.881 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:34:29.888 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:34:29.889 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:34:29.889 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=53554:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:34:29.889 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:34:29.896 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:34:30.080 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:34:30.107 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [381] milliseconds
+06-May-2026 14:34:30.162 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:34:30.162 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:34:30.175 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml]
+06-May-2026 14:34:31.469 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+06-May-2026 14:34:32.613 WARNING [main] org.glassfish.jersey.message.internal.MessagingBinders$EnabledProvidersBinder.bindToBinder A class jakarta.activation.DataSource for a default provider MessageBodyWriter<jakarta.activation.DataSource> was not found. The provider is not available.
+06-May-2026 14:34:32.689 WARNING [main] org.glassfish.jersey.server.wadl.WadlFeature.configure JAX-B API not found . WADL feature is disabled.
+06-May-2026 14:34:33.328 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml] has finished in [3,153] ms
+06-May-2026 14:34:33.332 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:34:33.377 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [3269] milliseconds
+06-May-2026 14:35:37.939 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:35:38.106 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:35:38.124 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:35:38.137 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:35:39.092 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:35:39.096 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:35:39.096 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:35:39.096 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:35:39.096 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:35:39.096 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:35:39.096 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:35:39.096 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:35:39.096 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:35:39.097 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:35:39.097 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:35:39.103 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:35:39.103 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:35:39.103 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:35:39.103 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:35:39.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:35:39.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:35:39.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:35:39.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:35:39.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:35:39.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:35:39.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=65302:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:35:39.104 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:35:39.112 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:35:39.280 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:35:39.295 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [360] milliseconds
+06-May-2026 14:35:39.352 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:35:39.352 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:35:39.363 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml]
+06-May-2026 14:35:40.678 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+06-May-2026 14:35:41.847 WARNING [main] org.glassfish.jersey.message.internal.MessagingBinders$EnabledProvidersBinder.bindToBinder A class jakarta.activation.DataSource for a default provider MessageBodyWriter<jakarta.activation.DataSource> was not found. The provider is not available.
+06-May-2026 14:35:41.910 WARNING [main] org.glassfish.jersey.server.wadl.WadlFeature.configure JAX-B API not found . WADL feature is disabled.
+06-May-2026 14:35:42.553 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml] has finished in [3,189] ms
+06-May-2026 14:35:42.556 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:35:42.601 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [3304] milliseconds
+06-May-2026 14:43:58.967 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:43:59.141 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:43:59.158 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:43:59.178 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:44:00.261 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:44:00.264 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:44:00.265 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:44:00.265 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:44:00.265 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:44:00.265 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:44:00.265 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:44:00.265 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:44:00.265 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:44:00.265 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:44:00.266 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:44:00.272 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:44:00.272 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:44:00.272 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=61872:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:44:00.274 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:44:00.281 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:44:00.467 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:44:00.490 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [380] milliseconds
+06-May-2026 14:44:00.545 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:44:00.545 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:44:00.558 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml]
+06-May-2026 14:44:00.931 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml] has finished in [374] ms
+06-May-2026 14:44:00.936 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:44:00.992 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [502] milliseconds
+06-May-2026 14:44:44.580 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:44:44.753 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:44:44.760 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:44:44.763 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:44:45.768 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:44:45.773 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:44:45.774 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:44:45.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:44:45.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:44:45.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=49385:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:44:45.783 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:44:45.790 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:44:45.971 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:44:46.002 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [412] milliseconds
+06-May-2026 14:44:46.061 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:44:46.061 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:44:46.076 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\hello-world.xml]
+06-May-2026 14:44:46.487 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\hello-world.xml] has finished in [410] ms
+06-May-2026 14:44:46.491 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:44:46.538 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [535] milliseconds
+06-May-2026 14:48:06.118 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:48:06.282 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:48:06.290 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:48:06.292 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:50:46.710 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:50:46.713 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:50:46.713 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:50:46.713 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:50:46.714 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:50:46.714 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:50:46.714 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:50:46.714 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:50:46.714 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:50:46.714 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:50:46.714 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:50:46.722 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:50:46.722 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:50:46.722 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=54410:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:50:46.723 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:50:46.732 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:50:46.963 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:50:46.987 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [438] milliseconds
+06-May-2026 14:50:47.040 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:50:47.041 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:50:47.052 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\hello-world.xml]
+06-May-2026 14:50:48.199 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+06-May-2026 14:50:49.101 WARNING [main] org.glassfish.jersey.message.internal.MessagingBinders$EnabledProvidersBinder.bindToBinder A class jakarta.activation.DataSource for a default provider MessageBodyWriter<jakarta.activation.DataSource> was not found. The provider is not available.
+06-May-2026 14:50:49.154 WARNING [main] org.glassfish.jersey.server.wadl.WadlFeature.configure JAX-B API not found . WADL feature is disabled.
+06-May-2026 14:50:49.674 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\hello-world.xml] has finished in [2,621] ms
+06-May-2026 14:50:49.678 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:50:49.722 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [2733] milliseconds
+06-May-2026 14:51:20.987 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:51:21.153 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:51:21.169 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:51:21.186 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:52:07.636 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:52:07.641 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:52:07.649 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=60348:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:52:07.650 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:52:07.656 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:52:07.826 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:52:07.843 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [359] milliseconds
+06-May-2026 14:52:07.896 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:52:07.896 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:52:07.909 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml]
+06-May-2026 14:52:09.087 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+06-May-2026 14:52:10.024 WARNING [main] org.glassfish.jersey.message.internal.MessagingBinders$EnabledProvidersBinder.bindToBinder A class jakarta.activation.DataSource for a default provider MessageBodyWriter<jakarta.activation.DataSource> was not found. The provider is not available.
+06-May-2026 14:52:10.071 WARNING [main] org.glassfish.jersey.server.wadl.WadlFeature.configure JAX-B API not found . WADL feature is disabled.
+06-May-2026 14:52:10.572 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\ROOT.xml] has finished in [2,662] ms
+06-May-2026 14:52:10.575 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:52:10.620 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [2777] milliseconds
+06-May-2026 14:52:30.193 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:52:30.367 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:52:30.383 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:52:30.400 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:52:31.466 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:52:31.473 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:52:31.473 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:52:31.473 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:52:31.473 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:52:31.473 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:52:31.473 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:52:31.473 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:52:31.473 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:52:31.474 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:52:31.474 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:52:31.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:52:31.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:52:31.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:52:31.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:52:31.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:52:31.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:52:31.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:52:31.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:52:31.484 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:52:31.484 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:52:31.484 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=59303:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:52:31.484 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:52:31.492 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:52:31.718 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:52:31.743 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [470] milliseconds
+06-May-2026 14:52:31.794 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:52:31.794 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:52:31.807 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\hello-world.xml]
+06-May-2026 14:52:32.885 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+06-May-2026 14:52:33.820 WARNING [main] org.glassfish.jersey.message.internal.MessagingBinders$EnabledProvidersBinder.bindToBinder A class jakarta.activation.DataSource for a default provider MessageBodyWriter<jakarta.activation.DataSource> was not found. The provider is not available.
+06-May-2026 14:52:33.866 WARNING [main] org.glassfish.jersey.server.wadl.WadlFeature.configure JAX-B API not found . WADL feature is disabled.
+06-May-2026 14:52:34.361 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\hello-world.xml] has finished in [2,554] ms
+06-May-2026 14:52:34.364 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:52:34.406 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [2663] milliseconds
+06-May-2026 14:53:44.763 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:53:44.924 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:53:44.940 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:53:44.962 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:53:45.989 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.20
+06-May-2026 14:53:45.995 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 16 2026 17:09:18 UTC
+06-May-2026 14:53:45.995 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.20.0
+06-May-2026 14:53:45.995 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+06-May-2026 14:53:45.995 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+06-May-2026 14:53:45.995 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+06-May-2026 14:53:45.997 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Users\LEGION\.jdks\ms-17.0.19-1
+06-May-2026 14:53:45.997 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.19+10-LTS
+06-May-2026 14:53:45.997 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Microsoft
+06-May-2026 14:53:45.997 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:53:45.997 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:53:46.006 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+06-May-2026 14:53:46.006 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+06-May-2026 14:53:46.006 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+06-May-2026 14:53:46.006 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+06-May-2026 14:53:46.006 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+06-May-2026 14:53:46.006 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=C:\Users\LEGION\Downloads\apache-tomcat-11.0.20
+06-May-2026 14:53:46.007 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz
+06-May-2026 14:53:46.007 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\temp
+06-May-2026 14:53:46.007 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\logging.properties
+06-May-2026 14:53:46.007 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+06-May-2026 14:53:46.007 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\lib\idea_rt.jar=53194:C:\Program Files\JetBrains\IntelliJ IDEA 2023.2\bin
+06-May-2026 14:53:46.007 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=UTF-8
+06-May-2026 14:53:46.016 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [C:\Users\LEGION\.jdks\ms-17.0.19-1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\LEGION\AppData\Local\Programs\Python\Python313\;C:\Users\LEGION\AppData\Local\Programs\Python\Launcher\;C:\Users\LEGION\AppData\Local\Microsoft\WindowsApps;C:\Users\LEGION\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LEGION\AppData\Roaming\npm;C:\Users\LEGION\AppData\Local\Python\bin;C:\Users\LEGION\.bun\bin;C:\Users\LEGION\.bun\bin;;C:\Users\LEGION\.bun\bin;.]
+06-May-2026 14:53:46.225 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:53:46.256 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [448] milliseconds
+06-May-2026 14:53:46.315 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+06-May-2026 14:53:46.315 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.20]
+06-May-2026 14:53:46.326 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\learnAndQuiz.xml]
+06-May-2026 14:53:47.400 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+06-May-2026 14:53:48.272 WARNING [main] org.glassfish.jersey.message.internal.MessagingBinders$EnabledProvidersBinder.bindToBinder A class jakarta.activation.DataSource for a default provider MessageBodyWriter<jakarta.activation.DataSource> was not found. The provider is not available.
+06-May-2026 14:53:48.325 WARNING [main] org.glassfish.jersey.server.wadl.WadlFeature.configure JAX-B API not found . WADL feature is disabled.
+06-May-2026 14:53:48.821 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\Users\LEGION\IdeaProjects\build.gradle\learnAndQuiz\conf\Catalina\localhost\learnAndQuiz.xml] has finished in [2,493] ms
+06-May-2026 14:53:48.824 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:53:48.869 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [2612] milliseconds
+06-May-2026 14:55:59.985 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:56:00.154 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+06-May-2026 14:56:00.169 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+06-May-2026 14:56:00.180 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
