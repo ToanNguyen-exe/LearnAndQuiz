@@ -445,7 +445,7 @@
         <aside class="reader-sidebar" aria-label="Danh sách bài đọc">
             <div class="sidebar-header">
                 <h3>${material.category.name}</h3>
-                <p>${siblings.size()} bài trong chuyên mục</p>
+                <p>${siblings.size()} bài học</p>
             </div>
             <div class="sidebar-list">
                 <c:forEach var="sib" items="${siblings}" varStatus="st">
@@ -465,7 +465,7 @@
 
             <article class="reader-card">
                 <div class="reader-card-header">
-                    <div class="article-kicker">${material.category.name}</div>
+                    <div class="article-kicker">Bài học · ${material.category.name}</div>
                     <h1 class="article-title">${material.title}</h1>
                     <c:if test="${not empty material.description}">
                         <p class="article-desc">${material.description}</p>

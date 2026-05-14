@@ -526,14 +526,15 @@ body {
 
 /* ===== LEARN LAYOUT ===== */
 .learn-layout {
-    display: flex;
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
     gap: 1.5rem;
     align-items: flex-start;
 }
 
 /* ===== LESSON SIDEBAR ===== */
 .lesson-sidebar {
-    width: 300px;
+    width: var(--sidebar-w);
     flex-shrink: 0;
     background: var(--card-bg);
     border: 1px solid var(--border);

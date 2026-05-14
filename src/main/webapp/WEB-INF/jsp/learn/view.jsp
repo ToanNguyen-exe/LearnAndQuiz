@@ -9,54 +9,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
-    <style>
-        .code-block { background:#f6f8fa;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:1.5rem; }
-        .code-block-header { display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1rem;background:#f1f3f4;border-bottom:1px solid var(--border); }
-        .code-block-title { font-size:0.775rem;font-weight:700;color:var(--text-muted); }
-        .copy-btn { font-size:0.75rem;padding:0.25rem 0.65rem;border-radius:6px;border:1px solid var(--border);background:white;cursor:pointer;font-family:inherit;transition:all 0.15s; }
-        .copy-btn:hover { background:var(--primary);color:white;border-color:var(--primary); }
-        pre { margin:0!important;border-radius:0!important; }
-        pre code { font-family:'JetBrains Mono',monospace!important;font-size:0.825rem!important; }
-        @media(prefers-color-scheme:dark){.code-block{background:#1e1e1e;border-color:#333}.code-block-header{background:#252525;border-color:#333}}
-    </style>
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
 
-<div class="container">
-    <div class="breadcrumb">
-        <a href="/user/dashboard">Dashboard</a><span class="breadcrumb-sep">›</span>
-        <a href="/learn">Tài liệu</a><span class="breadcrumb-sep">›</span>
-        <a href="/learn/category/${material.category.id}">${material.category.name}</a><span class="breadcrumb-sep">›</span>
+<div class="reader-shell">
+    <nav class="breadcrumb" aria-label="Điều hướng">
+        <a href="/user/dashboard">Dashboard</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="/learn">Tài liệu</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="/learn/category/${material.category.id}">${material.category.name}</a>
+        <span class="breadcrumb-sep">›</span>
         <span>${material.title}</span>
-    </div>
+    </nav>
 
-    <div class="learn-layout">
-        <%-- SIDEBAR --%>
-        <div class="lesson-sidebar">
-            <div class="lesson-sidebar-header">
+    <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Danh sách bài học">
+            <div class="sidebar-header">
                 <h3>${material.category.name}</h3>
                 <p>${siblings.size()} bài học</p>
             </div>
-            <div class="lesson-sidebar-list">
+            <div class="sidebar-list">
                 <c:forEach var="sib" items="${siblings}" varStatus="st">
                     <a href="/learn/material/${sib.id}"
-                       class="lesson-sidebar-item ${sib.id == material.id ? 'active' : ''}">
-                        <span class="lesson-num">${st.index + 1}</span>
-                        <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${sib.title}</span>
-                        <span class="lesson-type-icon">
-                            <c:choose>
-                                <c:when test="${sib.type == 'pdf'}">📄</c:when>
-                                <c:when test="${sib.type == 'video'}">🎬</c:when>
-                                <c:otherwise>🔗</c:otherwise>
-                            </c:choose>
-                        </span>
+                       class="sidebar-item ${sib.id == material.id ? 'active' : ''}">
+                        <span class="item-num">${st.index + 1}</span>
+                        <span class="item-title">${sib.title}</span>
+                        <span class="item-check" aria-hidden="true">✓</span>
                     </a>
                 </c:forEach>
             </div>
-        </div>
+        </aside>
 
-        <div class="content-area">
+        <main class="reader-main">
             <div class="content-card">
                 <div class="content-card-header">
                     <div>
@@ -127,7 +113,7 @@
                     <c:otherwise><a href="/learn/category/${material.category.id}" class="btn btn-success">✅ Hoàn thành chủ đề</a></c:otherwise>
                 </c:choose>
             </div>
-        </div>
+        </main>
     </div>
 </div>
 
