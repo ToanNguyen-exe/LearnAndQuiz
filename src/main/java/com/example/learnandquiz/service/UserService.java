@@ -15,4 +15,7 @@ public interface UserService extends UserDetailsService {
     void deleteUser(Long userId);
     boolean existsByUsername(String username);
     boolean existsByEmail(String email);
+    String createPasswordResetToken(String email);
+    User validatePasswordResetToken(String token);
+    void resetPassword(String token, String newPassword);
 }

@@ -31,10 +31,14 @@
                     <img src="${question.imageUrl}" alt="Question image" class="question-image"/>
                 </c:if>
 
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.75rem;font-weight:600">
+                    ${question.questionType == 'single' ? 'Chọn 1 đáp án' : 'Chọn một hoặc nhiều đáp án'}
+                </div>
+
                 <div class="options-list">
                     <c:forEach var="option" items="${question.options}">
-                        <label class="option-label option-label-checkbox">
-                            <input type="checkbox" name="answer_${question.id}" value="${option.id}">
+                        <label class="option-label ${question.questionType == 'single' ? '' : 'option-label-checkbox'}">
+                            <input type="${question.questionType == 'single' ? 'radio' : 'checkbox'}" name="answer_${question.id}" value="${option.id}">
                             <span class="option-content">${option.content}</span>
                         </label>
                     </c:forEach>

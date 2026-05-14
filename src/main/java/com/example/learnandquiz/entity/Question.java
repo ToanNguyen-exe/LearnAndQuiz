@@ -32,7 +32,16 @@ public class Question {
     @Builder.Default
     private Integer points = 1;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "question_type", nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'multiple'")
+    @Builder.Default
+    private QuestionType questionType = QuestionType.multiple;
+
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @OrderBy("sortOrder ASC")
     private List<QuestionOption> options;
+
+    public enum QuestionType {
+        single, multiple
+    }
 }

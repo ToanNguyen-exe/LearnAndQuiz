@@ -36,6 +36,7 @@
             <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
         </form>
 
+        <p class="auth-link"><a href="/auth/forgot-password">Quên mật khẩu?</a></p>
         <p class="auth-link">Chưa có tài khoản? <a href="/auth/register">Đăng ký ngay</a></p>
     </div>
 </div>

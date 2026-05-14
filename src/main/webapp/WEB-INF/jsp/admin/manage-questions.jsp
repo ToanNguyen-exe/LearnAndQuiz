@@ -27,6 +27,7 @@
         </div>
     </div>
     <c:if test="${not empty success}"><div class="alert alert-success">${success}</div></c:if>
+    <c:if test="${not empty error}"><div class="alert alert-error">${error}</div></c:if>
 
     <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:flex-start;margin-top:1rem">
         <!-- DANH SÁCH CÂU HỎI -->
@@ -65,6 +66,9 @@
                                     </form>
                                 </div>
                                 <p style="font-weight:600;font-size:0.92rem;margin-bottom:0.8rem;line-height:1.5;color:var(--text)">
+                                    <span style="display:inline-flex;align-items:center;margin-right:0.45rem;background:${q.questionType == 'single' ? '#eff6ff' : '#f5f3ff'};color:${q.questionType == 'single' ? '#2563eb' : '#7c3aed'};font-size:0.65rem;font-weight:800;padding:0.15rem 0.5rem;border-radius:999px">
+                                        ${q.questionType == 'single' ? 'Chọn 1' : 'Chọn nhiều'}
+                                    </span>
                                     ${q.questionText}
                                     <c:if test="${not empty q.imageUrl}">
                                         <br><img src="${q.imageUrl}" style="max-width:200px;border-radius:9px;border:1px solid var(--border);margin-top:0.5rem">
@@ -87,7 +91,6 @@
             </c:choose>
         </div>
 
-        <!-- THÊM CÂU HỎI MỚI -->
         <div>
             <div class="section-header"><h2>Thêm câu hỏi mới</h2></div>
             <div class="card card-quiz" style="padding:1.5rem">
@@ -110,20 +113,37 @@
                         </div>
                     </div>
 
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
+                        <div>
+                            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)">
+                                <span style="color:var(--danger)">*</span> Loại câu hỏi
+                            </label>
+                            <select name="questionType" id="questionType" class="form-control" style="font-size:0.9rem">
+                                <option value="multiple">Chọn nhiều đáp án</option>
+                                <option value="single">Chọn 1 đáp án</option>
+                            </select>
+                        </div>
+                        <div style="display:flex;align-items:flex-end">
+                            <p id="questionTypeHint" style="font-size:0.75rem;color:var(--text-muted);margin:0;line-height:1.5">
+                                Câu này cho phép chọn một hoặc nhiều đáp án đúng.
+                            </p>
+                        </div>
+                    </div>
+
                     <div>
                         <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.6rem;color:var(--text)">
-                            <span style="color:var(--danger)">*</span> Đáp án (chọn một hoặc nhiều đáp án đúng)
+                            <span style="color:var(--danger)">*</span> Đáp án đúng
                         </label>
                         <c:forEach begin="1" end="4" var="i">
                             <div style="display:flex;align-items:center;gap:0.7rem;padding:0.6rem 0;transition:all 0.15s" class="option-input-wrapper">
-                                <input type="checkbox" name="correctOption" value="${i}" class="correct-radio" style="width:18px;height:18px;accent-color:var(--success)">
+                                <input type="checkbox" name="correctOption" value="${i}" class="correct-option-input" style="width:18px;height:18px;accent-color:var(--success)">
                                 <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:6px;background:var(--bg-alt);color:var(--text-muted);font-size:0.75rem;font-weight:700">A${i}</span>
                                 <input type="text" name="optionContent" class="form-control"
                                        placeholder="Nội dung đáp án..." required>
                             </div>
                         </c:forEach>
-                        <p style="font-size:0.7rem;color:var(--text-muted);margin-top:0.4rem;margin-left:38px">
-                            ℹ️ Tick vào ô cạnh đáp án để đánh dấu đúng, tối đa 3 đáp án
+                        <p id="correctOptionHint" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.4rem;margin-left:38px">
+                            Tick vào ô cạnh đáp án để đánh dấu đúng.
                         </p>
                     </div>
 
@@ -138,6 +158,55 @@
         </div>
     </div>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const typeSelect = document.getElementById('questionType');
+        const typeHint = document.getElementById('questionTypeHint');
+        const correctInputs = document.querySelectorAll('.correct-option-input');
+        const correctHint = document.getElementById('correctOptionHint');
+        const form = typeSelect.closest('form');
+
+        function updateInputs() {
+            const isSingle = typeSelect.value === 'single';
+            if (isSingle) {
+                typeHint.textContent = 'Người dùng chỉ được chọn duy nhất 1 đáp án đúng.';
+                correctHint.textContent = 'Chọn 1 đáp án đúng duy nhất.';
+                let firstFound = false;
+                correctInputs.forEach(function(input) {
+                    if (input.checked) {
+                        if (!firstFound) firstFound = true;
+                        else input.checked = false;
+                    }
+                });
+            } else {
+                typeHint.textContent = 'Người dùng có thể chọn một hoặc nhiều đáp án đúng.';
+                correctHint.textContent = 'Tick vào các ô cạnh đáp án đúng.';
+            }
+        }
+
+        typeSelect.addEventListener('change', updateInputs);
+        correctInputs.forEach(function(input) {
+            input.addEventListener('change', function() {
+                if (typeSelect.value === 'single' && this.checked) {
+                    correctInputs.forEach(function(other) {
+                        if (other !== input) other.checked = false;
+                    });
+                }
+            });
+        });
+
+        form.addEventListener('submit', function(e) {
+            const checkedCount = Array.from(correctInputs).filter(function(input) { return input.checked; }).length;
+            if (typeSelect.value === 'single' && checkedCount !== 1) {
+                alert('Vui lòng chọn đúng 1 đáp án đúng cho loại câu hỏi này.');
+                e.preventDefault();
+            } else if (typeSelect.value === 'multiple' && checkedCount < 1) {
+                alert('Vui lòng chọn ít nhất 1 đáp án đúng.');
+                e.preventDefault();
+            }
+        });
+    });
+</script>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>
 </body>
 </html>

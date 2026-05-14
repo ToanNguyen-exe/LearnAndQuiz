@@ -10,8 +10,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 @Service
 @Transactional
 public class UserServiceImpl implements UserService {
@@ -112,6 +114,38 @@ public class UserServiceImpl implements UserService {
     @Override
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
+    }
+
+    @Override
+    public String createPasswordResetToken(String email) {
+        return userRepository.findByEmail(email)
+                .map(user -> {
+                    String token = UUID.randomUUID().toString();
+                    user.setResetToken(token);
+                    user.setResetTokenExpiry(LocalDateTime.now().plusMinutes(30));
+                    userRepository.save(user);
+                    return "/auth/reset-password?token=" + token;
+                })
+                .orElse(null);
+    }
+
+    @Override
+    public User validatePasswordResetToken(String token) {
+        User user = userRepository.findByResetToken(token)
+                .orElseThrow(() -> new IllegalArgumentException("Liên kết đặt lại mật khẩu không hợp lệ."));
+        if (user.getResetTokenExpiry() == null || user.getResetTokenExpiry().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("Liên kết đặt lại mật khẩu đã hết hạn.");
+        }
+        return user;
+    }
+
+    @Override
+    public void resetPassword(String token, String newPassword) {
+        User user = validatePasswordResetToken(token);
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        user.setResetToken(null);
+        user.setResetTokenExpiry(null);
+        userRepository.save(user);
     }
 
 }

@@ -1,5 +1,7 @@
 package com.example.learnandquiz.service;
 
+import com.example.learnandquiz.dto.QuizStatsDTO;
+import com.example.learnandquiz.dto.UserStatsDTO;
 import com.example.learnandquiz.entity.Question;
 import com.example.learnandquiz.entity.Quiz;
 import com.example.learnandquiz.entity.QuizSession;
@@ -33,4 +35,7 @@ public interface QuizService {
     Result getResult(Long sessionId);
     Result getResultById(Long resultId);
     List<Result> getAllResults();
+
+    List<QuizStatsDTO> getQuizStats();
+    List<UserStatsDTO> getUserStats();
 }

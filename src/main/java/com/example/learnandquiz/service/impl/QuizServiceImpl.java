@@ -1,5 +1,8 @@
 package com.example.learnandquiz.service.impl;
 
+import com.example.learnandquiz.dto.QuizStatsDTO;
+import com.example.learnandquiz.dto.UserQuizAttemptDTO;
+import com.example.learnandquiz.dto.UserStatsDTO;
 import com.example.learnandquiz.entity.*;
 import com.example.learnandquiz.repository.*;
 import com.example.learnandquiz.service.QuizService;
@@ -146,6 +149,11 @@ public class QuizServiceImpl implements QuizService {
         QuizSession session = sessionRepository.findByIdAndUserId(sessionId, userId)
                 .orElseThrow(() -> new IllegalArgumentException("Phiên làm bài không hợp lệ"));
 
+        if (session.getStatus() == QuizSession.Status.submitted) {
+            return resultRepository.findBySessionId(sessionId)
+                    .orElseThrow(() -> new IllegalArgumentException("Quiz này đã được nộp nhưng chưa có kết quả"));
+        }
+
         session.setStatus(QuizSession.Status.submitted);
         session.setEndedAt(LocalDateTime.now());
         sessionRepository.save(session);
@@ -157,7 +165,13 @@ public class QuizServiceImpl implements QuizService {
         int total = questions.size();
 
         for (Question question : questions) {
-            Set<Long> chosenOptionIds = new HashSet<>(answers.getOrDefault(question.getId(), Collections.emptyList()));
+            Set<Long> validOptionIds = question.getOptions().stream()
+                    .map(QuestionOption::getId)
+                    .collect(Collectors.toSet());
+            Set<Long> chosenOptionIds = answers.getOrDefault(question.getId(), Collections.emptyList()).stream()
+                    .filter(validOptionIds::contains)
+                    .collect(Collectors.toSet());
+
             if (chosenOptionIds.isEmpty()) continue;
 
             Set<Long> correctOptionIds = question.getOptions().stream()
@@ -165,10 +179,12 @@ public class QuizServiceImpl implements QuizService {
                     .map(QuestionOption::getId)
                     .collect(Collectors.toSet());
 
+            boolean isSingleChoice = question.getQuestionType() == Question.QuestionType.single;
+            boolean invalidSingleChoice = isSingleChoice && chosenOptionIds.size() != 1;
             boolean hasWrongChoice = chosenOptionIds.stream().anyMatch(id -> !correctOptionIds.contains(id));
             boolean hasCorrectChoice = chosenOptionIds.stream().anyMatch(correctOptionIds::contains);
-            boolean isFullyCorrect = chosenOptionIds.equals(correctOptionIds);
-            boolean isPartialCorrect = !isFullyCorrect && hasCorrectChoice && !hasWrongChoice;
+            boolean isFullyCorrect = !invalidSingleChoice && chosenOptionIds.equals(correctOptionIds);
+            boolean isPartialCorrect = !isSingleChoice && !isFullyCorrect && hasCorrectChoice && !hasWrongChoice;
 
             if (isFullyCorrect) correct++;
             if (isPartialCorrect) partial++;
@@ -187,12 +203,16 @@ public class QuizServiceImpl implements QuizService {
         BigDecimal score = total > 0
                 ? BigDecimal.valueOf(((double) correct + partial * 0.5) / total * 10).setScale(2, RoundingMode.HALF_UP)
                 : BigDecimal.ZERO;
+        BigDecimal percentScore = score.multiply(BigDecimal.TEN).setScale(2, RoundingMode.HALF_UP);
+        int wrong = total - correct - partial;
 
         return resultRepository.save(Result.builder()
                 .session(session)
                 .score(score)
+                .percentScore(percentScore)
                 .totalQuestions(total)
                 .correctAnswers(correct)
+                .wrongAnswers(wrong)
                 .build());
     }
 
@@ -221,5 +241,20 @@ public class QuizServiceImpl implements QuizService {
     @Override
     public List<Result> getAllResults() {
         return resultRepository.findAll();
+    }
+
+    @Override
+    public List<QuizStatsDTO> getQuizStats() {
+        return resultRepository.getQuizStats();
+    }
+
+    @Override
+    public List<UserStatsDTO> getUserStats() {
+        List<UserStatsDTO> userStats = resultRepository.getUserStats();
+        for (UserStatsDTO userStat : userStats) {
+            List<UserQuizAttemptDTO> quizAttempts = resultRepository.getUserQuizStats(userStat.getUserId());
+            userStat.setQuizAttempts(quizAttempts);
+        }
+        return userStats;
     }
 }

@@ -52,4 +52,48 @@ public class AuthController {
             return "auth/register";
         }
     }
+
+    @GetMapping("/forgot-password")
+    public String forgotPasswordPage() {
+        return "auth/forgot-password";
+    }
+
+    @PostMapping("/forgot-password")
+    public String processForgotPassword(@RequestParam String email, RedirectAttributes ra) {
+        String resetLink = userService.createPasswordResetToken(email);
+        if (resetLink != null) {
+            // Demo: In ra link thay vì gửi email thật
+            System.out.println("RESET LINK: " + resetLink);
+            ra.addFlashAttribute("success", "Yêu cầu đã được xử lý. Để demo, bạn có thể truy cập link này: " + resetLink);
+        } else {
+            ra.addFlashAttribute("error", "Email không tồn tại trong hệ thống.");
+        }
+        return "redirect:/auth/forgot-password";
+    }
+
+    @GetMapping("/reset-password")
+    public String resetPasswordPage(@RequestParam String token, Model model, RedirectAttributes ra) {
+        try {
+            userService.validatePasswordResetToken(token);
+            model.addAttribute("token", token);
+            return "auth/reset-password";
+        } catch (IllegalArgumentException e) {
+            ra.addFlashAttribute("error", e.getMessage());
+            return "redirect:/auth/login";
+        }
+    }
+
+    @PostMapping("/reset-password")
+    public String processResetPassword(@RequestParam String token,
+                                       @RequestParam String password,
+                                       RedirectAttributes ra) {
+        try {
+            userService.resetPassword(token, password);
+            ra.addFlashAttribute("success", "Đổi mật khẩu thành công. Hãy đăng nhập.");
+            return "redirect:/auth/login";
+        } catch (IllegalArgumentException e) {
+            ra.addFlashAttribute("error", e.getMessage());
+            return "redirect:/auth/login";
+        }
+    }
 }

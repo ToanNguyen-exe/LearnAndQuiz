@@ -29,8 +29,12 @@
                 <div class="result-stat-label">Câu đúng</div>
             </div>
             <div class="result-stat">
-                <div class="result-stat-num">${result.totalQuestions - result.correctAnswers}</div>
-                <div class="result-stat-label">Câu chưa trọn vẹn</div>
+                <div class="result-stat-num">${result.totalQuestions - result.correctAnswers - result.wrongAnswers}</div>
+                <div class="result-stat-label">Câu gần đúng</div>
+            </div>
+            <div class="result-stat">
+                <div class="result-stat-num">${result.wrongAnswers}</div>
+                <div class="result-stat-label">Câu sai</div>
             </div>
             <div class="result-stat">
                 <div class="result-stat-num">${result.totalQuestions}</div>

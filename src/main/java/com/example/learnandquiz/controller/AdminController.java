@@ -339,20 +339,22 @@ public class AdminController {
                               @RequestParam String questionText,
                               @RequestParam(required = false) String imageUrl,
                               @RequestParam(defaultValue = "1") Integer points,
+                              @RequestParam(defaultValue = "multiple") String questionType,
                               @RequestParam("optionContent") String[] optionContents,
                               @RequestParam(value = "correctOption", required = false) java.util.List<Integer> correctIndexes,
                               RedirectAttributes ra) {
-        Question question = Question.builder()
-                .questionText(questionText)
-                .imageUrl(imageUrl)
-                .points(points)
-                .build();
+        Question.QuestionType parsedType;
+        try {
+            parsedType = Question.QuestionType.valueOf(questionType.toLowerCase(Locale.ROOT));
+        } catch (Exception e) {
+            parsedType = Question.QuestionType.multiple;
+        }
 
         java.util.Set<Integer> correctSet = correctIndexes == null
                 ? java.util.Collections.emptySet()
                 : new java.util.HashSet<>(correctIndexes);
 
-        java.util.List<com.example.learnandquiz.entity.QuestionOption> options = new java.util.ArrayList<>();
+        java.util.List<QuestionOption> options = new java.util.ArrayList<>();
         for (int i = 0; i < optionContents.length; i++) {
             if (optionContents[i] == null || optionContents[i].isBlank()) continue;
             options.add(QuestionOption.builder()
@@ -361,7 +363,28 @@ public class AdminController {
                     .sortOrder(i)
                     .build());
         }
-        question.setOptions(options);
+
+        long correctCount = options.stream().filter(opt -> Boolean.TRUE.equals(opt.getIsCorrect())).count();
+        if (options.size() < 2) {
+            ra.addFlashAttribute("error", "Vui lòng nhập ít nhất 2 đáp án.");
+            return "redirect:/admin/quizzes/" + quizId + "/questions";
+        }
+        if (parsedType == Question.QuestionType.single && correctCount != 1) {
+            ra.addFlashAttribute("error", "Câu chọn 1 đáp án phải có đúng 1 đáp án đúng.");
+            return "redirect:/admin/quizzes/" + quizId + "/questions";
+        }
+        if (parsedType == Question.QuestionType.multiple && correctCount < 1) {
+            ra.addFlashAttribute("error", "Câu chọn nhiều đáp án phải có ít nhất 1 đáp án đúng.");
+            return "redirect:/admin/quizzes/" + quizId + "/questions";
+        }
+
+        Question question = Question.builder()
+                .questionText(questionText)
+                .imageUrl(imageUrl)
+                .points(points == null || points < 1 ? 1 : points)
+                .questionType(parsedType)
+                .options(options)
+                .build();
         quizService.addQuestion(quizId, question);
         ra.addFlashAttribute("success", "Thêm câu hỏi thành công!");
         return "redirect:/admin/quizzes/" + quizId + "/questions";
@@ -380,6 +403,8 @@ public class AdminController {
     @GetMapping("/results")
     public String viewResults(Model model) {
         model.addAttribute("results", quizService.getAllResults());
+        model.addAttribute("quizStats", quizService.getQuizStats());
+        model.addAttribute("userStats", quizService.getUserStats());
         return "admin/manage-results";
     }
 
