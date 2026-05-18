@@ -1,10 +1,13 @@
  package com.example.learnandquiz.controller;
 
+import com.example.learnandquiz.dto.CommentResponse;
 import com.example.learnandquiz.entity.Category;
+import com.example.learnandquiz.entity.Comment;
 import com.example.learnandquiz.entity.Material;
 import com.example.learnandquiz.entity.User;
 import com.example.learnandquiz.repository.CategoryRepository;
 import com.example.learnandquiz.service.MaterialService;
+import com.example.learnandquiz.service.CommentService;
 import com.example.learnandquiz.service.UserService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -13,7 +16,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/learn")
@@ -21,11 +26,14 @@ public class LearnController {
 
     private final CategoryRepository categoryRepository;
     private final MaterialService materialService;
+    private final CommentService commentService;
     private final UserService userService;
 
-    public LearnController(CategoryRepository categoryRepository, MaterialService materialService, UserService userService) {
+    public LearnController(CategoryRepository categoryRepository, MaterialService materialService,
+                           CommentService commentService, UserService userService) {
         this.categoryRepository = categoryRepository;
         this.materialService = materialService;
+        this.commentService = commentService;
         this.userService = userService;
     }
 
@@ -64,8 +72,11 @@ public class LearnController {
             return "redirect:/learn/category/" + material.getCategory().getId();
         }
         List<Material> siblings = materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId());
+        List<Comment> comments = commentService.getCommentsByMaterialId(material.getId());
         model.addAttribute("material", material);
         model.addAttribute("siblings", siblings);
+        model.addAttribute("comments", comments);
+        model.addAttribute("currentUser", currentUser);
         return "learn/learn-view";
     }
 }

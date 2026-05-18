@@ -21,5 +21,4 @@ public class MvcConfig implements WebMvcConfigurer {
                 .addResourceLocations("file:./src/main/webapp/uploads/");
     }
 
-    // ĐÃ XÓA addViewControllers
 }

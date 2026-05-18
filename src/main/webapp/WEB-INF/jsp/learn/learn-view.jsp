@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -118,6 +119,44 @@
                 </div>
             </article>
 
+            <section class="comments-card">
+                <div class="comments-header">
+                    <h2>Bình luận</h2>
+                    <span>${comments.size()} bình luận</span>
+                </div>
+
+                <form id="commentForm" class="comment-form">
+                    <input type="hidden" id="commentMaterialId" value="${material.id}">
+                    <textarea id="commentContent" rows="3" maxlength="2000" placeholder="Viết bình luận của bạn..." required></textarea>
+                    <div class="comment-form-actions">
+                        <span id="commentMessage" class="comment-message"></span>
+                        <button type="submit" class="btn btn-primary">Gửi bình luận</button>
+                    </div>
+                </form>
+
+                <div id="commentsList" class="comments-list">
+                    <c:choose>
+                        <c:when test="${empty comments}">
+                            <p class="comments-empty">Chưa có bình luận nào. Hãy là người đầu tiên bình luận.</p>
+                        </c:when>
+                        <c:otherwise>
+                            <c:forEach var="comment" items="${comments}">
+                                <div class="comment-item" data-comment-id="${comment.id}">
+                                    <div class="comment-meta">
+                                        <strong>${comment.user.username}</strong>
+                                        <span><fmt:formatDate value="${comment.createdAt}" pattern="dd/MM/yyyy HH:mm"/></span>
+                                    </div>
+                                    <p>${comment.content}</p>
+                                    <c:if test="${currentUser.role == 'admin' || currentUser.id == comment.user.id}">
+                                        <button type="button" class="comment-delete" data-comment-id="${comment.id}">Xóa</button>
+                                    </c:if>
+                                </div>
+                            </c:forEach>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
+            </section>
+
             <!-- Navigation -->
             <c:set var="prevMat" value="${null}"/>
             <c:set var="nextMat" value="${null}"/>
@@ -173,6 +212,82 @@
     </div>
 </div>
 
+<script>
+    const commentForm = document.getElementById('commentForm');
+    const commentContent = document.getElementById('commentContent');
+    const commentMessage = document.getElementById('commentMessage');
+    const commentsList = document.getElementById('commentsList');
+    const materialId = Number(document.getElementById('commentMaterialId').value);
+    const currentUserId = Number('${currentUser.id}');
+    const currentUsername = '${currentUser.username}';
+    const isAdmin = '${currentUser.role}' === 'admin';
+
+    function escapeHtml(value) {
+        return value.replace(/[&<>'"]/g, function(char) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[char];
+        });
+    }
+
+    function prependComment(comment) {
+        const empty = commentsList.querySelector('.comments-empty');
+        if (empty) empty.remove();
+        const canDelete = isAdmin || currentUserId === comment.userId;
+        const item = document.createElement('div');
+        item.className = 'comment-item';
+        item.dataset.commentId = comment.id;
+        item.innerHTML =
+            '<div class="comment-meta"><strong>' + escapeHtml(comment.username) + '</strong><span>' + escapeHtml(comment.createdAt) + '</span></div>' +
+            '<p>' + escapeHtml(comment.content) + '</p>' +
+            (canDelete ? '<button type="button" class="comment-delete" data-comment-id="' + comment.id + '">Xóa</button>' : '');
+        commentsList.prepend(item);
+    }
+
+    commentForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const content = commentContent.value.trim();
+        if (!content) return;
+        commentMessage.textContent = 'Đang gửi...';
+        fetch('/api/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ materialId: materialId, content: content })
+        })
+            .then(function(response) {
+                if (!response.ok) throw new Error('Không gửi được bình luận');
+                return response.json();
+            })
+            .then(function(comment) {
+                prependComment(comment);
+                commentContent.value = '';
+                commentMessage.textContent = 'Đã gửi bình luận.';
+                setTimeout(function(){ commentMessage.textContent = ''; }, 2000);
+            })
+            .catch(function(error) {
+                commentMessage.textContent = error.message;
+            });
+    });
+
+    commentsList.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('comment-delete')) return;
+        const commentId = event.target.dataset.commentId;
+        if (!confirm('Bạn có chắc muốn xóa bình luận này?')) return;
+        fetch('/api/comments/' + commentId, { method: 'DELETE' })
+            .then(function(response) {
+                if (!response.ok) throw new Error('Không xóa được bình luận');
+                const item = commentsList.querySelector('[data-comment-id="' + commentId + '"]');
+                if (item) item.remove();
+            })
+            .catch(function(error) {
+                commentMessage.textContent = error.message;
+            });
+    });
+</script>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>
 </body>
 </html>

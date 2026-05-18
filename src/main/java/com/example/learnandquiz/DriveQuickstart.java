@@ -21,7 +21,6 @@ import java.security.GeneralSecurityException;
 import java.util.Collections;
 import java.util.List;
 
-/* class to demonstrate use of Drive files list API */
 public class DriveQuickstart {
     private static final String APPLICATION_NAME = "LearnAndQuiz";
     private static final JsonFactory JSON_FACTORY = GsonFactory.getDefaultInstance();

@@ -347,6 +347,66 @@
 }
 
 /* ── Responsive ───────────────────────────────── */
+/* Comments */
+.comments-card {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    padding: 1.1rem 1.25rem;
+}
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .9rem;
+}
+.comments-header h2 { font-size: 1rem; margin: 0; }
+.comments-header span { color: var(--text-muted); font-size: .85rem; }
+.comment-form textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .7rem;
+    resize: vertical;
+    font: inherit;
+}
+.comment-form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: .6rem;
+}
+.comment-message { color: var(--text-muted); font-size: .82rem; }
+.comments-list { margin-top: 1rem; display: grid; gap: .7rem; }
+.comment-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .7rem .8rem;
+    background: #fff;
+}
+.comment-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: .6rem;
+    margin-bottom: .4rem;
+    color: var(--text-muted);
+    font-size: .82rem;
+}
+.comment-item p { margin: 0; white-space: pre-wrap; }
+.comment-delete {
+    margin-top: .5rem;
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    cursor: pointer;
+    padding: 0;
+    font-size: .82rem;
+}
+.comments-empty { color: var(--text-muted); margin: .2rem 0; }
+
 @media (max-width: 768px) {
     .reader-shell { padding: 0 .75rem 1.5rem; }
     .reader-layout { grid-template-columns: 1fr; }

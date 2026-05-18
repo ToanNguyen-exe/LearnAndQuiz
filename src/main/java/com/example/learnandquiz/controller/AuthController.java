@@ -62,7 +62,6 @@ public class AuthController {
     public String processForgotPassword(@RequestParam String email, RedirectAttributes ra) {
         String resetLink = userService.createPasswordResetToken(email);
         if (resetLink != null) {
-            // Demo: In ra link thay vì gửi email thật
             System.out.println("RESET LINK: " + resetLink);
             ra.addFlashAttribute("success", "Yêu cầu đã được xử lý. Để demo, bạn có thể truy cập link này: " + resetLink);
         } else {
