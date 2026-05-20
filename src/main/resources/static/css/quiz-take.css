@@ -1,0 +1,118 @@
+.quiz-take-header {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    position: sticky;
+    top: 76px;
+    z-index: 100;
+}
+
+.quiz-take-title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.quiz-timer {
+    background: var(--primary);
+    color: white;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.3s;
+}
+
+.question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.question-number {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.question-number::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: var(--primary);
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.question-text {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.question-image {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.875rem;
+}
+
+.option-label:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-bg);
+}
+
+.option-label.selected {
+    border-color: var(--primary);
+    background: var(--primary-bg);
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.option-label input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+.submit-section {
+    text-align: center;
+    padding: 2rem 0;
+}

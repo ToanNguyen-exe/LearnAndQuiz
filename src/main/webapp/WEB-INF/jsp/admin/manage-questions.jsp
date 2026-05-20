@@ -11,7 +11,9 @@
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
-<div class="container" style="max-width:1200px">
+<div class="admin-layout">
+    <%@ include file="/WEB-INF/jsp/common/sidebar.jsp" %>
+    <div class="admin-main">
     <div class="breadcrumb">
         <a href="/admin/dashboard">Admin</a><span class="breadcrumb-sep">›</span>
         <a href="/admin/quizzes">Quiz</a><span class="breadcrumb-sep">›</span><span>${quiz.title}</span>
@@ -158,6 +160,7 @@
                 </form>
             </div>
         </div>
+    </div>
     </div>
 </div>
 <script>

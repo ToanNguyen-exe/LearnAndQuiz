@@ -11,8 +11,10 @@
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
-<div class="container" style="max-width:680px">
-    <div class="quiz-create-hero">
+<div class="admin-layout">
+    <%@ include file="/WEB-INF/jsp/common/sidebar.jsp" %>
+    <div class="admin-main">
+        <div class="quiz-create-hero">
         <div class="quiz-create-hero__icon">📝</div>
         <div>
             <h1>Tạo quiz mới</h1>
@@ -92,6 +94,7 @@
                 <a href="/admin/quizzes" class="btn btn-secondary">Hủy</a>
             </div>
         </form>
+    </div>
     </div>
 </div>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>

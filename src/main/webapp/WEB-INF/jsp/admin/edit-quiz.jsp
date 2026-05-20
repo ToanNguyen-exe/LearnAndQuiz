@@ -11,8 +11,10 @@
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
-<div class="container" style="max-width:680px">
-    <div class="breadcrumb">
+<div class="admin-layout">
+    <%@ include file="/WEB-INF/jsp/common/sidebar.jsp" %>
+    <div class="admin-main">
+        <div class="breadcrumb">
         <a href="/admin/dashboard">Admin</a><span class="breadcrumb-sep">›</span>
         <a href="/admin/quizzes">Quiz</a><span class="breadcrumb-sep">›</span><span>Chỉnh sửa</span>
     </div>
@@ -68,6 +70,7 @@
                 <a href="/admin/quizzes" class="btn btn-secondary">Hủy</a>
             </div>
         </form>
+    </div>
     </div>
 </div>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>
