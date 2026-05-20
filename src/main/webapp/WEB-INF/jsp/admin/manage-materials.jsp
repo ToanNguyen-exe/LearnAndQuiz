@@ -85,6 +85,7 @@
                 Hủy
             </button>
             <form id="deleteForm" method="post" style="display:inline">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                 <button type="submit" class="btn btn-danger"> Xóa</button>
             </form>
         </div>

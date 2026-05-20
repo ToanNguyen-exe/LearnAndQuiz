@@ -14,6 +14,7 @@
         <h2>Đặt lại mật khẩu</h2>
 
         <form action="/auth/reset-password" method="post">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <input type="hidden" name="token" value="${token}">
 
             <div class="form-group">

@@ -27,6 +27,7 @@
     <div class="card">
         <form action="/admin/materials/create" method="post" enctype="multipart/form-data"
               id="createForm" onsubmit="return validateForm()">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
 
             <div class="form-group">
                 <label>Tiêu đề *</label>

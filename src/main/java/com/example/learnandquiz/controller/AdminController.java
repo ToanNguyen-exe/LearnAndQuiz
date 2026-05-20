@@ -245,6 +245,7 @@ public class AdminController {
     public String createQuizForm(Model model) {
         model.addAttribute("quiz", new Quiz());
         model.addAttribute("categories", categoryRepository.findAll());
+        model.addAttribute("materials", materialService.findAll());
         model.addAttribute("difficulties", Quiz.Difficulty.values());
         return "admin/create-quiz";
     }
@@ -253,12 +254,20 @@ public class AdminController {
     public String createQuiz(@RequestParam String title,
                              @RequestParam(required = false) String description,
                              @RequestParam Long categoryId,
+                             @RequestParam(required = false) Long materialId,
                              @RequestParam(defaultValue = "medium") String difficulty,
                              @RequestParam(defaultValue = "30") Integer timeLimit,
                              @AuthenticationPrincipal UserDetails userDetails,
                              RedirectAttributes ra) {
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Category không tồn tại"));
+        Material material = null;
+        if (materialId != null) {
+            material = materialService.findById(materialId);
+            if (material.getCategory() == null || !material.getCategory().getId().equals(category.getId())) {
+                throw new IllegalArgumentException("Bài học không thuộc danh mục đã chọn");
+            }
+        }
         User creator = userService.findByUsername(userDetails.getUsername());
 
         Quiz.Difficulty difficultyEnum;
@@ -274,6 +283,7 @@ public class AdminController {
                 .title(title)
                 .description(description)
                 .category(category)
+                .material(material)
                 .createdBy(creator)
                 .difficulty(difficultyEnum)
                 .timeLimit(safeTimeLimit)
@@ -288,6 +298,7 @@ public class AdminController {
     public String editQuizForm(@PathVariable Long id, Model model) {
         model.addAttribute("quiz", quizService.findById(id));
         model.addAttribute("categories", categoryRepository.findAll());
+        model.addAttribute("materials", materialService.findAll());
         model.addAttribute("difficulties", Quiz.Difficulty.values());
         return "admin/edit-quiz";
     }
@@ -296,10 +307,19 @@ public class AdminController {
     public String editQuiz(@PathVariable Long id,
                            @ModelAttribute Quiz quiz,
                            @RequestParam Long categoryId,
+                           @RequestParam(required = false) Long materialId,
                            RedirectAttributes ra) {
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Category không tồn tại"));
+        Material material = null;
+        if (materialId != null) {
+            material = materialService.findById(materialId);
+            if (material.getCategory() == null || !material.getCategory().getId().equals(category.getId())) {
+                throw new IllegalArgumentException("Bài học không thuộc danh mục đã chọn");
+            }
+        }
         quiz.setCategory(category);
+        quiz.setMaterial(material);
         quizService.updateQuiz(id, quiz);
         ra.addFlashAttribute("success", "Cập nhật quiz thành công!");
         return "redirect:/admin/quizzes";

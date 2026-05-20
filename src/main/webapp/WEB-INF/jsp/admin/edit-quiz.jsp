@@ -19,6 +19,7 @@
     <div class="page-header"><h1>✏️ Chỉnh sửa Quiz</h1></div>
     <div class="card">
         <form action="/admin/quizzes/${quiz.id}/edit" method="post">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <div class="form-group">
                 <label>Tiêu đề *</label>
                 <input type="text" name="title" class="form-control" value="${quiz.title}" required>
@@ -37,6 +38,19 @@
                     </select>
                 </div>
                 <div class="form-group">
+                    <label>Bài học</label>
+                    <select name="materialId" class="form-control">
+                        <option value="">Không gắn với bài cụ thể</option>
+                        <c:forEach var="mat" items="${materials}">
+                            <option value="${mat.id}" ${quiz.material != null && quiz.material.id == mat.id ? 'selected' : ''}>
+                                ${mat.category != null ? mat.category.name : 'Chưa phân loại'} - ${mat.title}
+                            </option>
+                        </c:forEach>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
                     <label>Độ khó</label>
                     <select name="difficulty" class="form-control">
                         <option value="easy"   ${quiz.difficulty == 'easy'   ? 'selected' : ''}>⭐ Dễ</option>
@@ -44,10 +58,10 @@
                         <option value="hard"   ${quiz.difficulty == 'hard'   ? 'selected' : ''}>🔥 Khó</option>
                     </select>
                 </div>
-            </div>
-            <div class="form-group">
-                <label>Thời gian (phút)</label>
-                <input type="number" name="timeLimit" class="form-control" value="${quiz.timeLimit}" min="1" max="180">
+                <div class="form-group">
+                    <label>Thời gian (phút)</label>
+                    <input type="number" name="timeLimit" class="form-control" value="${quiz.timeLimit}" min="1" max="180">
+                </div>
             </div>
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Lưu thay đổi</button>

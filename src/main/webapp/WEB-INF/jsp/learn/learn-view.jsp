@@ -119,6 +119,30 @@
                 </div>
             </article>
 
+            <c:if test="${not empty quizzes}">
+                <section class="comments-card lesson-quizzes">
+                    <div class="comments-header">
+                        <h2>Quiz của bài học</h2>
+                        <span>${quizzes.size()} quiz</span>
+                    </div>
+                    <div class="lesson-quiz-list">
+                        <c:forEach var="quiz" items="${quizzes}">
+                            <div class="lesson-quiz-item">
+                                <div>
+                                    <div class="lesson-quiz-title">${quiz.title}</div>
+                                    <div class="lesson-quiz-meta">
+                                        <span>${quiz.difficulty}</span>
+                                        <span>${quiz.timeLimit} phút</span>
+                                        <span>${quiz.questions.size()} câu hỏi</span>
+                                    </div>
+                                </div>
+                                <a href="/user/quiz/${quiz.id}/start" class="btn btn-primary btn-sm">Làm quiz</a>
+                            </div>
+                        </c:forEach>
+                    </div>
+                </section>
+            </c:if>
+
             <section class="comments-card">
                 <div class="comments-header">
                     <h2>Bình luận</h2>
@@ -221,6 +245,8 @@
     const currentUserId = Number('${currentUser.id}');
     const currentUsername = '${currentUser.username}';
     const isAdmin = '${currentUser.role}' === 'admin';
+    const csrfHeader = '${_csrf.headerName}';
+    const csrfToken = '${_csrf.token}';
 
     function escapeHtml(value) {
         return value.replace(/[&<>'"]/g, function(char) {
@@ -255,7 +281,10 @@
         commentMessage.textContent = 'Đang gửi...';
         fetch('/api/comments', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                [csrfHeader]: csrfToken
+            },
             body: JSON.stringify({ materialId: materialId, content: content })
         })
             .then(function(response) {
@@ -277,7 +306,10 @@
         if (!event.target.classList.contains('comment-delete')) return;
         const commentId = event.target.dataset.commentId;
         if (!confirm('Bạn có chắc muốn xóa bình luận này?')) return;
-        fetch('/api/comments/' + commentId, { method: 'DELETE' })
+        fetch('/api/comments/' + commentId, {
+            method: 'DELETE',
+            headers: { [csrfHeader]: csrfToken }
+        })
             .then(function(response) {
                 if (!response.ok) throw new Error('Không xóa được bình luận');
                 const item = commentsList.querySelector('[data-comment-id="' + commentId + '"]');

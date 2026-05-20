@@ -33,7 +33,6 @@ public class SecurityConfig {
         provider.setPasswordEncoder(passwordEncoder);
 
         http
-                .headers(headers -> headers.disable())
                 .authenticationProvider(provider)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/css/**", "/js/**", "/images/**", "/static/**", "/uploads/**").permitAll()
@@ -57,7 +56,6 @@ public class SecurityConfig {
                         .deleteCookies("JSESSIONID")
                         .permitAll()
                 )
-                .csrf(csrf -> csrf.disable())
                 .securityContext(ctx -> ctx.requireExplicitSave(false));
 
         return http.build();

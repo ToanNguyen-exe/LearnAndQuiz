@@ -407,21 +407,125 @@
 }
 .comments-empty { color: var(--text-muted); margin: .2rem 0; }
 
+.lesson-quiz-list {
+    display: grid;
+    gap: .65rem;
+}
+
+.lesson-quiz-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem .95rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.lesson-quiz-title {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.lesson-quiz-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem .75rem;
+    margin-top: .25rem;
+    color: var(--text-muted);
+    font-size: .78rem;
+}
+
 @media (max-width: 768px) {
     .reader-shell { padding: 0 .75rem 1.5rem; }
     .reader-layout { grid-template-columns: 1fr; }
+    .reader-main {
+        padding-right: 0;
+        align-items: stretch;
+    }
     .reader-sidebar {
         position: static;
         max-height: 250px;
         border-radius: var(--radius-md);
     }
+    .sidebar-list {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(180px, 72vw);
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: .5rem;
+        gap: .5rem;
+    }
+    .sidebar-item {
+        border: 1px solid var(--border);
+        border-left-width: 1px;
+        border-radius: var(--radius-sm);
+        background: #fff;
+    }
+    .sidebar-item.active {
+        border-color: var(--primary);
+    }
     .article-title { font-size: 1.15rem; }
     .reader-card-header { padding: 1rem 1.1rem .85rem; }
     .reader-body { padding: 1rem 1.1rem; }
     .reader-frame, .reader-video, .reader-image {
-        min-height: 380px;
-        height: 65vh;
+        min-height: 320px;
+        height: 58vh;
     }
     .reader-nav { flex-direction: column; gap: .7rem; }
+    .reader-nav > div,
+    .reader-nav .btn {
+        width: 100%;
+    }
     .nav-progress { order: -1; }
+    .comment-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: .6rem;
+    }
+    .comments-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .25rem;
+    }
+    .comment-meta {
+        flex-direction: column;
+        gap: .15rem;
+    }
+    .lesson-quiz-item {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .lesson-quiz-item .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .reader-shell { padding: 0 .5rem 1rem; }
+    .breadcrumb > span:last-child {
+        max-width: 180px;
+    }
+    .sidebar-header {
+        padding: .85rem .9rem .65rem;
+    }
+    .reader-card,
+    .comments-card,
+    .reader-nav {
+        border-radius: var(--radius-md);
+    }
+    .reader-card-header,
+    .reader-body,
+    .comments-card {
+        padding: .85rem;
+    }
+    .reader-frame,
+    .reader-video,
+    .reader-image {
+        min-height: 260px;
+        height: 52vh;
+    }
 }

@@ -6,6 +6,7 @@ import com.example.learnandquiz.repository.UserAnswerRepository;
 import com.example.learnandquiz.service.MaterialService;
 import com.example.learnandquiz.service.QuizService;
 import com.example.learnandquiz.service.UserService;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -51,7 +52,15 @@ public class UserController {
                             @AuthenticationPrincipal UserDetails userDetails,
                             Model model) {
         Quiz quiz = quizService.findById(id);
+        if (quiz.getStatus() != Quiz.Status.published) {
+            throw new AccessDeniedException("Quiz chưa được xuất bản.");
+        }
+
         User currentUser = userService.findByUsername(userDetails.getUsername());
+        if (quiz.getMaterial() != null && materialService.isLockedForUser(quiz.getMaterial().getId(), currentUser.getId())) {
+            throw new AccessDeniedException("Bạn không có quyền làm quiz của bài học này.");
+        }
+
         QuizSession session = quizService.startSession(id, currentUser.getId());
         model.addAttribute("quiz", quiz);
         model.addAttribute("sessionId", session.getId());
@@ -78,8 +87,17 @@ public class UserController {
     }
 
     @GetMapping("/result/{resultId}")
-    public String viewResult(@PathVariable Long resultId, Model model) {
+    public String viewResult(@PathVariable Long resultId,
+                             @AuthenticationPrincipal UserDetails userDetails,
+                             Model model) {
+        User currentUser = userService.findByUsername(userDetails.getUsername());
         Result result = quizService.getResultById(resultId);
+        if (result.getSession() == null
+                || result.getSession().getUser() == null
+                || !Objects.equals(result.getSession().getUser().getId(), currentUser.getId())) {
+            throw new AccessDeniedException("Bạn không có quyền xem kết quả này.");
+        }
+
         List<UserAnswer> userAnswers = userAnswerRepository.findBySessionId(result.getSession().getId());
 
         Map<Long, List<UserAnswer>> userAnswersByQuestion = new LinkedHashMap<>();

@@ -26,6 +26,7 @@
         <sec:authorize access="isAuthenticated()">
             <span class="navbar-username"><sec:authentication property="name"/></span>
             <form action="/auth/logout" method="post" style="display:inline;margin:0">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                 <button type="submit" class="btn-logout">Đăng xuất</button>
             </form>
         </sec:authorize>

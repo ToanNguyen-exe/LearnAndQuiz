@@ -73,11 +73,13 @@
                         <c:choose>
                             <c:when test="${lockedMaterialIds.contains(mat.id)}">
                                 <form action="/admin/users/${user.id}/materials/${mat.id}/unlock" method="post" style="display:inline">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                     <button type="submit" class="btn btn-sm btn-primary">Mở khóa</button>
                                 </form>
                             </c:when>
                             <c:otherwise>
                                 <form action="/admin/users/${user.id}/materials/${mat.id}/lock" method="post" style="display:inline">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                     <button type="submit" class="btn btn-sm btn-warning">Khóa</button>
                                 </form>
                             </c:otherwise>

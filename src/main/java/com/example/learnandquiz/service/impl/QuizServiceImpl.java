@@ -48,6 +48,11 @@ public class QuizServiceImpl implements QuizService {
     }
 
     @Override
+    public List<Quiz> findPublishedByMaterialId(Long materialId) {
+        return quizRepository.findPublishedByMaterialId(materialId);
+    }
+
+    @Override
     public List<Quiz> findAll() {
         return quizRepository.findAll();
     }
@@ -70,8 +75,11 @@ public class QuizServiceImpl implements QuizService {
         existing.setDescription(updated.getDescription());
         existing.setTimeLimit(updated.getTimeLimit());
         existing.setDifficulty(updated.getDifficulty());
-        existing.setStatus(updated.getStatus());
+        if (updated.getStatus() != null) {
+            existing.setStatus(updated.getStatus());
+        }
         existing.setCategory(updated.getCategory());
+        existing.setMaterial(updated.getMaterial());
         return quizRepository.save(existing);
     }
 

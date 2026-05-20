@@ -993,6 +993,8 @@ body {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .table {
@@ -1926,9 +1928,32 @@ body {
     }
 
     .admin-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 0.4rem;
+        padding: 0.65rem 1rem;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .admin-sidebar-label,
+    .admin-sidebar-divider {
         display: none;
     }
 
+    .admin-sidebar-item {
+        flex: 0 0 auto;
+        margin: 0;
+        white-space: nowrap;
+    }
 
     .admin-main {
         padding: 1rem;
@@ -1936,12 +1961,30 @@ body {
 }
 
 @media (max-width: 768px) {
+    body {
+        font-size: 0.9rem;
+    }
+
     .container, .main-content {
         padding: 1rem;
     }
 
+    .page-header {
+        margin-bottom: 1.25rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.32rem;
+        line-height: 1.25;
+    }
+
+    .page-header p {
+        font-size: 0.84rem;
+    }
+
     .quiz-grid, .course-grid {
         grid-template-columns: 1fr;
+        gap: 0.9rem;
     }
 
     .form-row {
@@ -1949,28 +1992,325 @@ body {
     }
 
     .navbar {
-        padding: 0 1rem;
+        height: auto;
+        min-height: 60px;
+        padding: 0.65rem 0.85rem;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+    }
+
+    .navbar-brand {
+        flex: 1 1 auto;
+    }
+
+    .navbar-menu {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        gap: 0.25rem;
+        padding-bottom: 0.1rem;
+        scrollbar-width: none;
+    }
+
+    .navbar-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar-menu a {
+        flex: 0 0 auto;
+        padding: 0.4rem 0.65rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .navbar > form {
+        order: 4;
+        width: 100%;
+        display: flex !important;
+    }
+
+    .navbar > form input[type="text"] {
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    .navbar-right {
+        gap: 0.45rem;
+    }
+
+    .navbar-username {
+        max-width: 96px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.8rem;
     }
 
     .dashboard-hero {
-        padding: 1.5rem;
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+        border-radius: 14px;
+    }
+
+    .hero-greeting {
+        font-size: 1.16rem;
+        line-height: 1.35;
     }
 
     .hero-stats {
         gap: 1rem;
+        justify-content: space-between;
     }
 
     .stats-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .stat-card {
+        padding: 0.95rem;
+        gap: 0.7rem;
+        align-items: flex-start;
+    }
+
+    .stat-card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        font-size: 1.15rem;
+    }
+
+    .stat-card-num {
+        font-size: 1.35rem;
     }
 
     .quiz-create-hero {
         flex-direction: column;
-        text-align: center;
         padding: 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .quiz-create-hero__icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.35rem;
     }
 
     .quiz-create-grid {
         grid-template-columns: 1fr;
+    }
+
+    .card,
+    .card-quiz,
+    .question-card {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+
+    .course-card-thumb {
+        height: 96px;
+        font-size: 2.2rem;
+    }
+
+    .course-card-body,
+    .quiz-card {
+        padding: 1rem;
+    }
+
+    .quiz-meta {
+        flex-wrap: wrap;
+        gap: 0.45rem 0.75rem;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+        font-size: 0.98rem;
+        line-height: 1.35;
+    }
+
+    .table {
+        min-width: 680px;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.7rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .action-buttons {
+        gap: 0.35rem;
+    }
+
+    .btn {
+        min-height: 38px;
+        padding: 0.52rem 0.8rem;
+        white-space: normal;
+        line-height: 1.25;
+    }
+
+    .btn-sm {
+        min-height: 32px;
+        padding: 0.34rem 0.58rem;
+        font-size: 0.74rem;
+    }
+
+    .form-actions,
+    .quiz-create-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn,
+    .quiz-create-actions .btn,
+    .quiz-create-actions .btn-primary-lg {
+        width: 100%;
+    }
+
+    .auth-page {
+        align-items: flex-start;
+        padding: 1rem 0;
+    }
+
+    .auth-container {
+        max-width: 100%;
+        padding: 0.75rem;
+    }
+
+    .auth-card {
+        padding: 1.4rem;
+        border-radius: 14px;
+    }
+
+    .auth-title {
+        font-size: 1.25rem;
+    }
+
+    .quiz-header,
+    .quiz-take-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        position: static;
+    }
+
+    .quiz-timer {
+        justify-content: center;
+        width: 100%;
+        font-size: 0.82rem;
+    }
+
+    .option-label {
+        align-items: flex-start;
+        padding: 0.75rem;
+    }
+
+    .option-content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .option-input-wrapper {
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.65rem !important;
+    }
+
+    .option-input-wrapper .form-control {
+        min-width: 0;
+        padding: 0.4rem 0.2rem;
+    }
+
+    .result-hero {
+        padding: 1.5rem 1rem;
+    }
+
+    .result-score {
+        font-size: 3rem;
+    }
+
+    .result-stats {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    #deleteModal > div,
+    #confirmModal > div {
+        width: calc(100% - 2rem) !important;
+        max-width: 420px !important;
+        padding: 1.25rem !important;
+        border-radius: 12px !important;
+    }
+
+    div[style*="grid-template-columns:1.4fr 1fr"] {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .container,
+    .main-content,
+    .admin-main {
+        padding: 0.75rem;
+    }
+
+    .navbar-brand a {
+        font-size: 1rem;
+    }
+
+    .navbar-brand a::before {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+    }
+
+    .navbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .navbar-username {
+        max-width: 55%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .hero-stat {
+        text-align: left;
+    }
+
+    .section-header {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        padding: 0.55rem 0.75rem;
+    }
+
+    .admin-sidebar-item {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .table {
+        min-width: 620px;
+    }
+
+    .empty-state {
+        padding: 2rem 1rem;
     }
 }

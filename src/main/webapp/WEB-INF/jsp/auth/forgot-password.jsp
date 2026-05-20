@@ -21,6 +21,7 @@
         </c:if>
 
         <form action="/auth/forgot-password" method="post">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" placeholder="Nhập email đã đăng ký" required autofocus>

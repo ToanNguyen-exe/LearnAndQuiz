@@ -59,6 +59,7 @@
                                     </span>
                                     <form action="/admin/questions/${q.id}/delete" method="post" style="display:inline"
                                           onsubmit="return confirm('Xóa câu hỏi này?')">
+                                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                         <input type="hidden" name="quizId" value="${quiz.id}">
                                         <button class="btn btn-sm btn-danger" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.3rem 0.8rem;font-size:0.75rem">
                                              Xóa
@@ -95,6 +96,7 @@
             <div class="section-header"><h2>Thêm câu hỏi mới</h2></div>
             <div class="card card-quiz" style="padding:1.5rem">
                 <form action="/admin/quizzes/${quiz.id}/questions/add" method="post" style="display:grid;gap:1.25rem">
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                     <div>
                         <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)">
                             <span style="color:var(--danger)">*</span> Nội dung câu hỏi

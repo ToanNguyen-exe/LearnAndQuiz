@@ -23,6 +23,7 @@
 
     <div class="card card-quiz card-quiz-create" style="animation: fadeIn 0.4s ease-out;">
         <form action="/admin/quizzes/create" method="post" class="quiz-create-form">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <div class="quiz-create-section">
                 <div class="quiz-create-section__header">
                     <h2>Thông tin quiz</h2>
@@ -52,6 +53,18 @@
                 </div>
 
                 <div class="form-group">
+                    <label class="quiz-create-label" for="materialId">Bài học</label>
+                    <select id="materialId" name="materialId" class="form-control">
+                        <option value="">Không gắn với bài cụ thể</option>
+                        <c:forEach var="mat" items="${materials}">
+                            <option value="${mat.id}">${mat.category != null ? mat.category.name : 'Chưa phân loại'} - ${mat.title}</option>
+                        </c:forEach>
+                    </select>
+                </div>
+            </div>
+
+            <div class="quiz-create-grid">
+                <div class="form-group">
                     <label class="quiz-create-label" for="difficulty">Độ khó</label>
                     <select id="difficulty" name="difficulty" class="form-control">
                         <option value="easy" ${difficulty == 'easy' ? 'selected' : ''}>⭐ Dễ</option>
@@ -59,11 +72,9 @@
                         <option value="hard" ${difficulty == 'hard' ? 'selected' : ''}>🔥 Khó</option>
                     </select>
                 </div>
-            </div>
 
-            <div class="form-group quiz-time-field">
-                <label class="quiz-create-label" for="timeLimit">Thời gian làm bài <span>*</span></label>
-                <div class="quiz-time-input">
+                <div class="form-group quiz-time-field">
+                    <label class="quiz-create-label" for="timeLimit">Thời gian làm bài <span>*</span></label>
                     <select id="timeLimit" name="timeLimit" class="form-control">
                         <option value="30" ${timeLimit == 30 ? 'selected' : ''}>30 phút</option>
                         <option value="45" ${timeLimit == 45 ? 'selected' : ''}>45 phút</option>

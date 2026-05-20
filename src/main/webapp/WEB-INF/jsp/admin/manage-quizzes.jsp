@@ -33,6 +33,7 @@
                 <th>#</th>
                 <th>Tiêu đề</th>
                 <th>Danh mục</th>
+                <th>Bài học</th>
                 <th>Độ khó</th>
                 <th>Thời gian</th>
                 <th>Trạng thái</th>
@@ -45,6 +46,7 @@
                     <td>${st.index + 1}</td>
                     <td><strong>${quiz.title}</strong></td>
                     <td>${quiz.category != null ? quiz.category.name : '—'}</td>
+                    <td>${quiz.material != null ? quiz.material.title : '—'}</td>
                     <td><span class="badge difficulty-badge difficulty-${quiz.difficulty}">${quiz.difficulty}</span>
                     </td>
                     <td>${quiz.timeLimit} phút</td>
@@ -63,12 +65,14 @@
                                 <c:when test="${quiz.status == 'published'}">
                                     <form action="/admin/quizzes/${quiz.id}/unpublish" method="post"
                                           style="display:inline">
+                                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                         <button class="btn btn-sm btn-warning">Gỡ xuất bản</button>
                                     </form>
                                 </c:when>
                                 <c:otherwise>
                                     <form action="/admin/quizzes/${quiz.id}/publish" method="post"
                                           style="display:inline">
+                                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                         <button class="btn btn-sm btn-success">Xuất bản</button>
                                     </form>
                                 </c:otherwise>
@@ -99,6 +103,7 @@
                 Hủy
             </button>
             <form id="deleteForm" method="post" style="display:inline">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                 <button type="submit" class="btn btn-danger">Xóa</button>
             </form>
         </div>

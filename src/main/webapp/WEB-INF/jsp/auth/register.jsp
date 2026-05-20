@@ -19,6 +19,7 @@
         </c:if>
 
         <form:form action="/auth/register" method="post" modelAttribute="userDTO">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <div class="form-group">
                 <label>Tên đăng nhập *</label>
                 <form:input path="username" placeholder="Từ 3-50 ký tự" cssClass="form-control"/>

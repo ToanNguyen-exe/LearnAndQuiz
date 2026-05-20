@@ -4,10 +4,12 @@ import com.example.learnandquiz.dto.CommentResponse;
 import com.example.learnandquiz.entity.Category;
 import com.example.learnandquiz.entity.Comment;
 import com.example.learnandquiz.entity.Material;
+import com.example.learnandquiz.entity.Quiz;
 import com.example.learnandquiz.entity.User;
 import com.example.learnandquiz.repository.CategoryRepository;
 import com.example.learnandquiz.service.MaterialService;
 import com.example.learnandquiz.service.CommentService;
+import com.example.learnandquiz.service.QuizService;
 import com.example.learnandquiz.service.UserService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -27,13 +29,15 @@ public class LearnController {
     private final CategoryRepository categoryRepository;
     private final MaterialService materialService;
     private final CommentService commentService;
+    private final QuizService quizService;
     private final UserService userService;
 
     public LearnController(CategoryRepository categoryRepository, MaterialService materialService,
-                           CommentService commentService, UserService userService) {
+                           CommentService commentService, QuizService quizService, UserService userService) {
         this.categoryRepository = categoryRepository;
         this.materialService = materialService;
         this.commentService = commentService;
+        this.quizService = quizService;
         this.userService = userService;
     }
 
@@ -73,9 +77,11 @@ public class LearnController {
         }
         List<Material> siblings = materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId());
         List<Comment> comments = commentService.getCommentsByMaterialIdWithUser(material.getId());
+        List<Quiz> quizzes = quizService.findPublishedByMaterialId(material.getId());
         model.addAttribute("material", material);
         model.addAttribute("siblings", siblings);
         model.addAttribute("comments", comments);
+        model.addAttribute("quizzes", quizzes);
         model.addAttribute("currentUser", currentUser);
         return "learn/learn-view";
     }
