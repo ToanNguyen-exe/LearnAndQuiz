@@ -72,7 +72,7 @@ public class LearnController {
             return "redirect:/learn/category/" + material.getCategory().getId();
         }
         List<Material> siblings = materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId());
-        List<Comment> comments = commentService.getCommentsByMaterialId(material.getId());
+        List<Comment> comments = commentService.getCommentsByMaterialIdWithUser(material.getId());
         model.addAttribute("material", material);
         model.addAttribute("siblings", siblings);
         model.addAttribute("comments", comments);

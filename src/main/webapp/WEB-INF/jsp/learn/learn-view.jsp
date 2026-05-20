@@ -144,7 +144,7 @@
                                 <div class="comment-item" data-comment-id="${comment.id}">
                                     <div class="comment-meta">
                                         <strong>${comment.user.username}</strong>
-                                        <span><fmt:formatDate value="${comment.createdAt}" pattern="dd/MM/yyyy HH:mm"/></span>
+                                        <span>${comment.formattedCreatedAt}</span>
                                     </div>
                                     <p>${comment.content}</p>
                                     <c:if test="${currentUser.role == 'admin' || currentUser.id == comment.user.id}">
