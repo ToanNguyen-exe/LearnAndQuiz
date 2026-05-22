@@ -23,9 +23,9 @@
         <form action="/auth/login" method="post">
             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <div class="form-group">
-                <label for="username">Tên đăng nhập</label>
+                <label for="username">Tên đăng nhập hoặc Email</label>
                 <input type="text" id="username" name="username"
-                       placeholder="Nhập tên đăng nhập" required autofocus>
+                       placeholder="Nhập tên đăng nhập hoặc email" required autofocus>
             </div>
 
             <div class="form-group">

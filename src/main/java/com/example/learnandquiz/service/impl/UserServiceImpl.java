@@ -30,7 +30,7 @@ public class UserServiceImpl implements UserService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         System.out.println("=== ĐANG TÌM USER: " + username + " ===");
 
-        com.example.learnandquiz.entity.User user = userRepository.findByUsername(username)
+        com.example.learnandquiz.entity.User user = userRepository.findByUsernameOrEmail(username, username)
                 .orElseThrow(() -> {
                     System.out.println("=== KHÔNG TÌM THẤY USER: " + username + " ===");
                     return new UsernameNotFoundException("Không tìm thấy: " + username);
