@@ -23,7 +23,17 @@
     </form>
     <div class="navbar-right">
         <sec:authorize access="isAuthenticated()">
-            <span class="navbar-username"><sec:authentication property="name"/></span>
+            <a href="/user/profile" class="navbar-username" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:0.45rem">
+                <c:choose>
+                    <c:when test="${not empty currentUser.avatarUrl}">
+                        <img src="${currentUser.avatarUrl}" alt="Avatar" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--border)">
+                    </c:when>
+                    <c:when test="${not empty user.avatarUrl}">
+                        <img src="${user.avatarUrl}" alt="Avatar" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--border)">
+                    </c:when>
+                </c:choose>
+                <sec:authentication property="name"/>
+            </a>
             <form action="/auth/logout" method="post" style="display:inline;margin:0">
                 <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                 <button type="submit" class="btn-logout">Đăng xuất</button>

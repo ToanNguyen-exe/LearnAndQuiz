@@ -18,4 +18,8 @@ public interface UserService extends UserDetailsService {
     String createPasswordResetToken(String email);
     User validatePasswordResetToken(String token);
     void resetPassword(String token, String newPassword);
+    User updateProfile(Long userId, String fullName, String email, String currentPassword);
+    User updateAvatar(Long userId, String avatarUrl);
+    User updateBackground(Long userId, String backgroundUrl);
+    void changePassword(Long userId, String currentPassword, String newPassword);
 }

@@ -6,6 +6,7 @@ import com.example.learnandquiz.entity.User;
 import com.example.learnandquiz.repository.MaterialLockRepository;
 import com.example.learnandquiz.repository.MaterialRepository;
 import com.example.learnandquiz.repository.UserRepository;
+import com.example.learnandquiz.service.GoogleDriveService;
 import com.example.learnandquiz.service.MaterialService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,13 +22,19 @@ public class MaterialServiceImpl implements MaterialService {
     private final MaterialRepository materialRepository;
     private final MaterialLockRepository materialLockRepository;
     private final UserRepository userRepository;
+    private final com.example.learnandquiz.service.GoogleDriveService googleDriveService;
+    private final com.example.learnandquiz.service.DocumentTextExtractorService textExtractorService;
 
     public MaterialServiceImpl(MaterialRepository materialRepository,
                                MaterialLockRepository materialLockRepository,
-                               UserRepository userRepository) {
+                               UserRepository userRepository,
+                               com.example.learnandquiz.service.GoogleDriveService googleDriveService,
+                               com.example.learnandquiz.service.DocumentTextExtractorService textExtractorService) {
         this.materialRepository = materialRepository;
         this.materialLockRepository = materialLockRepository;
         this.userRepository = userRepository;
+        this.googleDriveService = googleDriveService;
+        this.textExtractorService = textExtractorService;
     }
 
     @Override
@@ -142,5 +149,29 @@ public class MaterialServiceImpl implements MaterialService {
     @Override
     public void delete(Long id) {
         materialRepository.deleteById(id);
+    }
+
+    @Override
+    public void extractAndSaveContent(Long materialId) {
+        Material material = findById(materialId);
+        if (material.getDriveFileId() != null && !material.getDriveFileId().isBlank()) {
+            try {
+                // Determine mimeType loosely or just call extract
+                String content = googleDriveService.getFileContent(material.getDriveFileId(), getMimeTypeFromMaterial(material));
+                if (content != null && !content.isBlank()) {
+                    material.setContent(content);
+                    materialRepository.save(material);
+                }
+            } catch (Exception e) {
+                // Ignore errors during background extraction
+            }
+        }
+    }
+
+    private String getMimeTypeFromMaterial(Material material) {
+        if (material.getType() == Material.Type.pdf) return "application/pdf";
+        if (material.getType() == Material.Type.office) return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        if (material.getType() == Material.Type.text) return "text/plain";
+        return null;
     }
 }

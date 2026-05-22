@@ -75,6 +75,16 @@ public class LearnController {
             ra.addFlashAttribute("error", "Bạn không có quyền truy cập bài học này.");
             return "redirect:/learn/category/" + material.getCategory().getId();
         }
+
+        if (material.getContent() == null || material.getContent().isBlank()) {
+            try {
+                materialService.extractAndSaveContent(id);
+                material = materialService.findById(id);
+            } catch (Exception e) {
+                // Silently fail, will display iframe fallback
+            }
+        }
+
         List<Material> siblings = materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId());
         List<Comment> comments = commentService.getCommentsByMaterialIdWithUser(material.getId());
         List<Quiz> quizzes = quizService.findPublishedByMaterialId(material.getId());

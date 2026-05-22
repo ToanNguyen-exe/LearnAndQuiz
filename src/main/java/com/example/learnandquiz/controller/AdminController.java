@@ -155,7 +155,7 @@ public class AdminController {
         try {
             applyDriveFile(material, file);
             material.setType(detectMaterialType(file));
-        } catch (IOException | IllegalStateException e) {
+        } catch (Exception e) {
             bindingResult.rejectValue("fileUrl", "file.upload.error", "Lỗi khi tải file lên Google Drive: " + e.getMessage());
             model.addAttribute("material", material);
             model.addAttribute("errors", getFieldErrors(bindingResult));
@@ -213,7 +213,7 @@ public class AdminController {
                 material.setFileSize(existing.getFileSize());
                 material.setType(existing.getType());
             }
-        } catch (IOException | IllegalStateException e) {
+        } catch (Exception e) {
             bindingResult.rejectValue("fileUrl", "file.upload.error", "Lỗi khi tải file lên Google Drive: " + e.getMessage());
             model.addAttribute("material", material);
             model.addAttribute("errors", getFieldErrors(bindingResult));
@@ -428,7 +428,7 @@ public class AdminController {
         return "admin/manage-results";
     }
 
-    private void applyDriveFile(Material material, MultipartFile file) throws IOException {
+    private void applyDriveFile(Material material, MultipartFile file) throws Exception {
         DriveFileResponse uploadedFile = googleDriveService.uploadFile(file);
         material.setFileUrl(uploadedFile.getFileUrl());
         material.setPreviewUrl(uploadedFile.getPreviewUrl());

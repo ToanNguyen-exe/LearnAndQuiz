@@ -60,6 +60,9 @@ public class Material {
     @Column(name = "code_snippet", columnDefinition = "LONGTEXT")
     private String codeSnippet;
 
+    @Column(name = "content", columnDefinition = "LONGTEXT")
+    private String content;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "uploaded_by")
     private User uploadedBy;

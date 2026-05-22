@@ -63,6 +63,12 @@
 
                 <div class="reader-body">
                     <c:choose>
+                        <c:when test="${not empty material.content}">
+                            <div class="article-content">
+                                <pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit;">${material.content}</pre>
+                            </div>
+                        </c:when>
+
                         <c:when test="${material.type == 'pdf'}">
                             <iframe class="reader-frame"
                                     src="${not empty material.previewUrl ? material.previewUrl : material.fileUrl}"

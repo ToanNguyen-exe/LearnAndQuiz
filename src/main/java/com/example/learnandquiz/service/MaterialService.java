@@ -21,4 +21,5 @@ public interface MaterialService {
     Material create(Material material);
     Material update(Long id, Material updated);
     void delete(Long id);
+    void extractAndSaveContent(Long materialId);
 }
