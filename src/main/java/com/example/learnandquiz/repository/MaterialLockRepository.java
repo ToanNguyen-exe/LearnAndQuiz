@@ -11,4 +11,5 @@ public interface MaterialLockRepository extends JpaRepository<MaterialLock, Long
     boolean existsByUserIdAndMaterialId(Long userId, Long materialId);
     void deleteByUserIdAndMaterialId(Long userId, Long materialId);
     List<MaterialLock> findByUserId(Long userId);
+    void deleteByMaterialId(Long materialId);
 }
