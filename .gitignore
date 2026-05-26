@@ -56,3 +56,11 @@ bin/
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+
+### Log Files ###
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+### Claude Code ###
+.claude/

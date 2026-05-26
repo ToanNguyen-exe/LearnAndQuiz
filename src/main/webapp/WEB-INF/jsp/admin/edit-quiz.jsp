@@ -55,7 +55,6 @@
                 <div class="form-group">
                     <label>Loại bài học</label>
                     <select name="activityType" class="form-control">
-                        <option value="lecture"  ${quiz.activityType == 'lecture'  ? 'selected' : ''}>📖 Bài giảng / Bài đọc</option>
                         <option value="practice" ${quiz.activityType == 'practice' ? 'selected' : ''}>🛠 Thực hành</option>
                         <option value="exercise" ${quiz.activityType == 'exercise' ? 'selected' : ''}>✍ Bài tập</option>
                         <option value="quiz"     ${quiz.activityType == 'quiz'     ? 'selected' : ''}>❓ Quiz</option>
@@ -68,6 +67,10 @@
                         <option value="medium" ${quiz.difficulty == 'medium' ? 'selected' : ''}>⚡ Trung bình</option>
                         <option value="hard"   ${quiz.difficulty == 'hard'   ? 'selected' : ''}>🔥 Khó</option>
                     </select>
+                </div>
+                <div class="form-group">
+                    <label>Thời gian làm bài (phút)</label>
+                    <input type="number" name="timeLimit" class="form-control" value="${quiz.timeLimit}" min="1" max="180" required>
                 </div>
             </div>
             <div class="form-actions">

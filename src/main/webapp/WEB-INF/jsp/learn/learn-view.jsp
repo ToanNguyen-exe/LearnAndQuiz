@@ -23,9 +23,7 @@
         <span class="breadcrumb-sep">›</span>
         <a href="/learn">My courses</a>
         <span class="breadcrumb-sep">›</span>
-        <a href="/learn">BC-JAVA-APJ_2.1</a>
-        <span class="breadcrumb-sep">›</span>
-        <a href="/learn">${material.category.name}</a>
+        <a href="/learn/category/${material.category.id}">${material.category.name}</a>
         <span class="breadcrumb-sep">›</span>
         <span class="current">[Bài đọc] ${material.title}</span>
     </nav>
@@ -36,15 +34,15 @@
         <aside class="reader-sidebar" aria-label="Danh sách bài đọc">
             <div class="sidebar-header">
                 <h3>${material.category.name}</h3>
-                <p>${siblings.size()} bài học</p>
+                <p>${activities.size()} bài học</p>
             </div>
             <div class="sidebar-list">
-                <c:forEach var="sib" items="${siblings}" varStatus="st">
-                    <a href="/learn/material/${sib.id}"
-                       class="sidebar-item ${sib.id == material.id ? 'active' : ''}"
-                       title="${sib.title}">
+                <c:forEach var="act" items="${activities}" varStatus="st">
+                    <a href="${act.type == 'quiz' ? '/user/quiz/'.concat(act.id).concat('/start') : '/learn/material/'.concat(act.id)}"
+                       class="sidebar-item ${act.type != 'quiz' && act.id == material.id ? 'active' : ''}"
+                       title="${act.title}">
                         <span class="item-num">${st.index + 1}</span>
-                        <span class="item-title">${sib.title}</span>
+                        <span class="item-title">${act.title}</span>
                         <span class="item-check" aria-hidden="true">✓</span>
                     </a>
                 </c:forEach>
@@ -83,6 +81,17 @@
                                 <source src="${material.fileUrl}">
                                 Trình duyệt của bạn không hỗ trợ phát video này.
                             </video>
+                        </c:when>
+
+                        <c:when test="${material.type == 'video_link'}">
+                            <div class="video-embed-container">
+                                <iframe class="reader-frame"
+                                        src="${material.fileUrl}"
+                                        title="${material.title}"
+                                        allowfullscreen
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                                </iframe>
+                            </div>
                         </c:when>
 
                         <c:when test="${material.type == 'image'}">
@@ -165,7 +174,33 @@
                 </div>
             </section>
 
-            <!-- Navigation -->
+            <!-- Quiz Section -->
+            <c:if test="${not empty quizzesForMaterial}">
+                <section class="comments-card">
+                    <div class="comments-header">
+                        <h2>📝 Quiz liên quan</h2>
+                        <span>${quizzesForMaterial.size()} quiz</span>
+                    </div>
+                    <div class="lessons-list">
+                        <c:forEach var="quiz" items="${quizzesForMaterial}">
+                            <div class="lesson-item" style="border-bottom: 1px solid #f0f1f3; padding: 0.7rem 0;">
+                                <div class="lesson-icon">📋</div>
+                                <a href="/user/quiz/${quiz.id}/start" class="lesson-name">
+                                    ${quiz.title}
+                                </a>
+                                <c:if test="${not empty quiz.difficulty}">
+                                    <span style="color:#9da3b4;font-size:0.92em;margin-left:0.7rem">Độ khó: ${quiz.difficulty}</span>
+                                </c:if>
+                                <c:if test="${not empty quiz.timeLimit}">
+                                    <span style="color:#b0b7c2;font-size:0.91em;margin-left:0.55rem">⏱ ${quiz.timeLimit} phút</span>
+                                </c:if>
+                            </div>
+                        </c:forEach>
+                    </div>
+                </section>
+            </c:if>
+
+
             <c:set var="prevMat" value="${null}"/>
             <c:set var="nextMat" value="${null}"/>
             <c:set var="currentIndex" value="0"/>

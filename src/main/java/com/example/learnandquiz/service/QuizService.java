@@ -20,6 +20,7 @@ public interface QuizService {
     Quiz createQuiz(Quiz quiz);
     Quiz updateQuiz(Long id, Quiz quiz);
     void deleteQuiz(Long id);
+    void updateSortOrder(Long quizId, Integer sortOrder);
     void publishQuiz(Long id);
     void unpublishQuiz(Long id);
 

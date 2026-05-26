@@ -53,12 +53,16 @@ public class Quiz {
     private Status status = Status.draft;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "activity_type", columnDefinition = "ENUM('lecture','practice','exercise','quiz') DEFAULT 'quiz'")
+    @Column(name = "activity_type", columnDefinition = "ENUM('practice','exercise','quiz') DEFAULT 'quiz'")
     @Builder.Default
     private ActivityType activityType = ActivityType.quiz;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    @Column(name = "sort_order")
+    @Builder.Default
+    private Integer sortOrder = 0;
 
     @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Question> questions;
@@ -70,5 +74,5 @@ public class Quiz {
 
     public enum Difficulty { easy, medium, hard }
     public enum Status { draft, published }
-    public enum ActivityType { lecture, practice, exercise, quiz }
+    public enum ActivityType { practice, exercise, quiz }
 }

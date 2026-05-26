@@ -6,15 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${category.name} - LearnAndQuiz</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/learn-page.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
 
-<div class="page-container">
+<div class="page-container category-page">
     <header class="module-header">
         <div class="module-title-wrap">
             <h1 class="module-title">${category.name}</h1>
@@ -26,11 +26,23 @@
         <ul class="lessons-list">
             <c:forEach var="activity" items="${allActivities}" varStatus="status">
                 <li class="lesson-item">
-                    <div class="lesson-icon">📄</div>
-                    <a href="${activity.type == 'quiz' ? '/user/quiz/'.concat(activity.data.id).concat('/start') : '/learn/material/'.concat(activity.data.id)}" class="lesson-name">
-                        ${activity.type == 'quiz' ? '[Quiz] ' : '[Bài đọc] '}${activity.data.title}
+                    <div class="lesson-icon">
+                        <c:if test="${activity.type == 'quiz'}">
+                            <i class="fas fa-circle-question text-xl"></i> <!-- fa-solid text-2xl h-6 flex items-center justify-center -->
+                        </c:if>
+                        <c:if test="${activity.type == 'video' || activity.type == 'video_link'}">
+                            <i class="fas fa-film text-xl"></i>
+                        </c:if>
+                        <c:if test="${activity.type != 'quiz' && activity.type != 'video' && activity.type != 'video_link'}">
+                            <i class="fas fa-file-lines text-xl"></i>
+                        </c:if>
+                    </div>
+                    <a href="${activity.type == 'quiz' ? '/user/quiz/'.concat(activity.id).concat('/start') : '/learn/material/'.concat(activity.id)}" class="lesson-name">
+                        <c:if test="${activity.type == 'quiz'}">[Quiz] </c:if>
+                        <c:if test="${activity.type == 'video' || activity.type == 'video_link'}">[Video] </c:if>
+                        <c:if test="${activity.type != 'quiz' && activity.type != 'video' && activity.type != 'video_link'}">[Bài đọc] </c:if>${activity.title}
                     </a>
-                    <input type="checkbox" class="lesson-checkbox" data-id="${activity.data.id}" data-type="${activity.type}">
+                    <input type="checkbox" class="lesson-checkbox" data-id="${activity.id}" data-type="${activity.type}">
                 </li>
             </c:forEach>
         </ul>

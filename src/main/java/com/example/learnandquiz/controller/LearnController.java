@@ -18,9 +18,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.time.format.DateTimeFormatter;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/learn")
@@ -51,9 +53,9 @@ public class LearnController {
             currentUser = userService.findByUsername(userDetails.getUsername());
         }
 
-        java.util.List<java.util.Map<String, Object>> courseData = new java.util.ArrayList<>();
+        List<Map<String, Object>> courseData = new ArrayList<>();
         for (Category cat : categories) {
-            java.util.Map<String, Object> courseMap = new java.util.HashMap<>();
+            Map<String, Object> courseMap = new HashMap<>();
             courseMap.put("id", cat.getId());
             courseMap.put("name", cat.getName());
 
@@ -64,26 +66,7 @@ public class LearnController {
                 materials = materialService.findByCategoryId(cat.getId());
             }
             List<Quiz> quizzes = quizService.findPublishedByCategoryId(cat.getId());
-
-            java.util.List<java.util.Map<String, Object>> activities = new java.util.ArrayList<>();
-            for (Material m : materials) {
-                java.util.Map<String, Object> map = new java.util.HashMap<>();
-                map.put("id", m.getId());
-                map.put("title", m.getTitle());
-                map.put("type", "material");
-                map.put("createdAt", m.getCreatedAt());
-                activities.add(map);
-            }
-            for (Quiz q : quizzes) {
-                java.util.Map<String, Object> map = new java.util.HashMap<>();
-                map.put("id", q.getId());
-                map.put("title", q.getTitle());
-                map.put("type", "quiz");
-                map.put("createdAt", q.getCreatedAt());
-                activities.add(map);
-            }
-
-            activities.sort((a, b) -> ((java.time.LocalDateTime) a.get("createdAt")).compareTo((java.time.LocalDateTime) b.get("createdAt")));
+            List<Map<String, Object>> activities = buildSummaryActivities(materials, quizzes);
 
             courseMap.put("activities", activities);
             courseMap.put("materialCount", materials.size());
@@ -95,6 +78,42 @@ public class LearnController {
         model.addAttribute("courseData", courseData);
         model.addAttribute("search", search);
         return "learn/learn-index";
+    }
+
+    private Map<String, Object> toActivityMap(Material m) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("id", m.getId());
+        map.put("title", m.getTitle());
+        map.put("type", m.getType().name().toLowerCase());
+        map.put("createdAt", m.getCreatedAt());
+        map.put("sortOrder", m.getSortOrder() == null ? 0 : m.getSortOrder());
+        return map;
+    }
+
+    private Map<String, Object> toActivityMap(Quiz q) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("id", q.getId());
+        map.put("title", q.getTitle());
+        map.put("type", "quiz");
+        map.put("createdAt", q.getCreatedAt());
+        map.put("sortOrder", q.getSortOrder() == null ? 0 : q.getSortOrder());
+        return map;
+    }
+
+    private List<Map<String, Object>> buildSummaryActivities(List<Material> materials, List<Quiz> quizzes) {
+        List<Map<String, Object>> activities = new ArrayList<>();
+        for (Material m : materials) {
+            activities.add(toActivityMap(m));
+        }
+        for (Quiz q : quizzes) {
+            activities.add(toActivityMap(q));
+        }
+        activities.sort((a, b) -> {
+            int sortCompare = Integer.compare((Integer) a.get("sortOrder"), (Integer) b.get("sortOrder"));
+            if (sortCompare != 0) return sortCompare;
+            return ((LocalDateTime) a.get("createdAt")).compareTo((LocalDateTime) b.get("createdAt"));
+        });
+        return activities;
     }
 
     @GetMapping("/category/{categoryId}")
@@ -109,23 +128,7 @@ public class LearnController {
 
         List<Quiz> quizzesInCategory = quizService.findPublishedByCategoryId(category.getId());
 
-        java.util.List<java.util.Map<String, Object>> activities = new java.util.ArrayList<>();
-        for (Material m : materials) {
-            java.util.Map<String, Object> map = new java.util.HashMap<>();
-            map.put("type", "material");
-            map.put("data", m);
-            map.put("createdAt", m.getCreatedAt());
-            activities.add(map);
-        }
-        for (Quiz q : quizzesInCategory) {
-            java.util.Map<String, Object> map = new java.util.HashMap<>();
-            map.put("type", "quiz");
-            map.put("data", q);
-            map.put("createdAt", q.getCreatedAt());
-            activities.add(map);
-        }
-
-        activities.sort((a, b) -> ((java.time.LocalDateTime) a.get("createdAt")).compareTo((java.time.LocalDateTime) b.get("createdAt")));
+        List<Map<String, Object>> activities = buildSummaryActivities(materials, quizzesInCategory);
 
         model.addAttribute("category", category);
         model.addAttribute("materials", materials);
@@ -156,10 +159,16 @@ public class LearnController {
         }
 
         List<Material> siblings = materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId());
+        List<Quiz> quizzesForMaterial = quizService.findPublishedByMaterialId(material.getId());
+        List<Quiz> quizzesInCategory = quizService.findPublishedByCategoryId(material.getCategory().getId());
         List<Comment> comments = commentService.getCommentsByMaterialIdWithUser(material.getId());
 
         model.addAttribute("material", material);
         model.addAttribute("siblings", siblings);
+        model.addAttribute("quizzesForMaterial", quizzesForMaterial);
+
+        List<Map<String, Object>> activities = buildSummaryActivities(siblings, quizzesInCategory);
+        model.addAttribute("activities", activities);
         model.addAttribute("comments", comments);
         model.addAttribute("currentUser", currentUser);
         return "learn/learn-view";

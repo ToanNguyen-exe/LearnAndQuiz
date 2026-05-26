@@ -6,15 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tài liệu học - LearnAndQuiz</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/learn-page.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            background-color: #eef2f5;
+            background-color: #e8edf3;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            color: #1a1d2e;
+            color: #172033;
             padding: 20px 0 40px;
         }
 
@@ -66,9 +66,9 @@
         }
 
         .module-card {
-            background: #fff;
+            background: #f6f8fb;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
             padding: 1.5rem;
             margin-bottom: 1.5rem;
             display: flex;
@@ -76,7 +76,7 @@
             justify-content: space-between;
             cursor: pointer;
             transition: all 0.2s;
-            border: 1px solid transparent;
+            border: 1px solid #d4dde8;
         }
 
         .module-card:hover {
@@ -312,12 +312,10 @@
     <nav class="breadcrumb" id="mainBreadcrumb">
         <a href="/user/dashboard">Dashboard</a>
         <span class="breadcrumb-sep">›</span>
-        <a href="/learn">My courses</a>
-        <span class="breadcrumb-sep">›</span>
-        <span class="current" id="bcCourseName">BC-JAVA-APJ_2.1</span>
+        <span class="current" id="bcCourseName">Tất cả bài học</span>
     </nav>
 
-    <h1 class="page-title" id="pageMainTitle">BC-JAVA-APJ_2.1</h1>
+    <h1 class="page-title" id="pageMainTitle">Tất cả bài học</h1>
 
     <!-- MODULES VIEW -->
     <div id="modulesView">
@@ -443,12 +441,21 @@
 
             const icon = document.createElement('div');
             icon.className = 'lesson-icon';
-            icon.textContent = '📄';
+            let iconHtml = '<i class="fas fa-file-lines text-xl"></i>';
+            let prefix = '[Bài đọc] ';
+            if (activity.type === 'quiz') {
+                iconHtml = '<i class="fas fa-circle-question text-xl"></i>';
+                prefix = '[Quiz] ';
+            } else if (activity.type === 'video' || activity.type === 'video_link') {
+                iconHtml = '<i class="fas fa-film text-xl"></i>';
+                prefix = '[Video] ';
+            }
+            icon.innerHTML = iconHtml;
 
             const link = document.createElement('a');
             link.href = activity.url;
             link.className = 'lesson-name';
-            link.textContent = (activity.type === 'quiz' ? '[Quiz] ' : '[Bài đọc] ') + activity.title;
+            link.textContent = prefix + activity.title;
 
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
