@@ -14,13 +14,11 @@ public interface QuizService {
     // Quiz CRUD
     List<Quiz> findAllPublished();
     List<Quiz> findPublishedByMaterialId(Long materialId);
-    List<Quiz> findPublishedByCategoryId(Long categoryId);
     List<Quiz> findAll();
     Quiz findById(Long id);
     Quiz createQuiz(Quiz quiz);
     Quiz updateQuiz(Long id, Quiz quiz);
     void deleteQuiz(Long id);
-    void updateSortOrder(Long quizId, Integer sortOrder);
     void publishQuiz(Long id);
     void unpublishQuiz(Long id);
 

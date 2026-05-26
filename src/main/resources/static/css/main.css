@@ -16,14 +16,14 @@
     --success: #10b981;
     --warning: #f59e0b;
     --danger: #ef4444;
-    --text: #172033;
-    --text-muted: #5f6f85;
-    --text-light: #8795aa;
-    --bg: #eef2f6;
-    --bg-alt: #e5ebf2;
-    --card-bg: #f9fafc;
-    --border: #cfd8e3;
-    --border-light: #dde4ed;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+    --bg: #f8fafc;
+    --bg-alt: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
     --radius: 10px;
     --radius-lg: 16px;
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -39,8 +39,8 @@ body {
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    font-size: 1.125rem;
-    line-height: 1.65;
+    font-size: 0.9375rem;
+    line-height: 1.6;
 }
 
 ::-webkit-scrollbar {
@@ -76,7 +76,7 @@ body {
 }
 
 .navbar-brand a {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 800;
     color: var(--primary);
     text-decoration: none;
@@ -84,16 +84,6 @@ body {
     align-items: center;
     gap: 0.4rem;
     letter-spacing: -0.02em;
-}
-
-.navbar-menu a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
-    padding: 0.45rem 0.85rem;
-    border-radius: 7px;
-    transition: all 0.15s;
 }
 
 .navbar-brand a::before {
@@ -243,12 +233,12 @@ body {
     flex: 1;
     min-width: 0;
     padding: 2rem 2.5rem;
-    max-width: 1320px;
+    max-width: 1100px;
 }
 
 /* ===== CONTAINER ===== */
 .container {
-    max-width: 1440px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 2rem 2.5rem;
 }
@@ -543,7 +533,7 @@ body {
     gap: 0.4rem;
     padding: 0.55rem 1.1rem;
     border-radius: 8px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 600;
     border: none;
     cursor: pointer;
@@ -699,7 +689,7 @@ body {
 
 .auth-container {
     width: 100%;
-    max-width: 504px;
+    max-width: 420px;
     padding: 1rem;
     position: relative;
     z-index: 1;
@@ -708,7 +698,7 @@ body {
 .auth-card {
     background: white;
     border-radius: 20px;
-    padding: 3rem;
+    padding: 2.5rem;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
 }
 
@@ -739,7 +729,7 @@ body {
 }
 
 .auth-title {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     font-weight: 800;
     text-align: center;
     margin-bottom: 0.3rem;
@@ -750,14 +740,14 @@ body {
 .auth-subtitle {
     text-align: center;
     color: var(--text-muted);
-    font-size: 0.95rem;
-    margin-bottom: 2rem;
+    font-size: 0.875rem;
+    margin-bottom: 1.75rem;
 }
 
 .auth-link {
     text-align: center;
-    margin-top: 1.5rem;
-    font-size: 0.95rem;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
     color: var(--text-muted);
 }
 
@@ -774,10 +764,10 @@ body {
 
 .form-group label {
     display: block;
-    font-size: 1rem;
+    font-size: 0.8375rem;
     font-weight: 600;
     color: var(--text);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
 }
 
 .form-group input,
@@ -785,15 +775,15 @@ body {
 .form-group select,
 .form-control {
     width: 100%;
-    padding: 0.75rem 1rem;
+    padding: 0.6rem 0.9rem;
     border: 2px solid var(--border);
     border-radius: 8px;
-    font-size: 1rem;
+    font-size: 0.875rem;
     color: var(--text);
     background: white;
     transition: border-color 0.15s, box-shadow 0.15s;
     outline: none;
-    font-family: 'Times New Roman', Times, serif;
+    font-family: inherit;
 }
 
 .form-group input:focus,
@@ -1972,7 +1962,7 @@ body {
 
 @media (max-width: 768px) {
     body {
-        font-size: 1rem;
+        font-size: 0.9rem;
     }
 
     .container, .main-content {

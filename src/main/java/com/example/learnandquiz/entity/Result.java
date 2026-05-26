@@ -36,6 +36,8 @@ public class Result {
     @Column(name = "wrong_answers")
     private Integer wrongAnswers;
 
+    @Column(name = "percent_score", precision = 5, scale = 2)
+    private BigDecimal percentScore;
 
     @Column(name = "completed_at")
     private LocalDateTime completedAt;

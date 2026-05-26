@@ -53,18 +53,13 @@ public class QuizServiceImpl implements QuizService {
     }
 
     @Override
-    public List<Quiz> findPublishedByCategoryId(Long categoryId) {
-        return quizRepository.findPublishedByCategoryId(categoryId);
-    }
-
-    @Override
     public List<Quiz> findAll() {
         return quizRepository.findAll();
     }
 
     @Override
     public Quiz findById(Long id) {
-        return quizRepository.findByIdWithCategoryAndMaterial(id)
+        return quizRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy quiz với id: " + id));
     }
 
@@ -94,33 +89,8 @@ public class QuizServiceImpl implements QuizService {
     }
 
     @Override
-    public void updateSortOrder(Long quizId, Integer sortOrder) {
-        Quiz quiz = findById(quizId);
-        quiz.setSortOrder(sortOrder);
-        quizRepository.save(quiz);
-    }
-
-    @Override
     public void publishQuiz(Long id) {
         Quiz quiz = findById(id);
-        List<Question> questions = questionRepository.findByQuizIdOrderById(id);
-        if (questions.isEmpty()) {
-            throw new IllegalArgumentException("Quiz cần ít nhất 1 câu hỏi trước khi hoàn thành.");
-        }
-
-        for (Question q : questions) {
-            if (q.getOptions() == null || q.getOptions().size() < 2) {
-                throw new IllegalArgumentException("Câu hỏi '" + q.getQuestionText() + "' phải có ít nhất 2 đáp án.");
-            }
-            long correctCount = q.getOptions().stream().filter(opt -> Boolean.TRUE.equals(opt.getIsCorrect())).count();
-            if (correctCount < 1) {
-                throw new IllegalArgumentException("Câu hỏi '" + q.getQuestionText() + "' chưa có đáp án đúng.");
-            }
-            if (q.getQuestionType() == Question.QuestionType.single && correctCount > 1) {
-                throw new IllegalArgumentException("Câu hỏi '" + q.getQuestionText() + "' là chọn 1 nhưng đang có " + correctCount + " đáp án đúng.");
-            }
-        }
-
         quiz.setStatus(Quiz.Status.published);
         quizRepository.save(quiz);
     }
@@ -198,50 +168,60 @@ public class QuizServiceImpl implements QuizService {
 
         Quiz quiz = session.getQuiz();
         List<Question> questions = quiz.getQuestions();
-        int correctCount = 0;
+        int correct = 0;
+        int partial = 0;
         int total = questions.size();
 
         for (Question question : questions) {
+            Set<Long> validOptionIds = question.getOptions().stream()
+                    .map(QuestionOption::getId)
+                    .collect(Collectors.toSet());
+            Set<Long> chosenOptionIds = answers.getOrDefault(question.getId(), Collections.emptyList()).stream()
+                    .filter(validOptionIds::contains)
+                    .collect(Collectors.toSet());
+
+            if (chosenOptionIds.isEmpty()) continue;
+
             Set<Long> correctOptionIds = question.getOptions().stream()
                     .filter(o -> Boolean.TRUE.equals(o.getIsCorrect()))
                     .map(QuestionOption::getId)
                     .collect(Collectors.toSet());
 
-            List<Long> chosenOptionIds = answers.getOrDefault(question.getId(), Collections.emptyList());
-            Set<Long> chosenSet = new HashSet<>(chosenOptionIds);
+            boolean isSingleChoice = question.getQuestionType() == Question.QuestionType.single;
+            boolean invalidSingleChoice = isSingleChoice && chosenOptionIds.size() != 1;
+            boolean hasWrongChoice = chosenOptionIds.stream().anyMatch(id -> !correctOptionIds.contains(id));
+            boolean hasCorrectChoice = chosenOptionIds.stream().anyMatch(correctOptionIds::contains);
+            boolean isFullyCorrect = !invalidSingleChoice && chosenOptionIds.equals(correctOptionIds);
+            boolean isPartialCorrect = !isSingleChoice && !isFullyCorrect && hasCorrectChoice && !hasWrongChoice;
 
-            if (!chosenSet.isEmpty() && chosenSet.equals(correctOptionIds)) {
-                correctCount++;
-            }
+            if (isFullyCorrect) correct++;
+            if (isPartialCorrect) partial++;
 
-            // Lưu câu trả lời của user (tùy chọn, giữ nguyên logic cũ nếu cần)
-            for (QuestionOption opt : question.getOptions()) {
-                if (chosenSet.contains(opt.getId())) {
-                    userAnswerRepository.save(UserAnswer.builder()
-                            .session(session)
-                            .question(question)
-                            .option(opt)
-                            .isCorrect(correctSetEquals(chosenSet, correctOptionIds))
-                            .build());
-                }
+            for (QuestionOption chosenOption : question.getOptions()) {
+                if (!chosenOptionIds.contains(chosenOption.getId())) continue;
+                userAnswerRepository.save(UserAnswer.builder()
+                        .session(session)
+                        .question(question)
+                        .option(chosenOption)
+                        .isCorrect(isFullyCorrect)
+                        .build());
             }
         }
 
         BigDecimal score = total > 0
-                ? BigDecimal.valueOf((double) correctCount * 100 / total).setScale(2, RoundingMode.HALF_UP)
+                ? BigDecimal.valueOf(((double) correct + partial * 0.5) / total * 10).setScale(2, RoundingMode.HALF_UP)
                 : BigDecimal.ZERO;
+        BigDecimal percentScore = score.multiply(BigDecimal.TEN).setScale(2, RoundingMode.HALF_UP);
+        int wrong = total - correct - partial;
 
         return resultRepository.save(Result.builder()
                 .session(session)
                 .score(score)
+                .percentScore(percentScore)
                 .totalQuestions(total)
-                .correctAnswers(correctCount)
-                .wrongAnswers(total - correctCount)
+                .correctAnswers(correct)
+                .wrongAnswers(wrong)
                 .build());
-    }
-
-    private boolean correctSetEquals(Set<Long> chosen, Set<Long> correct) {
-        return !chosen.isEmpty() && chosen.equals(correct);
     }
 
     @Override

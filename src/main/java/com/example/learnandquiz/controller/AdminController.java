@@ -21,10 +21,6 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -114,7 +110,6 @@ public class AdminController {
     public String manageMaterials(Model model) {
         model.addAttribute("materials", materialService.findAll());
         model.addAttribute("categories", categoryRepository.findAll());
-        model.addAttribute("categoryActivities", buildAdminCategoryActivities());
         return "admin/manage-materials";
     }
 
@@ -130,9 +125,7 @@ public class AdminController {
     public String createMaterial(@Valid @ModelAttribute Material material,
                                  BindingResult bindingResult,
                                  @RequestParam(required = false) Long categoryId,
-                                 @RequestParam(required = false) String videoUrl,
-                                 @RequestParam(required = false) MultipartFile file,
-                                 @RequestParam(defaultValue = "auto") String materialType,
+                                 @RequestParam("file") MultipartFile file,
                                  @AuthenticationPrincipal UserDetails userDetails,
                                  Model model,
                                  RedirectAttributes ra) {
@@ -144,11 +137,8 @@ public class AdminController {
                     .orElseThrow(() -> new IllegalArgumentException("Category không tồn tại"));
         }
 
-        boolean isVideoLink = "video_link".equals(materialType);
-        if (!isVideoLink && (file == null || file.isEmpty())) {
-            bindingResult.rejectValue("fileUrl", "file.required", "Vui lòng chọn một file bài học hoặc nhập URL video.");
-        } else if (isVideoLink && (videoUrl == null || videoUrl.isBlank())) {
-            bindingResult.rejectValue("fileUrl", "video.url.required", "Vui lòng nhập URL video.");
+        if (file.isEmpty()) {
+            bindingResult.rejectValue("fileUrl", "file.required", "Vui lòng chọn một file bài học.");
         }
 
         User uploader = userService.findByUsername(userDetails.getUsername());
@@ -163,25 +153,10 @@ public class AdminController {
         }
 
         try {
-            if (isVideoLink) {
-                String embedUrl = toVideoEmbedUrl(videoUrl);
-                material.setType(Material.Type.video_link);
-                material.setFileUrl(embedUrl);
-                material.setPreviewUrl(embedUrl);
-            } else {
-                if (!file.isEmpty()) {
-                    applyDriveFile(material, file);
-                    if ("practice".equals(materialType)) {
-                        material.setType(Material.Type.practice);
-                    } else if ("exercise".equals(materialType)) {
-                        material.setType(Material.Type.exercise);
-                    } else {
-                        material.setType(detectMaterialType(file));
-                    }
-                }
-            }
+            applyDriveFile(material, file);
+            material.setType(detectMaterialType(file));
         } catch (Exception e) {
-            bindingResult.rejectValue("fileUrl", "file.upload.error", "Lỗi khi xử lý bài học: " + e.getMessage());
+            bindingResult.rejectValue("fileUrl", "file.upload.error", "Lỗi khi tải file lên Google Drive: " + e.getMessage());
             model.addAttribute("material", material);
             model.addAttribute("errors", getFieldErrors(bindingResult));
             model.addAttribute("categories", categoryRepository.findAll());
@@ -207,9 +182,7 @@ public class AdminController {
                                @Valid @ModelAttribute Material material,
                                BindingResult bindingResult,
                                @RequestParam(required = false) Long categoryId,
-                               @RequestParam(required = false) String videoUrl,
-                               @RequestParam(required = false) MultipartFile file,
-                               @RequestParam(defaultValue = "auto") String materialType,
+                               @RequestParam("file") MultipartFile file,
                                Model model,
                                RedirectAttributes ra) {
         Category category = null;
@@ -229,21 +202,9 @@ public class AdminController {
         }
 
         try {
-            boolean isVideoLink = "video_link".equals(materialType);
-            if (isVideoLink) {
-                String embedUrl = toVideoEmbedUrl(videoUrl);
-                material.setType(Material.Type.video_link);
-                material.setFileUrl(embedUrl);
-                material.setPreviewUrl(embedUrl);
-            } else if (file != null && !file.isEmpty()) {
+            if (!file.isEmpty()) {
                 applyDriveFile(material, file);
-                if ("practice".equals(materialType)) {
-                    material.setType(Material.Type.practice);
-                } else if ("exercise".equals(materialType)) {
-                    material.setType(Material.Type.exercise);
-                } else {
-                    material.setType(detectMaterialType(file));
-                }
+                material.setType(detectMaterialType(file));
             } else {
                 Material existing = materialService.findById(id);
                 material.setFileUrl(existing.getFileUrl());
@@ -253,7 +214,7 @@ public class AdminController {
                 material.setType(existing.getType());
             }
         } catch (Exception e) {
-            bindingResult.rejectValue("fileUrl", "file.upload.error", "Lỗi khi xử lý bài học: " + e.getMessage());
+            bindingResult.rejectValue("fileUrl", "file.upload.error", "Lỗi khi tải file lên Google Drive: " + e.getMessage());
             model.addAttribute("material", material);
             model.addAttribute("errors", getFieldErrors(bindingResult));
             model.addAttribute("categories", categoryRepository.findAll());
@@ -273,31 +234,6 @@ public class AdminController {
         return "redirect:/admin/materials";
     }
 
-    @PostMapping("/materials/{id}/sort-order")
-    public String updateMaterialSortOrder(@PathVariable Long id,
-                                          @RequestParam Integer sortOrder,
-                                          RedirectAttributes ra) {
-        materialService.updateSortOrder(id, sortOrder);
-        ra.addFlashAttribute("success", "Cập nhật thứ tự thành công!");
-        return "redirect:/admin/materials";
-    }
-
-    @PostMapping("/activities/reorder")
-    public String reorderActivities(@RequestParam List<String> activityKeys,
-                                    RedirectAttributes ra) {
-        for (int i = 0; i < activityKeys.size(); i++) {
-            String[] parts = activityKeys.get(i).split(":");
-            Long id = Long.valueOf(parts[1]);
-            if ("material".equals(parts[0])) {
-                materialService.updateSortOrder(id, i + 1);
-            } else if ("quiz".equals(parts[0])) {
-                quizService.updateSortOrder(id, i + 1);
-            }
-        }
-        ra.addFlashAttribute("success", "Đã cập nhật thứ tự bài học và quiz!");
-        return "redirect:/admin/materials";
-    }
-
 
     @GetMapping("/quizzes")
     public String manageQuizzes(Model model) {
@@ -311,43 +247,18 @@ public class AdminController {
         model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("materials", materialService.findAll());
         model.addAttribute("difficulties", Quiz.Difficulty.values());
-        model.addAttribute("activityTypes", Quiz.ActivityType.values());
         return "admin/create-quiz";
     }
 
     @PostMapping("/quizzes/create")
     public String createQuiz(@RequestParam String title,
                              @RequestParam(required = false) String description,
-                             @RequestParam(required = false) Long categoryId,
+                             @RequestParam Long categoryId,
                              @RequestParam(required = false) Long materialId,
                              @RequestParam(defaultValue = "medium") String difficulty,
-                             @RequestParam(required = false) Integer timeLimit,
-                             @RequestParam(defaultValue = "quiz") String activityType,
+                             @RequestParam(defaultValue = "30") Integer timeLimit,
                              @AuthenticationPrincipal UserDetails userDetails,
-                             Model model,
                              RedirectAttributes ra) {
-        Map<String, String> errors = new HashMap<>();
-        if (title == null || title.isBlank()) errors.put("title", "Tiêu đề không được để trống");
-        if (categoryId == null) errors.put("categoryId", "Vui lòng chọn danh mục");
-        if (timeLimit == null || timeLimit <= 0) errors.put("timeLimit", "Thời gian làm bài phải lớn hơn 0");
-        if (!errors.isEmpty()) {
-            model.addAttribute("errors", errors);
-            model.addAttribute("quiz", Quiz.builder()
-                    .title(title)
-                    .description(description)
-                    .timeLimit(timeLimit)
-                    .difficulty(Quiz.Difficulty.valueOf(difficulty))
-                    .activityType(Quiz.ActivityType.valueOf(activityType))
-                    .build());
-            model.addAttribute("categoryId", categoryId);
-            model.addAttribute("materialId", materialId);
-            model.addAttribute("categories", categoryRepository.findAll());
-            model.addAttribute("materials", materialService.findAll());
-            model.addAttribute("difficulties", Quiz.Difficulty.values());
-            model.addAttribute("activityTypes", Quiz.ActivityType.values());
-            return "admin/create-quiz";
-        }
-
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Category không tồn tại"));
         Material material = null;
@@ -366,13 +277,6 @@ public class AdminController {
             difficultyEnum = Quiz.Difficulty.medium;
         }
 
-        Quiz.ActivityType activityTypeEnum;
-        try {
-            activityTypeEnum = Quiz.ActivityType.valueOf(activityType.toLowerCase(Locale.ROOT));
-        } catch (Exception e) {
-            activityTypeEnum = Quiz.ActivityType.quiz;
-        }
-
         int safeTimeLimit = (timeLimit == null || timeLimit < 1) ? 30 : Math.min(timeLimit, 180);
 
         Quiz quiz = Quiz.builder()
@@ -383,7 +287,6 @@ public class AdminController {
                 .createdBy(creator)
                 .difficulty(difficultyEnum)
                 .timeLimit(safeTimeLimit)
-                .activityType(activityTypeEnum)
                 .build();
 
         Quiz saved = quizService.createQuiz(quiz);
@@ -397,41 +300,15 @@ public class AdminController {
         model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("materials", materialService.findAll());
         model.addAttribute("difficulties", Quiz.Difficulty.values());
-        model.addAttribute("activityTypes", Quiz.ActivityType.values());
         return "admin/edit-quiz";
     }
 
     @PostMapping("/quizzes/{id}/edit")
     public String editQuiz(@PathVariable Long id,
-                           @RequestParam String title,
-                           @RequestParam(required = false) String description,
-                           @RequestParam(required = false) Long categoryId,
+                           @ModelAttribute Quiz quiz,
+                           @RequestParam Long categoryId,
                            @RequestParam(required = false) Long materialId,
-                           @RequestParam(defaultValue = "medium") String difficulty,
-                           @RequestParam(required = false) Integer timeLimit,
-                           @RequestParam(defaultValue = "quiz") String activityType,
-                           Model model,
                            RedirectAttributes ra) {
-        Map<String, String> errors = new HashMap<>();
-        if (title == null || title.isBlank()) errors.put("title", "Tiêu đề không được để trống");
-        if (categoryId == null) errors.put("categoryId", "Vui lòng chọn danh mục");
-        if (timeLimit == null || timeLimit <= 0) errors.put("timeLimit", "Thời gian làm bài phải lớn hơn 0");
-
-        if (!errors.isEmpty()) {
-            model.addAttribute("errors", errors);
-            Quiz quiz = quizService.findById(id);
-            // Cập nhật các field tạm thời để hiển thị lại trên form
-            quiz.setTitle(title);
-            quiz.setDescription(description);
-            quiz.setTimeLimit(timeLimit);
-            model.addAttribute("quiz", quiz);
-            model.addAttribute("categories", categoryRepository.findAll());
-            model.addAttribute("materials", materialService.findAll());
-            model.addAttribute("difficulties", Quiz.Difficulty.values());
-            model.addAttribute("activityTypes", Quiz.ActivityType.values());
-            return "admin/edit-quiz";
-        }
-
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Category không tồn tại"));
         Material material = null;
@@ -441,33 +318,8 @@ public class AdminController {
                 throw new IllegalArgumentException("Bài học không thuộc danh mục đã chọn");
             }
         }
-
-        Quiz.Difficulty difficultyEnum;
-        try {
-            difficultyEnum = Quiz.Difficulty.valueOf(difficulty.toLowerCase(Locale.ROOT));
-        } catch (Exception e) {
-            difficultyEnum = Quiz.Difficulty.medium;
-        }
-
-        Quiz.ActivityType activityTypeEnum;
-        try {
-            activityTypeEnum = Quiz.ActivityType.valueOf(activityType.toLowerCase(Locale.ROOT));
-        } catch (Exception e) {
-            activityTypeEnum = Quiz.ActivityType.quiz;
-        }
-
-        int safeTimeLimit = (timeLimit == null || timeLimit < 1) ? 30 : Math.min(timeLimit, 180);
-
-        Quiz quiz = Quiz.builder()
-                .title(title)
-                .description(description)
-                .category(category)
-                .material(material)
-                .difficulty(difficultyEnum)
-                .timeLimit(safeTimeLimit)
-                .activityType(activityTypeEnum)
-                .build();
-
+        quiz.setCategory(category);
+        quiz.setMaterial(material);
         quizService.updateQuiz(id, quiz);
         ra.addFlashAttribute("success", "Cập nhật quiz thành công!");
         return "redirect:/admin/quizzes";
@@ -475,14 +327,9 @@ public class AdminController {
 
     @PostMapping("/quizzes/{id}/publish")
     public String publishQuiz(@PathVariable Long id, RedirectAttributes ra) {
-        try {
-            quizService.publishQuiz(id);
-            ra.addFlashAttribute("success", "Đã hoàn thành và công khai quiz!");
-            return "redirect:/admin/quizzes";
-        } catch (IllegalArgumentException e) {
-            ra.addFlashAttribute("error", e.getMessage());
-            return "redirect:/admin/quizzes/" + id + "/questions";
-        }
+        quizService.publishQuiz(id);
+        ra.addFlashAttribute("success", "Đã xuất bản quiz!");
+        return "redirect:/admin/quizzes";
     }
 
     @PostMapping("/quizzes/{id}/unpublish")
@@ -516,11 +363,6 @@ public class AdminController {
                               @RequestParam("optionContent") String[] optionContents,
                               @RequestParam(value = "correctOption", required = false) java.util.List<Integer> correctIndexes,
                               RedirectAttributes ra) {
-        if (questionText == null || questionText.isBlank()) {
-            ra.addFlashAttribute("error", "Vui lòng nhập nội dung câu hỏi.");
-            return "redirect:/admin/quizzes/" + quizId + "/questions";
-        }
-
         Question.QuestionType parsedType;
         try {
             parsedType = Question.QuestionType.valueOf(questionType.toLowerCase(Locale.ROOT));
@@ -528,22 +370,13 @@ public class AdminController {
             parsedType = Question.QuestionType.multiple;
         }
 
-        java.util.Set<Integer> correctSet = new java.util.HashSet<>();
-        if (correctIndexes != null) {
-            for (Integer idx : correctIndexes) {
-                correctSet.add(idx - 1);
-            }
-        }
+        java.util.Set<Integer> correctSet = correctIndexes == null
+                ? java.util.Collections.emptySet()
+                : new java.util.HashSet<>(correctIndexes);
 
-        Map<String, String> errors = new HashMap<>();
         java.util.List<QuestionOption> options = new java.util.ArrayList<>();
         for (int i = 0; i < optionContents.length; i++) {
-            boolean hasContent = optionContents[i] != null && !optionContents[i].isBlank();
-            if (correctSet.contains(i) && !hasContent) {
-                errors.put("options", "Đáp án đúng không được để trống nội dung.");
-                break;
-            }
-            if (!hasContent) continue;
+            if (optionContents[i] == null || optionContents[i].isBlank()) continue;
             options.add(QuestionOption.builder()
                     .content(optionContents[i].trim())
                     .isCorrect(correctSet.contains(i))
@@ -552,23 +385,16 @@ public class AdminController {
         }
 
         long correctCount = options.stream().filter(opt -> Boolean.TRUE.equals(opt.getIsCorrect())).count();
-        if (errors.isEmpty()) {
-            if (options.size() < 2) {
-                errors.put("options", "Vui lòng nhập ít nhất 2 đáp án.");
-            } else if (parsedType == Question.QuestionType.single && correctCount != 1) {
-                errors.put("correctOption", "Câu chọn 1 đáp án phải có đúng 1 đáp án đúng.");
-            } else if (parsedType == Question.QuestionType.multiple && correctCount < 1) {
-                errors.put("correctOption", "Câu chọn nhiều đáp án phải có ít nhất 1 đáp án đúng.");
-            }
+        if (options.size() < 2) {
+            ra.addFlashAttribute("error", "Vui lòng nhập ít nhất 2 đáp án.");
+            return "redirect:/admin/quizzes/" + quizId + "/questions";
         }
-
-        if (!errors.isEmpty()) {
-            ra.addFlashAttribute("errors", errors);
-            ra.addFlashAttribute("questionText", questionText);
-            ra.addFlashAttribute("imageUrl", imageUrl);
-            ra.addFlashAttribute("questionType", questionType);
-            ra.addFlashAttribute("optionContents", optionContents);
-            ra.addFlashAttribute("correctOptions", correctIndexes);
+        if (parsedType == Question.QuestionType.single && correctCount != 1) {
+            ra.addFlashAttribute("error", "Câu chọn 1 đáp án phải có đúng 1 đáp án đúng.");
+            return "redirect:/admin/quizzes/" + quizId + "/questions";
+        }
+        if (parsedType == Question.QuestionType.multiple && correctCount < 1) {
+            ra.addFlashAttribute("error", "Câu chọn nhiều đáp án phải có ít nhất 1 đáp án đúng.");
             return "redirect:/admin/quizzes/" + quizId + "/questions";
         }
 
@@ -610,30 +436,6 @@ public class AdminController {
         material.setFileSize(uploadedFile.getFileSize());
     }
 
-    private String toVideoEmbedUrl(String url) {
-        if (url == null) return null;
-        String trimmed = url.trim();
-        if (trimmed.contains("youtube.com/embed/") || trimmed.contains("player.vimeo.com/video/")) {
-            return trimmed;
-        }
-        if (trimmed.contains("youtube.com/watch")) {
-            int index = trimmed.indexOf("v=");
-            if (index >= 0) {
-                String videoId = trimmed.substring(index + 2).split("[&?#]")[0];
-                return "https://www.youtube.com/embed/" + videoId;
-            }
-        }
-        if (trimmed.contains("youtu.be/")) {
-            String videoId = trimmed.substring(trimmed.indexOf("youtu.be/") + 9).split("[&?#]")[0];
-            return "https://www.youtube.com/embed/" + videoId;
-        }
-        if (trimmed.contains("vimeo.com/")) {
-            String videoId = trimmed.substring(trimmed.lastIndexOf('/') + 1).split("[&?#]")[0];
-            return "https://player.vimeo.com/video/" + videoId;
-        }
-        return trimmed;
-    }
-
     private Material.Type detectMaterialType(MultipartFile file) {
         String originalFileName = file.getOriginalFilename() == null ? "" : file.getOriginalFilename().toLowerCase(Locale.ROOT);
         String contentType = file.getContentType() == null ? "" : file.getContentType().toLowerCase(Locale.ROOT);
@@ -648,47 +450,5 @@ public class AdminController {
     private Map<String, String> getFieldErrors(BindingResult bindingResult) {
         return bindingResult.getFieldErrors().stream()
                 .collect(Collectors.toMap(FieldError::getField, FieldError::getDefaultMessage, (first, second) -> first));
-    }
-
-    private List<Map<String, Object>> buildAdminCategoryActivities() {
-        List<Category> categories = categoryRepository.findAll();
-        List<Map<String, Object>> result = new ArrayList<>();
-
-        for (Category cat : categories) {
-            Map<String, Object> catMap = new HashMap<>();
-            catMap.put("id", cat.getId());
-            catMap.put("name", cat.getName());
-
-            List<Material> materials = materialService.findByCategoryId(cat.getId());
-            List<Quiz> quizzes = quizService.findAll(); // Simple filter for now
-            List<Quiz> catQuizzes = quizzes.stream()
-                    .filter(q -> q.getCategory() != null && q.getCategory().getId().equals(cat.getId()))
-                    .collect(Collectors.toList());
-
-            List<Map<String, Object>> activities = new ArrayList<>();
-            for (Material m : materials) {
-                Map<String, Object> map = new HashMap<>();
-                map.put("id", m.getId());
-                map.put("key", "material:" + m.getId());
-                map.put("title", m.getTitle());
-                map.put("type", "material");
-                map.put("sortOrder", m.getSortOrder());
-                activities.add(map);
-            }
-            for (Quiz q : catQuizzes) {
-                Map<String, Object> map = new HashMap<>();
-                map.put("id", q.getId());
-                map.put("key", "quiz:" + q.getId());
-                map.put("title", q.getTitle());
-                map.put("type", "quiz");
-                map.put("sortOrder", q.getSortOrder());
-                activities.add(map);
-            }
-
-            activities.sort(Comparator.comparingInt(a -> a.get("sortOrder") == null ? 0 : (Integer) a.get("sortOrder")));
-            catMap.put("activities", activities);
-            result.add(catMap);
-        }
-        return result;
     }
 }

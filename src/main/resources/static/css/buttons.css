@@ -113,14 +113,3 @@
 .btn-primary-lg:hover .arrow-icon {
     transform: translateX(3px);
 }
-.btn-soft:hover {
-    background-color: #2563eb;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-}
-
-.btn-soft:active {
-    transform: translateY(0);
-    box-shadow: none;
-}

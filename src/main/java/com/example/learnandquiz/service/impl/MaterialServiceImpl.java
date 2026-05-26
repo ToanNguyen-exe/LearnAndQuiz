@@ -3,10 +3,8 @@ package com.example.learnandquiz.service.impl;
 import com.example.learnandquiz.entity.Material;
 import com.example.learnandquiz.entity.MaterialLock;
 import com.example.learnandquiz.entity.User;
-import com.example.learnandquiz.repository.CommentRepository;
 import com.example.learnandquiz.repository.MaterialLockRepository;
 import com.example.learnandquiz.repository.MaterialRepository;
-import com.example.learnandquiz.repository.QuizRepository;
 import com.example.learnandquiz.repository.UserRepository;
 import com.example.learnandquiz.service.GoogleDriveService;
 import com.example.learnandquiz.service.MaterialService;
@@ -23,36 +21,30 @@ public class MaterialServiceImpl implements MaterialService {
 
     private final MaterialRepository materialRepository;
     private final MaterialLockRepository materialLockRepository;
-    private final QuizRepository quizRepository;
-    private final CommentRepository commentRepository;
     private final UserRepository userRepository;
     private final com.example.learnandquiz.service.GoogleDriveService googleDriveService;
     private final com.example.learnandquiz.service.DocumentTextExtractorService textExtractorService;
 
     public MaterialServiceImpl(MaterialRepository materialRepository,
                                MaterialLockRepository materialLockRepository,
-                               QuizRepository quizRepository,
-                               CommentRepository commentRepository,
                                UserRepository userRepository,
                                com.example.learnandquiz.service.GoogleDriveService googleDriveService,
                                com.example.learnandquiz.service.DocumentTextExtractorService textExtractorService) {
         this.materialRepository = materialRepository;
         this.materialLockRepository = materialLockRepository;
-        this.quizRepository = quizRepository;
-        this.commentRepository = commentRepository;
         this.userRepository = userRepository;
         this.googleDriveService = googleDriveService;
         this.textExtractorService = textExtractorService;
     }
 
     @Override
-    public List<Material> findByCategoryId(Long categoryId) {
-        return materialRepository.findByCategoryIdOrderBySortOrderAscCreatedAtAsc(categoryId);
+    public List<Material> findAll() {
+        return materialRepository.findAllByOrderByCategoryIdAscCreatedAtAsc();
     }
 
     @Override
-    public List<Material> findAll() {
-        return materialRepository.findAllByOrderByCategoryIdAscSortOrderAscCreatedAtAsc();
+    public List<Material> findByCategoryId(Long categoryId) {
+        return materialRepository.findByCategoryIdOrderByCreatedAtAsc(categoryId);
     }
 
     @Override
@@ -156,17 +148,7 @@ public class MaterialServiceImpl implements MaterialService {
 
     @Override
     public void delete(Long id) {
-        quizRepository.deleteByMaterialId(id);
-        commentRepository.deleteByMaterialId(id);
-        materialLockRepository.deleteByMaterialId(id);
         materialRepository.deleteById(id);
-    }
-
-    @Override
-    public void updateSortOrder(Long materialId, Integer sortOrder) {
-        Material material = findById(materialId);
-        material.setSortOrder(sortOrder);
-        materialRepository.save(material);
     }
 
     @Override

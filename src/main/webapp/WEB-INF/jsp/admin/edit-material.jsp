@@ -49,36 +49,22 @@
                 </div>
                 <div class="form-group">
                     <label>Loại tài liệu</label>
-                    <select id="materialType" name="materialType" class="form-control" onchange="toggleMaterialInput()">
-                        <option value="auto">Tự nhận diện theo file</option>
-                        <option value="video_link" ${material.type == 'video_link' ? 'selected' : ''}>Link Video (YouTube, Vimeo...)</option>
-                        <option value="practice" ${material.type == 'practice' ? 'selected' : ''}>Bài Tập Thực Hành</option>
-                        <option value="exercise" ${material.type == 'exercise' ? 'selected' : ''}>Bài Tập Luyện Tập</option>
+                    <select class="form-control" disabled>
+                        <option>${material.type}</option>
                     </select>
-                    <span style="font-size:0.775rem;color:var(--text-muted)" id="typeHint">
-                        Loại tài liệu sẽ tự cập nhật khi bạn tải file mới.
-                    </span>
+                    <span style="font-size:0.775rem;color:var(--text-muted)">Loại tài liệu sẽ tự cập nhật khi bạn tải file mới.</span>
                     <c:if test="${errors.type != null}">
                         <div class="error-message">${errors.type}</div>
                     </c:if>
                 </div>
             </div>
-            <div id="fileUploadGroup" class="form-group">
+            <div class="form-group">
                 <label>File bài học mới (tuỳ chọn)</label>
                 <input type="file" name="file" class="form-control">
                 <div style="font-size:0.775rem;color:var(--text-muted)">File hiện tại: ${material.fileUrl}</div>
                 <c:if test="${errors.fileUrl != null}">
                     <div class="error-message">${errors.fileUrl}</div>
                 </c:if>
-            </div>
-            <div id="videoLinkGroup" class="form-group" style="display:none">
-                <label>URL Video *</label>
-                <input type="url" name="videoUrl" id="videoUrl" class="form-control"
-                       placeholder="https://www.youtube.com/embed/... hoặc link video khác"
-                       value="${material.type == 'video_link' ? material.fileUrl : ''}">
-                <span style="font-size:0.775rem;color:var(--text-muted)">
-                    Nhập URL embed của video (YouTube, Vimeo, v.v.)
-                </span>
             </div>
             <div class="form-group">
                 <label>URL ảnh đại diện</label>
@@ -104,32 +90,6 @@
     </div>
     </div>
 </div>
-
-<script>
-function toggleMaterialInput() {
-    var type = document.getElementById('materialType').value;
-    var fileGroup = document.getElementById('fileUploadGroup');
-    var videoGroup = document.getElementById('videoLinkGroup');
-    var hint = document.getElementById('typeHint');
-
-    if (type === 'video_link') {
-        fileGroup.style.display = 'none';
-        videoGroup.style.display = 'block';
-        hint.textContent = 'Bài học dạng video phát từ link.';
-    } else {
-        fileGroup.style.display = 'block';
-        videoGroup.style.display = 'none';
-        if (type === 'practice') hint.textContent = 'Bài tập thực hành có thể upload file hướng dẫn hoặc tài liệu.';
-        else if (type === 'exercise') hint.textContent = 'Bài tập luyện tập có thể upload file đề bài hoặc tài liệu.';
-        else hint.textContent = 'Loại tài liệu sẽ tự cập nhật khi bạn tải file mới.';
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    toggleMaterialInput();
-});
-</script>
-
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>
 </body>
 </html>

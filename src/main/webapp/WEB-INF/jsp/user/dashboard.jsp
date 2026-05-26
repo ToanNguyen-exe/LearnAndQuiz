@@ -83,7 +83,44 @@
         </c:otherwise>
     </c:choose>
 
+    <%-- ===== SECTION 2: QUIZ ===== --%>
+    <div class="section-header">
+        <h2>🧠 Kiểm tra kiến thức</h2>
+        <span class="section-badge">${quizzes.size()} quiz</span>
+    </div>
 
+    <c:choose>
+        <c:when test="${empty quizzes}">
+            <div class="empty-state" style="margin-bottom:2rem">
+                <span class="empty-state-icon">📝</span>
+                <p>Chưa có quiz nào được xuất bản.</p>
+            </div>
+        </c:when>
+        <c:otherwise>
+            <div class="quiz-grid">
+                <c:forEach var="quiz" items="${quizzes}">
+                    <div class="quiz-card">
+                        <div class="quiz-card-top">
+                            <span class="badge difficulty-badge difficulty-${quiz.difficulty}">
+                                <c:choose>
+                                    <c:when test="${quiz.difficulty == 'easy'}">⭐ Dễ</c:when>
+                                    <c:when test="${quiz.difficulty == 'hard'}">🔥 Khó</c:when>
+                                    <c:otherwise>⚡ Trung bình</c:otherwise>
+                                </c:choose>
+                            </span>
+                        </div>
+                        <h3>${quiz.title}</h3>
+                        <p>${not empty quiz.description ? quiz.description : 'Kiểm tra kiến thức của bạn với bài quiz này.'}</p>
+                        <div class="quiz-meta">
+                            <span>⏱ ${quiz.timeLimit} phút</span>
+                            <span>📝 ${quiz.questions.size()} câu hỏi</span>
+                        </div>
+                        <a href="/user/quiz/${quiz.id}/start" class="btn btn-primary">Làm bài ngay</a>
+                    </div>
+                </c:forEach>
+            </div>
+        </c:otherwise>
+    </c:choose>
 
     <%-- ===== LỊCH SỬ ===== --%>
     <div class="section-header" style="margin-top:2.5rem">

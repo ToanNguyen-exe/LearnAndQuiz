@@ -54,7 +54,7 @@
                                 <td><strong><fmt:formatNumber value="${stat.avgScore}" maxFractionDigits="2" minFractionDigits="2"/></strong></td>
                                 <td>${stat.maxScore}</td>
                                 <td>${stat.minScore}</td>
-                                <td><button class="btn btn-soft " onclick="toggleDetails(${stat.userId})">Xem quiz</button></td>
+                                <td><button class="toggle-detail-btn" onclick="toggleDetails(${stat.userId})">Xem quiz</button></td>
                             </tr>
                             <tr id="details-${stat.userId}" style="display:none; background-color: #f8f9fa;">
                                 <td colspan="7">
@@ -93,8 +93,8 @@
                                 <td><strong>${r.session.user.username}</strong><br><span style="font-size:0.775rem;color:var(--text-muted)">${r.session.user.fullName}</span></td>
                                 <td>${r.session.quiz.title}</td>
                                 <td>
-                                    <strong style="font-size:1.05rem;color:${r.score >= 50 ? 'var(--success)' : 'var(--danger)'}">${r.score}</strong>
-                                    <span style="color:var(--text-muted);font-size:0.8rem">/100</span>
+                                    <strong style="font-size:1.05rem;color:${r.score >= 5 ? 'var(--success)' : 'var(--danger)'}">${r.score}</strong>
+                                    <span style="color:var(--text-muted);font-size:0.8rem">/10</span>
                                 </td>
                                 <td>${r.correctAnswers} / ${r.totalQuestions}</td>
                                 <td style="font-size:0.8rem;color:var(--text-muted)">${r.completedAt}</td>

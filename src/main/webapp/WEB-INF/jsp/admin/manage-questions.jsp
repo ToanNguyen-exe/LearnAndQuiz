@@ -25,7 +25,7 @@
                 <div class="quiz-header-icon">📝</div>
                 <h1>Quản lý câu hỏi</h1>
             </div>
-            <p>${quiz.title} - ${questions.size()} câu hỏi đã tạo - <span class="badge ${quiz.status == 'published' ? 'badge-success' : 'badge-warning'}">${quiz.status == 'published' ? 'Công khai' : 'Bản nháp'}</span></p>
+            <p>${quiz.title} - ${questions.size()} câu hỏi đã tạo</p>
         </div>
     </div>
     <c:if test="${not empty success}"><div class="alert alert-success">${success}</div></c:if>
@@ -48,7 +48,7 @@
                     <div class="empty-state" style="padding:2.5rem 2rem">
                         <span class="empty-state-icon">❓</span>
                         <p style="font-size:0.95rem;margin-bottom:0.3rem">Chưa có câu hỏi nào</p>
-                        <p style="font-size:0.8rem;opacity:0.7">Hãy thêm câu hỏi đầu tiên ở bên phải để bắt đầu quiz</p>
+                        <p style="font-size:0.8rem;opacity:0.7">Thêm câu hỏi mới ở bên phải để bắt đầu quiz</p>
                     </div>
                 </c:when>
                 <c:otherwise>
@@ -60,7 +60,7 @@
                                         ${st.index + 1}
                                     </span>
                                     <form action="/admin/questions/${q.id}/delete" method="post" style="display:inline"
-                                          onsubmit="return confirm('Bạn có chắc muốn xóa câu hỏi này không?')">
+                                          onsubmit="return confirm('Xóa câu hỏi này?')">
                                         <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                         <input type="hidden" name="quizId" value="${quiz.id}">
                                         <button class="btn btn-sm btn-danger" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.3rem 0.8rem;font-size:0.75rem">
@@ -103,16 +103,18 @@
                         <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)">
                             <span style="color:var(--danger)">*</span> Nội dung câu hỏi
                         </label>
-                        <textarea name="questionText" class="form-control" rows="3" required placeholder="Nhập câu hỏi của bạn..." style="font-size:0.9rem">${not empty questionText ? questionText : ''}</textarea>
-                        <c:if test="${not empty errors.questionText}"><div class="error-message">${errors.questionText}</div></c:if>
+                        <textarea name="questionText" class="form-control" rows="3" required placeholder="Nhập câu hỏi của bạn..." style="font-size:0.9rem"></textarea>
                     </div>
 
-                    <div style="display:grid;grid-template-columns:1fr;gap:0.8rem">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
                         <div>
-                            <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.4rem;color:var(--text-muted)">URL hình ảnh (tùy chọn)</label>
-                            <input type="text" name="imageUrl" class="form-control" placeholder="https://..." style="font-size:0.8rem" value="${not empty imageUrl ? imageUrl : ''}">
+                            <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.4rem;color:var(--text-muted)">URL hình ảnh</label>
+                            <input type="text" name="imageUrl" class="form-control" placeholder="https://..." style="font-size:0.8rem">
                         </div>
-                        <input type="hidden" name="points" value="1">
+                        <div>
+                            <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.4rem;color:var(--text-muted)">Điểm</label>
+                            <input type="number" name="points" class="form-control" value="1" min="1" style="font-size:0.9rem">
+                        </div>
                     </div>
 
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
@@ -121,8 +123,8 @@
                                 <span style="color:var(--danger)">*</span> Loại câu hỏi
                             </label>
                             <select name="questionType" id="questionType" class="form-control" style="font-size:0.9rem">
-                                <option value="multiple" ${questionType == 'multiple' ? 'selected' : ''}>Chọn nhiều đáp án</option>
-                                <option value="single" ${questionType == 'single' ? 'selected' : ''}>Chọn 1 đáp án</option>
+                                <option value="multiple">Chọn nhiều đáp án</option>
+                                <option value="single">Chọn 1 đáp án</option>
                             </select>
                         </div>
                         <div style="display:flex;align-items:flex-end">
@@ -137,24 +139,13 @@
                             <span style="color:var(--danger)">*</span> Đáp án đúng
                         </label>
                         <c:forEach begin="1" end="4" var="i">
-                            <c:set var="currentOptContent" value="${not empty optionContents ? optionContents[i-1] : ''}" />
-                            <c:set var="isCurrentOptCorrect" value="false" />
-                            <c:if test="${not empty correctOptions}">
-                                <c:forEach var="corrIdx" items="${correctOptions}">
-                                    <c:if test="${corrIdx == i}"><c:set var="isCurrentOptCorrect" value="true" /></c:if>
-                                </c:forEach>
-                            </c:if>
-
                             <div style="display:flex;align-items:center;gap:0.7rem;padding:0.6rem 0;transition:all 0.15s" class="option-input-wrapper">
-                                <input type="checkbox" name="correctOption" value="${i}" class="correct-option-input" style="width:18px;height:18px;accent-color:var(--success)" ${isCurrentOptCorrect ? 'checked' : ''}>
+                                <input type="checkbox" name="correctOption" value="${i}" class="correct-option-input" style="width:18px;height:18px;accent-color:var(--success)">
                                 <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:6px;background:var(--bg-alt);color:var(--text-muted);font-size:0.75rem;font-weight:700">A${i}</span>
                                 <input type="text" name="optionContent" class="form-control"
-                                       placeholder="Nội dung đáp án..." required value="${currentOptContent}">
+                                       placeholder="Nội dung đáp án..." required>
                             </div>
                         </c:forEach>
-                        <div id="correctOptionClientError" class="error-message" style="display:none;margin-top:0.5rem"></div>
-                        <c:if test="${not empty errors.options}"><div class="error-message">${errors.options}</div></c:if>
-                        <c:if test="${not empty errors.correctOption}"><div class="error-message">${errors.correctOption}</div></c:if>
                         <p id="correctOptionHint" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.4rem;margin-left:38px">
                             Tick vào ô cạnh đáp án để đánh dấu đúng.
                         </p>
@@ -163,15 +154,9 @@
                     <button type="submit" class="btn btn-primary btn-block" style="padding:0.75rem 1.2rem;font-size:0.92rem">
                         + Thêm câu hỏi mới
                     </button>
-                </form>
-                <form action="/admin/quizzes/${quiz.id}/publish" method="post" style="margin-top:0.75rem">
-                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-                    <button type="submit" class="btn btn-success btn-block" style="padding:0.75rem 1.2rem;font-size:0.92rem;text-align:center" ${empty questions ? 'disabled' : ''}>
-                        Hoàn thành & Công khai Quiz
-                    </button>
-                    <c:if test="${empty questions}">
-                        <p style="font-size:0.7rem;color:var(--danger);text-align:center;margin-top:0.4rem">Cần ít nhất 1 câu hỏi để công khai.</p>
-                    </c:if>
+                    <a href="/admin/quizzes" class="btn btn-success btn-block" style="padding:0.75rem 1.2rem;font-size:0.92rem;text-align:center">
+                        Hoàn thành
+                    </a>
                 </form>
             </div>
         </div>
@@ -184,17 +169,7 @@
         const typeHint = document.getElementById('questionTypeHint');
         const correctInputs = document.querySelectorAll('.correct-option-input');
         const correctHint = document.getElementById('correctOptionHint');
-        const clientError = document.getElementById('correctOptionClientError');
         const form = typeSelect.closest('form');
-
-        function showError(msg) {
-            clientError.textContent = msg;
-            clientError.style.display = 'block';
-        }
-
-        function hideError() {
-            clientError.style.display = 'none';
-        }
 
         function updateInputs() {
             const isSingle = typeSelect.value === 'single';
@@ -217,7 +192,6 @@
         typeSelect.addEventListener('change', updateInputs);
         correctInputs.forEach(function(input) {
             input.addEventListener('change', function() {
-                hideError();
                 if (typeSelect.value === 'single' && this.checked) {
                     correctInputs.forEach(function(other) {
                         if (other !== input) other.checked = false;
@@ -227,46 +201,15 @@
         });
 
         form.addEventListener('submit', function(e) {
-            hideError();
-            const questionText = form.querySelector('textarea[name="questionText"]').value.trim();
-            const optionInputs = Array.from(form.querySelectorAll('input[name="optionContent"]'));
-            const filledOptions = optionInputs.filter(function(input) { return input.value.trim() !== ''; });
-            const checkedInputs = Array.from(correctInputs).filter(function(input) { return input.checked; });
-
-            if (!questionText) {
-                showError('Vui lòng nhập nội dung câu hỏi.');
+            const checkedCount = Array.from(correctInputs).filter(function(input) { return input.checked; }).length;
+            if (typeSelect.value === 'single' && checkedCount !== 1) {
+                alert('Vui lòng chọn đúng 1 đáp án đúng cho loại câu hỏi này.');
                 e.preventDefault();
-                return;
-            }
-            if (filledOptions.length < 2) {
-                showError('Vui lòng nhập ít nhất 2 đáp án.');
-                e.preventDefault();
-                return;
-            }
-
-            const blankChecked = checkedInputs.some(function(input) {
-                const optionInput = input.closest('.option-input-wrapper').querySelector('input[name="optionContent"]');
-                return optionInput.value.trim() === '';
-            });
-
-            if (blankChecked) {
-                showError('Đáp án đúng không được để trống nội dung.');
-                e.preventDefault();
-                return;
-            }
-
-            if (typeSelect.value === 'single' && checkedInputs.length !== 1) {
-                showError('Vui lòng chọn đúng 1 đáp án đúng cho loại câu hỏi này.');
-                e.preventDefault();
-                return;
-            }
-            if (typeSelect.value === 'multiple' && checkedInputs.length < 1) {
-                showError('Vui lòng chọn ít nhất 1 đáp án đúng.');
+            } else if (typeSelect.value === 'multiple' && checkedCount < 1) {
+                alert('Vui lòng chọn ít nhất 1 đáp án đúng.');
                 e.preventDefault();
             }
         });
-
-        updateInputs(); // Initial call
     });
 </script>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>
