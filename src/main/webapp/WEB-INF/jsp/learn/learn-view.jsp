@@ -21,11 +21,13 @@
     <nav class="breadcrumb" aria-label="Điều hướng">
         <a href="/user/dashboard">Dashboard</a>
         <span class="breadcrumb-sep">›</span>
-        <a href="/learn">Tài liệu</a>
+        <a href="/learn">My courses</a>
         <span class="breadcrumb-sep">›</span>
-        <a href="/learn/category/${material.category.id}">${material.category.name}</a>
+        <a href="/learn">BC-JAVA-APJ_2.1</a>
         <span class="breadcrumb-sep">›</span>
-        <span>${material.title}</span>
+        <a href="/learn">${material.category.name}</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="current">[Bài đọc] ${material.title}</span>
     </nav>
 
     <div class="reader-layout">
@@ -124,30 +126,6 @@
                     </c:choose>
                 </div>
             </article>
-
-            <c:if test="${not empty quizzes}">
-                <section class="comments-card lesson-quizzes">
-                    <div class="comments-header">
-                        <h2>Quiz của bài học</h2>
-                        <span>${quizzes.size()} quiz</span>
-                    </div>
-                    <div class="lesson-quiz-list">
-                        <c:forEach var="quiz" items="${quizzes}">
-                            <div class="lesson-quiz-item">
-                                <div>
-                                    <div class="lesson-quiz-title">${quiz.title}</div>
-                                    <div class="lesson-quiz-meta">
-                                        <span>${quiz.difficulty}</span>
-                                        <span>${quiz.timeLimit} phút</span>
-                                        <span>${quiz.questions.size()} câu hỏi</span>
-                                    </div>
-                                </div>
-                                <a href="/user/quiz/${quiz.id}/start" class="btn btn-primary btn-sm">Làm quiz</a>
-                            </div>
-                        </c:forEach>
-                    </div>
-                </section>
-            </c:if>
 
             <section class="comments-card">
                 <div class="comments-header">

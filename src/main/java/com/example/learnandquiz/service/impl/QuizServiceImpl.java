@@ -53,6 +53,11 @@ public class QuizServiceImpl implements QuizService {
     }
 
     @Override
+    public List<Quiz> findPublishedByCategoryId(Long categoryId) {
+        return quizRepository.findPublishedByCategoryId(categoryId);
+    }
+
+    @Override
     public List<Quiz> findAll() {
         return quizRepository.findAll();
     }

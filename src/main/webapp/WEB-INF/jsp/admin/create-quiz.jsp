@@ -67,26 +67,28 @@
 
             <div class="quiz-create-grid">
                 <div class="form-group">
-                    <label class="quiz-create-label" for="difficulty">Độ khó</label>
-                    <select id="difficulty" name="difficulty" class="form-control">
-                        <option value="easy" ${difficulty == 'easy' ? 'selected' : ''}>⭐ Dễ</option>
-                        <option value="medium" ${difficulty == 'medium' ? 'selected' : ''}>⚡ Trung bình</option>
-                        <option value="hard" ${difficulty == 'hard' ? 'selected' : ''}>🔥 Khó</option>
+                    <label class="quiz-create-label" for="activityType">Loại bài học</label>
+                    <select id="activityType" name="activityType" class="form-control">
+                        <option value="lecture">📖 Bài giảng / Bài đọc</option>
+                        <option value="practice">🛠 Thực hành</option>
+                        <option value="exercise">✍ Bài tập</option>
+                        <option value="quiz" selected>❓ Quiz</option>
                     </select>
                 </div>
 
-                <div class="form-group quiz-time-field">
-                    <label class="quiz-create-label" for="timeLimit">Thời gian làm bài <span>*</span></label>
-                    <select id="timeLimit" name="timeLimit" class="form-control">
-                        <option value="30" ${timeLimit == 30 ? 'selected' : ''}>30 phút</option>
-                        <option value="45" ${timeLimit == 45 ? 'selected' : ''}>45 phút</option>
-                        <option value="60" ${timeLimit == 60 ? 'selected' : ''}>60 phút</option>
-                        <option value="75" ${timeLimit == 75 ? 'selected' : ''}>75 phút</option>
-                        <option value="90" ${timeLimit == 90 ? 'selected' : ''}>90 phút</option>
-                        <option value="105" ${timeLimit == 105 ? 'selected' : ''}>105 phút</option>
-                        <option value="120" ${timeLimit == 120 ? 'selected' : ''}>120 phút</option>
+                <div class="form-group">
+                    <label class="quiz-create-label" for="difficulty">Độ khó</label>
+                    <select id="difficulty" name="difficulty" class="form-control">
+                        <option value="easy">⭐ Dễ</option>
+                        <option value="medium" selected>⚡ Trung bình</option>
+                        <option value="hard">🔥 Khó</option>
                     </select>
                 </div>
+            </div>
+
+            <div class="form-group quiz-time-field">
+                <label class="quiz-create-label" for="timeLimit">Thời gian làm bài (phút) <span>*</span></label>
+                <input type="number" id="timeLimit" name="timeLimit" class="form-control" value="30" min="1" max="180">
             </div>
 
             <div class="quiz-create-actions">

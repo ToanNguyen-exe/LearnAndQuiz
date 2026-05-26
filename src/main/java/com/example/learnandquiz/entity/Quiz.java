@@ -52,6 +52,11 @@ public class Quiz {
     @Builder.Default
     private Status status = Status.draft;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "activity_type", columnDefinition = "ENUM('lecture','practice','exercise','quiz') DEFAULT 'quiz'")
+    @Builder.Default
+    private ActivityType activityType = ActivityType.quiz;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -65,4 +70,5 @@ public class Quiz {
 
     public enum Difficulty { easy, medium, hard }
     public enum Status { draft, published }
+    public enum ActivityType { lecture, practice, exercise, quiz }
 }

@@ -247,6 +247,7 @@ public class AdminController {
         model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("materials", materialService.findAll());
         model.addAttribute("difficulties", Quiz.Difficulty.values());
+        model.addAttribute("activityTypes", Quiz.ActivityType.values());
         return "admin/create-quiz";
     }
 
@@ -257,6 +258,7 @@ public class AdminController {
                              @RequestParam(required = false) Long materialId,
                              @RequestParam(defaultValue = "medium") String difficulty,
                              @RequestParam(defaultValue = "30") Integer timeLimit,
+                             @RequestParam(defaultValue = "quiz") String activityType,
                              @AuthenticationPrincipal UserDetails userDetails,
                              RedirectAttributes ra) {
         Category category = categoryRepository.findById(categoryId)
@@ -277,6 +279,13 @@ public class AdminController {
             difficultyEnum = Quiz.Difficulty.medium;
         }
 
+        Quiz.ActivityType activityTypeEnum;
+        try {
+            activityTypeEnum = Quiz.ActivityType.valueOf(activityType.toLowerCase(Locale.ROOT));
+        } catch (Exception e) {
+            activityTypeEnum = Quiz.ActivityType.quiz;
+        }
+
         int safeTimeLimit = (timeLimit == null || timeLimit < 1) ? 30 : Math.min(timeLimit, 180);
 
         Quiz quiz = Quiz.builder()
@@ -287,6 +296,7 @@ public class AdminController {
                 .createdBy(creator)
                 .difficulty(difficultyEnum)
                 .timeLimit(safeTimeLimit)
+                .activityType(activityTypeEnum)
                 .build();
 
         Quiz saved = quizService.createQuiz(quiz);
@@ -300,6 +310,7 @@ public class AdminController {
         model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("materials", materialService.findAll());
         model.addAttribute("difficulties", Quiz.Difficulty.values());
+        model.addAttribute("activityTypes", Quiz.ActivityType.values());
         return "admin/edit-quiz";
     }
 
@@ -308,6 +319,7 @@ public class AdminController {
                            @ModelAttribute Quiz quiz,
                            @RequestParam Long categoryId,
                            @RequestParam(required = false) Long materialId,
+                           @RequestParam(defaultValue = "quiz") String activityType,
                            RedirectAttributes ra) {
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Category không tồn tại"));
@@ -320,6 +332,7 @@ public class AdminController {
         }
         quiz.setCategory(category);
         quiz.setMaterial(material);
+        quiz.setActivityType(Quiz.ActivityType.valueOf(activityType.toLowerCase(Locale.ROOT)));
         quizService.updateQuiz(id, quiz);
         ra.addFlashAttribute("success", "Cập nhật quiz thành công!");
         return "redirect:/admin/quizzes";

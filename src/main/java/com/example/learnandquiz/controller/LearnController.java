@@ -42,9 +42,57 @@ public class LearnController {
     }
 
     @GetMapping
-    public String learnHome(@RequestParam(required = false) String search, Model model) {
+    public String learnHome(@RequestParam(required = false) String search,
+                           @AuthenticationPrincipal UserDetails userDetails,
+                           Model model) {
         List<Category> categories = categoryRepository.findAll();
+        User currentUser = null;
+        if (userDetails != null) {
+            currentUser = userService.findByUsername(userDetails.getUsername());
+        }
+
+        java.util.List<java.util.Map<String, Object>> courseData = new java.util.ArrayList<>();
+        for (Category cat : categories) {
+            java.util.Map<String, Object> courseMap = new java.util.HashMap<>();
+            courseMap.put("id", cat.getId());
+            courseMap.put("name", cat.getName());
+
+            List<Material> materials;
+            if (currentUser != null) {
+                materials = materialService.searchVisibleInCategory(cat.getId(), null, currentUser.getId());
+            } else {
+                materials = materialService.findByCategoryId(cat.getId());
+            }
+            List<Quiz> quizzes = quizService.findPublishedByCategoryId(cat.getId());
+
+            java.util.List<java.util.Map<String, Object>> activities = new java.util.ArrayList<>();
+            for (Material m : materials) {
+                java.util.Map<String, Object> map = new java.util.HashMap<>();
+                map.put("id", m.getId());
+                map.put("title", m.getTitle());
+                map.put("type", "material");
+                map.put("createdAt", m.getCreatedAt());
+                activities.add(map);
+            }
+            for (Quiz q : quizzes) {
+                java.util.Map<String, Object> map = new java.util.HashMap<>();
+                map.put("id", q.getId());
+                map.put("title", q.getTitle());
+                map.put("type", "quiz");
+                map.put("createdAt", q.getCreatedAt());
+                activities.add(map);
+            }
+
+            activities.sort((a, b) -> ((java.time.LocalDateTime) a.get("createdAt")).compareTo((java.time.LocalDateTime) b.get("createdAt")));
+
+            courseMap.put("activities", activities);
+            courseMap.put("materialCount", materials.size());
+            courseMap.put("quizCount", quizzes.size());
+            courseData.add(courseMap);
+        }
+
         model.addAttribute("categories", categories);
+        model.addAttribute("courseData", courseData);
         model.addAttribute("search", search);
         return "learn/learn-index";
     }
@@ -58,9 +106,32 @@ public class LearnController {
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy category"));
         List<Material> materials = materialService.searchVisibleInCategory(categoryId, search, currentUser.getId());
+
+        List<Quiz> quizzesInCategory = quizService.findPublishedByCategoryId(category.getId());
+
+        java.util.List<java.util.Map<String, Object>> activities = new java.util.ArrayList<>();
+        for (Material m : materials) {
+            java.util.Map<String, Object> map = new java.util.HashMap<>();
+            map.put("type", "material");
+            map.put("data", m);
+            map.put("createdAt", m.getCreatedAt());
+            activities.add(map);
+        }
+        for (Quiz q : quizzesInCategory) {
+            java.util.Map<String, Object> map = new java.util.HashMap<>();
+            map.put("type", "quiz");
+            map.put("data", q);
+            map.put("createdAt", q.getCreatedAt());
+            activities.add(map);
+        }
+
+        activities.sort((a, b) -> ((java.time.LocalDateTime) a.get("createdAt")).compareTo((java.time.LocalDateTime) b.get("createdAt")));
+
         model.addAttribute("category", category);
         model.addAttribute("materials", materials);
         model.addAttribute("search", search);
+        model.addAttribute("allActivities", activities);
+        model.addAttribute("currentUser", currentUser);
         return "learn/learn-category";
     }
 
@@ -81,17 +152,15 @@ public class LearnController {
                 materialService.extractAndSaveContent(id);
                 material = materialService.findById(id);
             } catch (Exception e) {
-                // Silently fail, will display iframe fallback
             }
         }
 
         List<Material> siblings = materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId());
         List<Comment> comments = commentService.getCommentsByMaterialIdWithUser(material.getId());
-        List<Quiz> quizzes = quizService.findPublishedByMaterialId(material.getId());
+
         model.addAttribute("material", material);
         model.addAttribute("siblings", siblings);
         model.addAttribute("comments", comments);
-        model.addAttribute("quizzes", quizzes);
         model.addAttribute("currentUser", currentUser);
         return "learn/learn-view";
     }

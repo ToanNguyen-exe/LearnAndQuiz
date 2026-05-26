@@ -20,4 +20,7 @@ public interface QuizRepository extends JpaRepository<Quiz, Long> {
 
     @Query("SELECT DISTINCT q FROM Quiz q LEFT JOIN FETCH q.questions WHERE q.status = 'published' AND q.material.id = :materialId ORDER BY q.createdAt DESC")
     List<Quiz> findPublishedByMaterialId(@Param("materialId") Long materialId);
+
+    @Query("SELECT DISTINCT q FROM Quiz q LEFT JOIN FETCH q.questions WHERE q.status = 'published' AND q.category.id = :categoryId ORDER BY q.createdAt DESC")
+    List<Quiz> findPublishedByCategoryId(@Param("categoryId") Long categoryId);
 }

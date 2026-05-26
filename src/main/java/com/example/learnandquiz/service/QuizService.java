@@ -14,6 +14,7 @@ public interface QuizService {
     // Quiz CRUD
     List<Quiz> findAllPublished();
     List<Quiz> findPublishedByMaterialId(Long materialId);
+    List<Quiz> findPublishedByCategoryId(Long categoryId);
     List<Quiz> findAll();
     Quiz findById(Long id);
     Quiz createQuiz(Quiz quiz);
