@@ -67,6 +67,24 @@ public class UserController {
             throw new AccessDeniedException("Bạn không có quyền làm quiz của bài học này.");
         }
 
+        model.addAttribute("quiz", quiz);
+        return "user/start-quiz-confirmation";
+    }
+
+    @PostMapping("/quiz/{id}/begin")
+    public String beginQuiz(@PathVariable Long id,
+                            @AuthenticationPrincipal UserDetails userDetails,
+                            Model model) {
+        Quiz quiz = quizService.findById(id);
+        if (quiz.getStatus() != Quiz.Status.published) {
+            throw new AccessDeniedException("Quiz chưa được xuất bản.");
+        }
+
+        User currentUser = userService.findByUsername(userDetails.getUsername());
+        if (quiz.getMaterial() != null && materialService.isLockedForUser(quiz.getMaterial().getId(), currentUser.getId())) {
+            throw new AccessDeniedException("Bạn không có quyền làm quiz của bài học này.");
+        }
+
         QuizSession session = quizService.startSession(id, currentUser.getId());
         model.addAttribute("quiz", quiz);
         model.addAttribute("sessionId", session.getId());

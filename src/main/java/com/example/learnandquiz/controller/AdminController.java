@@ -330,6 +330,7 @@ public class AdminController {
         if (title == null || title.isBlank()) errors.put("title", "Tiêu đề không được để trống");
         if (categoryId == null) errors.put("categoryId", "Vui lòng chọn danh mục");
         if (timeLimit == null || timeLimit <= 0) errors.put("timeLimit", "Thời gian làm bài phải lớn hơn 0");
+
         if (!errors.isEmpty()) {
             model.addAttribute("errors", errors);
             model.addAttribute("quiz", Quiz.builder()
@@ -420,7 +421,6 @@ public class AdminController {
         if (!errors.isEmpty()) {
             model.addAttribute("errors", errors);
             Quiz quiz = quizService.findById(id);
-            // Cập nhật các field tạm thời để hiển thị lại trên form
             quiz.setTitle(title);
             quiz.setDescription(description);
             quiz.setTimeLimit(timeLimit);

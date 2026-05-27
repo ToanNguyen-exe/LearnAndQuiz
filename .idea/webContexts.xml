@@ -4,6 +4,7 @@
     <option name="state">
       <map>
         <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/jsp/admin/manage-questions.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/jsp/admin" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/jsp/user/start-quiz-confirmation.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/jsp/user" />
       </map>
     </option>
   </component>

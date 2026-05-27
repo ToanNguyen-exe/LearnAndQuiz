@@ -71,6 +71,7 @@
                 <div class="form-group">
                     <label>Thời gian làm bài (phút)</label>
                     <input type="number" name="timeLimit" class="form-control" value="${quiz.timeLimit}" min="1" max="180" required>
+                    <c:if test="${not empty errors.timeLimit}"><div class="error-message">${errors.timeLimit}</div></c:if>
                 </div>
             </div>
             <div class="form-actions">

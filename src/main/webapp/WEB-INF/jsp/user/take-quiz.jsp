@@ -13,7 +13,7 @@
 <div class="container">
     <div class="quiz-header">
         <h1>${quiz.title}</h1>
-        <div class="quiz-timer" id="timer">
+        <div class="quiz-timer" id="timer" style="margin-top:0.75rem;margin-bottom: 0.5rem">
             ⏱ Thời gian còn lại: <span id="time-display">${quiz.timeLimit}:00</span>
         </div>
     </div>

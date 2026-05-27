@@ -16,7 +16,7 @@
 
 <div class="container">
     <div class="quiz-header" style="text-align:center;margin-bottom:2rem">
-        <h1>${quiz.title}</h1>
+        <h1>${quiz.title}</h1>9
         <p style="color:var(--text-muted);margin-top:0.75rem">Hãy kiểm tra thông tin bài quiz trước khi bắt đầu.</p>
     </div>
 
