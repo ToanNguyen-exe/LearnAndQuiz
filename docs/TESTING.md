@@ -3,7 +3,7 @@
 Trước đây `src/test` trống — 4.090 dòng Java không có test nào. Mọi lần nâng cấp
 dependency (PR #4, #5) đều phải test tay bằng `curl` trên MySQL thật.
 
-Giờ có **70 test**, chạy trong ~35 giây, **không cần MySQL thật** cho phần lớn.
+Giờ có **84 test**, chạy trong ~35 giây, **không cần MySQL thật** cho phần lớn.
 
 ## Chạy
 
@@ -30,10 +30,27 @@ src/test/java/com/example/learnandquiz/
 │   ├── ResultRepositoryTest.java             7 test  (@DataJpaTest + H2)
 │   └── UserMaterialProgressRepositoryTest.java 10 test (@DataJpaTest + H2)
 └── web/
-    └── SecurityAuthorizationTest.java       12 test  (MockMvc + Spring Security)
+    ├── SecurityAuthorizationTest.java       12 test  (MockMvc + Spring Security)
+    └── QuizFlowAuthorizationTest.java        9 test  (MockMvc + Spring Security)
 
 src/test/resources/application-test.properties   # H2 MODE=MySQL
 ```
+
+### `QuizFlowAuthorizationTest` — luồng làm quiz ở tầng HTTP
+
+Những chặn bảo mật quan trọng nhất của luồng thi, trước đây chưa có test nào.
+
+| Nhóm | Test |
+|---|---|
+| `GET /user/quiz/{id}/start` | quiz **chưa publish** → 403 · quiz thuộc material **bị khoá** → 403 · publish + không khoá → 200 view `start-quiz-confirmation` |
+| `POST /user/quiz/{id}/begin` | chưa publish → 403 **và không tạo session** · material bị khoá → 403 **và không tạo session** · hợp lệ → tạo session, view `take-quiz` |
+| `GET /user/result/{id}` | kết quả **của user khác** → 403 · của chính mình → 200 · result không có session → 403, **không NPE** |
+
+⚠️ **Bài học khi viết test này:** controller ném `AccessDeniedException`, nhưng
+`GlobalExceptionHandler` bắt nó và trả **403 + view `error/403`**. Exception
+**không bao giờ thoát ra** khỏi `DispatcherServlet`, nên `assertThatThrownBy`
+sẽ fail với "Expecting code to raise a throwable" dù app chặn đúng. Phải assert
+`status().isForbidden()`, không phải assert exception.
 
 ### Test repository — `@DataJpaTest` + H2
 
@@ -165,6 +182,19 @@ Ba hướng, cả ba đều bị bắt:
 
 Mỗi lần đều `git checkout` hoàn tác, xác nhận `git diff src/main/java` rỗng.
 
+### Phá chặn bảo mật luồng quiz
+
+Ba lỗ hổng thật, cả ba đều bị bắt:
+
+| Bỏ check gì trong `UserController` | Test fail |
+|---|---|
+| `if (quiz.getStatus() != published) throw` ở `startQuiz` | `quiz chua publish -> 403` |
+| `if (!Objects.equals(session.getUser().getId(), currentUser.getId())) throw` | `ket qua cua user khac -> 403` |
+| `if (materialService.isLockedForUser(...)) throw` | `quiz thuoc material bi khoa -> 403` |
+
+Mỗi lần: `9 tests, 1 failures` — đúng một test, đúng chỗ vừa phá. Đã hoàn tác,
+`git diff src/main/java` rỗng.
+
 ## Giới hạn hiện tại
 
 Test này **không** thay thế được integration test đầy đủ:
@@ -176,8 +206,7 @@ Test này **không** thay thế được integration test đầy đủ:
   load nhưng `UserService` là mock.
 - **Không test upload file** (Google Drive, PDFBox, POI).
 - **Không test `MaterialLock`, `Comment`, `Material`, `QuizSession` repository**.
-- **Không test controller quiz** (`UserController` `/user/quiz/{id}/start`,
-  `/user/quiz/submit`) ở tầng HTTP — mới test service.
+- **Không test upload qua controller** (`/user/profile/avatar`, `/user/profile/background`).
 
 Bước tiếp theo nên làm: Testcontainers với MySQL thật cho repository (để kiểm
 chứng `ENUM(...)`, collation, và optimizer), và `@SpringBootTest` + MockMvc cho
