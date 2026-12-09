@@ -11,8 +11,10 @@
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
-<div class="container" style="max-width:680px">
-    <div class="breadcrumb">
+<div class="admin-layout">
+    <%@ include file="/WEB-INF/jsp/common/sidebar.jsp" %>
+    <div class="admin-main">
+        <div class="breadcrumb">
         <a href="/admin/dashboard">Admin</a><span class="breadcrumb-sep">›</span>
         <a href="/admin/quizzes">Quiz</a><span class="breadcrumb-sep">›</span><span>Chỉnh sửa</span>
     </div>
@@ -51,6 +53,14 @@
             </div>
             <div class="form-row">
                 <div class="form-group">
+                    <label>Loại bài học</label>
+                    <select name="activityType" class="form-control">
+                        <option value="practice" ${quiz.activityType == 'practice' ? 'selected' : ''}>🛠 Thực hành</option>
+                        <option value="exercise" ${quiz.activityType == 'exercise' ? 'selected' : ''}>✍ Bài tập</option>
+                        <option value="quiz"     ${quiz.activityType == 'quiz'     ? 'selected' : ''}>❓ Quiz</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label>Độ khó</label>
                     <select name="difficulty" class="form-control">
                         <option value="easy"   ${quiz.difficulty == 'easy'   ? 'selected' : ''}>⭐ Dễ</option>
@@ -59,8 +69,9 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Thời gian (phút)</label>
-                    <input type="number" name="timeLimit" class="form-control" value="${quiz.timeLimit}" min="1" max="180">
+                    <label>Thời gian làm bài (phút)</label>
+                    <input type="number" name="timeLimit" class="form-control" value="${quiz.timeLimit}" min="1" max="180" required>
+                    <c:if test="${not empty errors.timeLimit}"><div class="error-message">${errors.timeLimit}</div></c:if>
                 </div>
             </div>
             <div class="form-actions">
@@ -68,6 +79,7 @@
                 <a href="/admin/quizzes" class="btn btn-secondary">Hủy</a>
             </div>
         </form>
+    </div>
     </div>
 </div>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>

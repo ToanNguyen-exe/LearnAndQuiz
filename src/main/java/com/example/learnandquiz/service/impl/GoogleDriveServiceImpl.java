@@ -1,6 +1,7 @@
 package com.example.learnandquiz.service.impl;
 
 import com.example.learnandquiz.dto.DriveFileResponse;
+import com.example.learnandquiz.service.DocumentTextExtractorService;
 import com.example.learnandquiz.service.GoogleDriveService;
 import com.google.api.client.auth.oauth2.Credential;
 import com.google.api.client.extensions.java6.auth.oauth2.AuthorizationCodeInstalledApp;
@@ -18,6 +19,7 @@ import com.google.api.client.util.store.FileDataStoreFactory;
 import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.DriveScopes;
 import com.google.api.services.drive.model.File;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -42,8 +44,11 @@ public class GoogleDriveServiceImpl implements GoogleDriveService {
     @Value("${google.drive.folder-id:}")
     private String folderId;
 
+    @Autowired(required = false)
+    private DocumentTextExtractorService textExtractorService;
+
     @Override
-    public DriveFileResponse uploadFile(MultipartFile multipartFile) {
+    public DriveFileResponse uploadFile(MultipartFile multipartFile) throws Exception {
         try {
             Drive drive = buildDriveService();
 
@@ -59,7 +64,7 @@ public class GoogleDriveServiceImpl implements GoogleDriveService {
             );
 
             File uploadedFile = drive.files().create(fileMetadata, mediaContent)
-                    .setFields("id,name,size,webViewLink,webContentLink")
+                    .setFields("id,name,size,webViewLink,webContentLink,mimeType")
                     .execute();
 
             try {
@@ -73,8 +78,16 @@ public class GoogleDriveServiceImpl implements GoogleDriveService {
                 }
             }
 
-            String previewUrl = "https://drive.google.com/file/d/" + uploadedFile.getId() + "/preview";
-            String fileUrl = "https://drive.google.com/uc?id=" + uploadedFile.getId();
+            String fileUrl = "https://drive.google.com/uc?export=download&id=" + uploadedFile.getId();
+            String previewUrl;
+            if (uploadedFile.getMimeType() != null && (uploadedFile.getMimeType().contains("word") ||
+                uploadedFile.getMimeType().contains("officedocument") ||
+                uploadedFile.getMimeType().contains("excel") ||
+                uploadedFile.getMimeType().contains("powerpoint"))) {
+                previewUrl = "https://docs.google.com/gview?url=" + java.net.URLEncoder.encode(fileUrl, java.nio.charset.StandardCharsets.UTF_8) + "&embedded=true";
+            } else {
+                previewUrl = "https://drive.google.com/file/d/" + uploadedFile.getId() + "/preview";
+            }
 
             return DriveFileResponse.builder()
                     .fileId(uploadedFile.getId())
@@ -85,7 +98,7 @@ public class GoogleDriveServiceImpl implements GoogleDriveService {
                     .build();
         } catch (GoogleJsonResponseException e) {
             throw new IllegalStateException("Google Drive API lỗi " + e.getStatusCode() + ": " + e.getDetails().getMessage(), e);
-        } catch (IOException | GeneralSecurityException e) {
+        } catch (GeneralSecurityException e) {
             throw new IllegalStateException("Không thể upload file lên Google Drive: " + e.getMessage(), e);
         }
     }
@@ -119,5 +132,43 @@ public class GoogleDriveServiceImpl implements GoogleDriveService {
                 .build();
 
         return new AuthorizationCodeInstalledApp(flow, receiver).authorize("user");
+    }
+
+    @Override
+    public String getFileContent(String fileId, String mimeType) {
+        if (textExtractorService == null) {
+            return "";
+        }
+        try (InputStream stream = getFileStream(fileId)) {
+            com.example.learnandquiz.entity.Material.Type type = getMaterialTypeFromMimeType(mimeType);
+            return type == null ? "" : textExtractorService.extractText(stream, type);
+        } catch (Exception e) {
+            throw new IllegalStateException("Không thể trích xuất nội dung file từ Google Drive: " + e.getMessage(), e);
+        }
+    }
+
+    private InputStream getFileStream(String fileId) {
+        try {
+            Drive drive = buildDriveService();
+            return drive.files().get(fileId).executeMediaAsInputStream();
+        } catch (IOException | GeneralSecurityException e) {
+            throw new IllegalStateException("Không thể tải file từ Google Drive: " + e.getMessage(), e);
+        }
+    }
+
+    private com.example.learnandquiz.entity.Material.Type getMaterialTypeFromMimeType(String mimeType) {
+        if (mimeType == null) {
+            return null;
+        }
+        if (mimeType.contains("pdf")) {
+            return com.example.learnandquiz.entity.Material.Type.pdf;
+        }
+        if (mimeType.contains("word") || mimeType.contains("officedocument")) {
+            return com.example.learnandquiz.entity.Material.Type.office;
+        }
+        if (mimeType.contains("text")) {
+            return com.example.learnandquiz.entity.Material.Type.text;
+        }
+        return null;
     }
 }

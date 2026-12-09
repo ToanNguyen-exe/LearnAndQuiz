@@ -1,0 +1,106 @@
+
+.navbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 1px 0 var(--border);
+}
+
+.navbar-brand a {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    letter-spacing: -0.02em;
+}
+
+.navbar-brand a::before {
+    content: '';
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 7px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.navbar-menu a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: 7px;
+    transition: all 0.15s;
+}
+
+.navbar-menu a:hover {
+    color: var(--primary);
+    background: var(--primary-bg);
+}
+
+.navbar-menu a.active {
+    color: var(--primary);
+    background: var(--primary-bg);
+    font-weight: 600;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.navbar-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.navbar-username {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.btn-logout {
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    padding: 0.4rem 0.85rem !important;
+    border-radius: 7px !important;
+    font-size: 0.85rem !important;
+    border: 1px solid var(--border) !important;
+    cursor: pointer;
+    font-weight: 500 !important;
+    transition: all 0.15s !important;
+}
+
+.btn-logout:hover {
+    color: var(--danger) !important;
+    border-color: var(--danger) !important;
+    background: #fff5f5 !important;
+}

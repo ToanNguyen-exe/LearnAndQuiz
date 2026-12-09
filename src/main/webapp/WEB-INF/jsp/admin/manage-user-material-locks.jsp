@@ -10,8 +10,10 @@
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
-
-<div class="container">
+<div class="admin-layout">
+    <%@ include file="/WEB-INF/jsp/common/sidebar.jsp" %>
+    <div class="admin-main">
+        <div class="container" style="max-width:1200px">
     <div class="page-header" style="display:flex;align-items:center;justify-content:space-between">
         <div>
             <h1>Khóa bài học</h1>
@@ -89,6 +91,7 @@
             </c:forEach>
             </tbody>
         </table>
+        </div>
     </div>
 </div>
 

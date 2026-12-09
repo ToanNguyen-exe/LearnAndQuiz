@@ -13,8 +13,10 @@
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
-<div class="container" style="max-width:720px">
-    <div class="breadcrumb">
+<div class="admin-layout">
+    <%@ include file="/WEB-INF/jsp/common/sidebar.jsp" %>
+    <div class="admin-main">
+        <div class="breadcrumb">
         <a href="/admin/dashboard">Admin</a><span class="breadcrumb-sep">›</span>
         <a href="/admin/materials">Bài học</a><span class="breadcrumb-sep">›</span><span>Tạo mới</span>
     </div>
@@ -63,16 +65,19 @@
 
                 <div class="form-group">
                     <label>Loại tài liệu *</label>
-                    <select class="form-control" disabled>
-                        <option>Tự nhận diện theo file tải lên</option>
+                    <select id="materialType" name="materialType" class="form-control" onchange="toggleMaterialInput()">
+                        <option value="auto">Tự nhận diện theo file</option>
+                        <option value="video_link">Link Video (YouTube, Vimeo...)</option>
+                        <option value="practice">Bài Tập Thực Hành</option>
+                        <option value="exercise">Bài Tập Luyện Tập</option>
                     </select>
-                    <span style="font-size:0.775rem;color:var(--text-muted)">
+                    <span style="font-size:0.775rem;color:var(--text-muted)" id="typeHint">
                         PDF, video, ảnh, văn bản, Office hoặc file khác sẽ được hệ thống tự phân loại.
                     </span>
                 </div>
             </div>
 
-            <div class="form-group">
+            <div id="fileUploadGroup" class="form-group">
                 <label>File bài học *</label>
                 <input type="file" name="file" id="fileInput" class="form-control">
                 <span style="font-size:0.775rem;color:var(--text-muted)">
@@ -81,6 +86,15 @@
                 <c:if test="${errors.fileUrl != null}">
                     <div class="error-message">${errors.fileUrl}</div>
                 </c:if>
+            </div>
+
+            <div id="videoLinkGroup" class="form-group" style="display:none">
+                <label>URL Video *</label>
+                <input type="url" name="videoUrl" id="videoUrl" class="form-control"
+                       placeholder="https://www.youtube.com/embed/... hoặc link video khác">
+                <span style="font-size:0.775rem;color:var(--text-muted)">
+                    Nhập URL embed của video (YouTube, Vimeo, v.v.)
+                </span>
             </div>
 
             <div class="form-group">
@@ -101,6 +115,7 @@
                 <a href="/admin/materials" class="btn btn-secondary">Hủy</a>
             </div>
         </form>
+        </div>
     </div>
 </div>
 
@@ -114,8 +129,14 @@ function validateForm() {
     var categoryId = document.getElementById('categoryId').value;
     if (!categoryId) errors.push('Vui lòng chọn danh mục');
 
+    var materialType = document.getElementById('materialType').value;
     var file = document.getElementById('fileInput').files[0];
-    if (!file) errors.push('Vui lòng chọn file bài học');
+    var videoUrl = document.getElementById('videoUrl').value.trim();
+    if (materialType === 'video_link') {
+        if (!videoUrl) errors.push('Vui lòng nhập URL video');
+    } else if (!file) {
+        errors.push('Vui lòng chọn file bài học');
+    }
 
     if (errors.length > 0) {
         var old = document.getElementById('js-errors');
@@ -138,13 +159,25 @@ function validateForm() {
     return true;
 }
 
-function toggleFields() {
-    var type = document.getElementById('typeSelect');
-    if (!type) return;
-    var hint = document.getElementById('fileHint');
-    if (type.value === 'pdf') hint.textContent = 'File PDF hoặc Google Drive PDF embed';
-    else if (type.value === 'video') hint.textContent = 'YouTube embed URL';
-    else hint.textContent = 'Link đến trang ngoài';
+function toggleMaterialInput() {
+    var type = document.getElementById('materialType').value;
+    var fileGroup = document.getElementById('fileUploadGroup');
+    var videoGroup = document.getElementById('videoLinkGroup');
+    var fileInput = document.getElementById('fileInput');
+    var hint = document.getElementById('typeHint');
+
+    if (type === 'video_link') {
+        fileGroup.style.display = 'none';
+        videoGroup.style.display = 'block';
+        fileInput.value = '';
+        hint.textContent = 'Bài học dạng video phát từ link.';
+    } else {
+        fileGroup.style.display = 'block';
+        videoGroup.style.display = 'none';
+        if (type === 'practice') hint.textContent = 'Bài tập thực hành có thể upload file hướng dẫn hoặc tài liệu.';
+        else if (type === 'exercise') hint.textContent = 'Bài tập luyện tập có thể upload file đề bài hoặc tài liệu.';
+        else hint.textContent = 'PDF, video, ảnh, văn bản, Office hoặc file khác sẽ được hệ thống tự phân loại.';
+    }
 }
 </script>
 

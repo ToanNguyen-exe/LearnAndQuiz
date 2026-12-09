@@ -11,8 +11,10 @@
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
-<div class="container" style="max-width:680px">
-    <div class="quiz-create-hero">
+<div class="admin-layout">
+    <%@ include file="/WEB-INF/jsp/common/sidebar.jsp" %>
+    <div class="admin-main">
+        <div class="quiz-create-hero">
         <div class="quiz-create-hero__icon">📝</div>
         <div>
             <h1>Tạo quiz mới</h1>
@@ -32,12 +34,13 @@
 
                 <div class="form-group">
                     <label class="quiz-create-label" for="title">Tiêu đề quiz <span>*</span></label>
-                    <input id="title" type="text" name="title" class="form-control" placeholder="Ví dụ: Quiz Java Core cơ bản" required>
+                    <input id="title" type="text" name="title" class="form-control" value="${not empty quiz.title ? quiz.title : title}" placeholder="Ví dụ: Quiz Java Core cơ bản" required>
+                    <c:if test="${not empty errors.title}"><div class="error-message">${errors.title}</div></c:if>
                 </div>
 
                 <div class="form-group">
                     <label class="quiz-create-label" for="description">Mô tả</label>
-                    <textarea id="description" name="description" class="form-control" rows="4" placeholder="Mô tả ngắn gọn nội dung và mục tiêu của quiz"></textarea>
+                    <textarea id="description" name="description" class="form-control" rows="4" placeholder="Mô tả ngắn gọn nội dung và mục tiêu của quiz">${not empty quiz.description ? quiz.description : description}</textarea>
                 </div>
             </div>
 
@@ -47,9 +50,10 @@
                     <select id="categoryId" name="categoryId" class="form-control" required>
                         <option value="">Chọn danh mục</option>
                         <c:forEach var="cat" items="${categories}">
-                            <option value="${cat.id}">${cat.name}</option>
+                            <option value="${cat.id}" ${(not empty categoryId && categoryId == cat.id) || (quiz.category != null && quiz.category.id == cat.id) ? 'selected' : ''}>${cat.name}</option>
                         </c:forEach>
                     </select>
+                    <c:if test="${not empty errors.categoryId}"><div class="error-message">${errors.categoryId}</div></c:if>
                 </div>
 
                 <div class="form-group">
@@ -57,7 +61,7 @@
                     <select id="materialId" name="materialId" class="form-control">
                         <option value="">Không gắn với bài cụ thể</option>
                         <c:forEach var="mat" items="${materials}">
-                            <option value="${mat.id}">${mat.category != null ? mat.category.name : 'Chưa phân loại'} - ${mat.title}</option>
+                            <option value="${mat.id}" ${(not empty materialId && materialId == mat.id) || (quiz.material != null && quiz.material.id == mat.id) ? 'selected' : ''}>${mat.category != null ? mat.category.name : 'Chưa phân loại'} - ${mat.title}</option>
                         </c:forEach>
                     </select>
                 </div>
@@ -65,26 +69,28 @@
 
             <div class="quiz-create-grid">
                 <div class="form-group">
-                    <label class="quiz-create-label" for="difficulty">Độ khó</label>
-                    <select id="difficulty" name="difficulty" class="form-control">
-                        <option value="easy" ${difficulty == 'easy' ? 'selected' : ''}>⭐ Dễ</option>
-                        <option value="medium" ${difficulty == 'medium' ? 'selected' : ''}>⚡ Trung bình</option>
-                        <option value="hard" ${difficulty == 'hard' ? 'selected' : ''}>🔥 Khó</option>
+                    <label class="quiz-create-label" for="activityType">Loại bài học</label>
+                    <select id="activityType" name="activityType" class="form-control">
+                        <option value="practice" ${(quiz.activityType == 'practice' || activityType == 'practice') ? 'selected' : ''}>🛠 Thực hành</option>
+                        <option value="exercise" ${(quiz.activityType == 'exercise' || activityType == 'exercise') ? 'selected' : ''}>✍ Bài tập</option>
+                        <option value="quiz" ${(quiz.activityType == 'quiz' || activityType == 'quiz' || empty quiz.activityType) ? 'selected' : ''}>❓ Quiz</option>
                     </select>
                 </div>
 
-                <div class="form-group quiz-time-field">
-                    <label class="quiz-create-label" for="timeLimit">Thời gian làm bài <span>*</span></label>
-                    <select id="timeLimit" name="timeLimit" class="form-control">
-                        <option value="30" ${timeLimit == 30 ? 'selected' : ''}>30 phút</option>
-                        <option value="45" ${timeLimit == 45 ? 'selected' : ''}>45 phút</option>
-                        <option value="60" ${timeLimit == 60 ? 'selected' : ''}>60 phút</option>
-                        <option value="75" ${timeLimit == 75 ? 'selected' : ''}>75 phút</option>
-                        <option value="90" ${timeLimit == 90 ? 'selected' : ''}>90 phút</option>
-                        <option value="105" ${timeLimit == 105 ? 'selected' : ''}>105 phút</option>
-                        <option value="120" ${timeLimit == 120 ? 'selected' : ''}>120 phút</option>
+                <div class="form-group">
+                    <label class="quiz-create-label" for="difficulty">Độ khó</label>
+                    <select id="difficulty" name="difficulty" class="form-control">
+                        <option value="easy" ${(quiz.difficulty == 'easy' || difficulty == 'easy') ? 'selected' : ''}>⭐ Dễ</option>
+                        <option value="medium" ${(quiz.difficulty == 'medium' || difficulty == 'medium' || empty quiz.difficulty) ? 'selected' : ''}>⚡ Trung bình</option>
+                        <option value="hard" ${(quiz.difficulty == 'hard' || difficulty == 'hard') ? 'selected' : ''}>🔥 Khó</option>
                     </select>
                 </div>
+            </div>
+
+            <div class="form-group quiz-time-field">
+                <label class="quiz-create-label" for="timeLimit">Thời gian làm bài (phút) <span>*</span></label>
+                <input type="number" id="timeLimit" name="timeLimit" class="form-control" value="${not empty quiz.timeLimit ? quiz.timeLimit : (not empty timeLimit ? timeLimit : 30)}" min="1" max="180">
+                <c:if test="${not empty errors.timeLimit}"><div class="error-message">${errors.timeLimit}</div></c:if>
             </div>
 
             <div class="quiz-create-actions">
@@ -92,6 +98,7 @@
                 <a href="/admin/quizzes" class="btn btn-secondary">Hủy</a>
             </div>
         </form>
+    </div>
     </div>
 </div>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>

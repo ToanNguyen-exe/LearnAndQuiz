@@ -21,6 +21,7 @@ public class AuthController {
 
     @GetMapping("/login")
     public String loginPage(@RequestParam(required = false) String error,
+
                             @RequestParam(required = false) String logout,
                             Model model) {
         if (error != null) model.addAttribute("error", "Sai tên đăng nhập hoặc mật khẩu!");

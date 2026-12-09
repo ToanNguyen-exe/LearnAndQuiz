@@ -30,7 +30,7 @@ public class UserServiceImpl implements UserService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         System.out.println("=== ĐANG TÌM USER: " + username + " ===");
 
-        com.example.learnandquiz.entity.User user = userRepository.findByUsername(username)
+        com.example.learnandquiz.entity.User user = userRepository.findByUsernameOrEmail(username, username)
                 .orElseThrow(() -> {
                     System.out.println("=== KHÔNG TÌM THẤY USER: " + username + " ===");
                     return new UsernameNotFoundException("Không tìm thấy: " + username);
@@ -148,4 +148,46 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
     }
 
+    @Override
+    public User updateProfile(Long userId, String fullName, String email, String currentPassword) {
+        User user = findById(userId);
+
+        // Nếu thay đổi email, bắt buộc kiểm tra mật khẩu
+        if (!user.getEmail().equals(email)) {
+            if (currentPassword == null || !passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
+                throw new IllegalArgumentException("Mật khẩu hiện tại không chính xác để thực hiện đổi email");
+            }
+            if (existsByEmail(email)) {
+                throw new IllegalArgumentException("Email đã được sử dụng");
+            }
+            user.setEmail(email);
+        }
+
+        user.setFullName(fullName);
+        return userRepository.save(user);
+    }
+
+    @Override
+    public void changePassword(Long userId, String currentPassword, String newPassword) {
+        User user = findById(userId);
+        if (!passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
+            throw new IllegalArgumentException("Mật khẩu hiện tại không chính xác");
+        }
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
+    }
+
+    @Override
+    public User updateAvatar(Long userId, String avatarUrl) {
+        User user = findById(userId);
+        user.setAvatarUrl(avatarUrl);
+        return userRepository.save(user);
+    }
+
+    @Override
+    public User updateBackground(Long userId, String backgroundUrl) {
+        User user = findById(userId);
+        user.setBackgroundUrl(backgroundUrl);
+        return userRepository.save(user);
+    }
 }

@@ -21,11 +21,19 @@
     <nav class="breadcrumb" aria-label="Điều hướng">
         <a href="/user/dashboard">Dashboard</a>
         <span class="breadcrumb-sep">›</span>
-        <a href="/learn">Tài liệu</a>
+        <a href="/learn">My courses</a>
         <span class="breadcrumb-sep">›</span>
         <a href="/learn/category/${material.category.id}">${material.category.name}</a>
         <span class="breadcrumb-sep">›</span>
-        <span>${material.title}</span>
+        <span class="current">
+            <c:choose>
+                <c:when test="${material.type == 'video' || material.type == 'video_link'}">[Video]</c:when>
+                <c:when test="${material.type == 'practice'}">[Thực hành]</c:when>
+                <c:when test="${material.type == 'exercise'}">[Luyện tập]</c:when>
+                <c:otherwise>[Bài đọc]</c:otherwise>
+            </c:choose>
+            ${material.title}
+        </span>
     </nav>
 
     <div class="reader-layout">
@@ -34,16 +42,31 @@
         <aside class="reader-sidebar" aria-label="Danh sách bài đọc">
             <div class="sidebar-header">
                 <h3>${material.category.name}</h3>
-                <p>${siblings.size()} bài học</p>
+                <p>${activities.size()} bài học</p>
             </div>
             <div class="sidebar-list">
-                <c:forEach var="sib" items="${siblings}" varStatus="st">
-                    <a href="/learn/material/${sib.id}"
-                       class="sidebar-item ${sib.id == material.id ? 'active' : ''}"
-                       title="${sib.title}">
+                <c:forEach var="act" items="${activities}" varStatus="st">
+                    <a href="${act.type == 'quiz' ? '/user/quiz/'.concat(act.id).concat('/start') : '/learn/material/'.concat(act.id)}"
+                       class="sidebar-item ${act.type != 'quiz' && act.id == material.id ? 'active' : ''} ${currentUser != null && act.progressKey != null && currentUserProgressMap[act.progressKey] ? 'completed' : ''}"
+                       title="${act.title}">
                         <span class="item-num">${st.index + 1}</span>
-                        <span class="item-title">${sib.title}</span>
-                        <span class="item-check" aria-hidden="true">✓</span>
+                        <span class="item-main">
+                            <span class="item-title">${act.title}</span>
+                            <span class="item-meta">
+                                <span class="content-badge ${act.type == 'quiz' ? 'quiz' : (act.type == 'video' || act.type == 'video_link' ? 'video' : (act.type == 'practice' ? 'practice' : (act.type == 'exercise' ? 'exercise' : 'reading')))}">
+                                    <c:choose>
+                                        <c:when test="${act.type == 'quiz'}">Quiz</c:when>
+                                        <c:when test="${act.type == 'video' || act.type == 'video_link'}">Video</c:when>
+                                        <c:when test="${act.type == 'practice'}">Thực hành</c:when>
+                                        <c:when test="${act.type == 'exercise'}">Luyện tập</c:when>
+                                        <c:otherwise>Bài đọc</c:otherwise>
+                                    </c:choose>
+                                </span>
+                                <c:if test="${currentUser != null && act.progressKey != null && currentUserProgressMap[act.progressKey]}">
+                                    <span class="status-badge">✓ Đã học</span>
+                                </c:if>
+                            </span>
+                        </span>
                     </a>
                 </c:forEach>
             </div>
@@ -52,9 +75,19 @@
         <!-- Main -->
         <main class="reader-main">
 
-            <article class="reader-card">
+            <article class="reader-card ${not empty material.content ? 'is-text-reading' : 'is-file-viewer'} type-${material.type}">
                 <div class="reader-card-header">
-                    <div class="article-kicker">Bài học · ${material.category.name}</div>
+                    <div class="article-kicker-wrap">
+                        <span class="article-kicker">
+                            <c:choose>
+                                <c:when test="${material.type == 'video' || material.type == 'video_link'}">Video bài giảng</c:when>
+                                <c:when test="${material.type == 'practice'}">Bài thực hành</c:when>
+                                <c:when test="${material.type == 'exercise'}">Bài luyện tập</c:when>
+                                <c:otherwise>Bài học</c:otherwise>
+                            </c:choose>
+                        </span>
+                        <span class="article-category">${material.category.name}</span>
+                    </div>
                     <h1 class="article-title">${material.title}</h1>
                     <c:if test="${not empty material.description}">
                         <p class="article-desc">${material.description}</p>
@@ -63,11 +96,27 @@
 
                 <div class="reader-body">
                     <c:choose>
+                        <c:when test="${not empty material.content}">
+                            <div class="article-content">
+                                <pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit;">${material.content}</pre>
+                            </div>
+                        </c:when>
+
                         <c:when test="${material.type == 'pdf'}">
-                            <iframe class="reader-frame"
-                                    src="${not empty material.previewUrl ? material.previewUrl : material.fileUrl}"
-                                    title="${material.title}">
-                            </iframe>
+                            <div class="pdf-viewer-container">
+                                <embed class="reader-frame"
+                                       src="${not empty material.previewUrl ? material.previewUrl : material.fileUrl}#toolbar=1"
+                                       type="application/pdf"
+                                       width="100%"
+                                       height="100%">
+                                </embed>
+                                <div class="pdf-actions" style="margin-top: 1rem; text-align: right;">
+                                    <small style="color: var(--text-hint); margin-right: 1rem;">Mẹo: Sử dụng chuột bôi đen để copy văn bản.</small>
+                                    <a href="${not empty material.previewUrl ? material.previewUrl : material.fileUrl}" target="_blank" class="btn btn-sm btn-secondary">
+                                        ↗ Mở toàn màn hình để copy dễ hơn
+                                    </a>
+                                </div>
+                            </div>
                         </c:when>
 
                         <c:when test="${material.type == 'video'}">
@@ -75,6 +124,17 @@
                                 <source src="${material.fileUrl}">
                                 Trình duyệt của bạn không hỗ trợ phát video này.
                             </video>
+                        </c:when>
+
+                        <c:when test="${material.type == 'video_link'}">
+                            <div class="video-embed-container">
+                                <iframe class="reader-frame"
+                                        src="${material.fileUrl}"
+                                        title="${material.title}"
+                                        allowfullscreen
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                                </iframe>
+                            </div>
                         </c:when>
 
                         <c:when test="${material.type == 'image'}">
@@ -90,12 +150,16 @@
                             </iframe>
                         </c:when>
 
-                        <c:when test="${material.type == 'office'}">
+                        <c:when test="${material.type == 'office' || material.type == 'practice' || material.type == 'exercise'}">
                             <div class="office-note">
-                                File Office được xem trực tiếp qua Google Drive. Nhấn "Mở file gốc" nếu cần tải về.
+                                File được xem trực tiếp qua Google Drive. Nhấn "Mở file gốc" nếu cần tải về.
                             </div>
+                            <c:set var="officePreviewUrl" value="${material.previewUrl}"/>
+                            <c:if test="${not empty material.driveFileId && (empty officePreviewUrl || (!officePreviewUrl.contains('gview') && !officePreviewUrl.contains('/preview')))}">
+                                <c:set var="officePreviewUrl" value="https://docs.google.com/gview?url=https://drive.google.com/uc?export=download&id=${material.driveFileId}&embedded=true"/>
+                            </c:if>
                             <iframe class="reader-frame"
-                                    src="${not empty material.previewUrl ? material.previewUrl : material.fileUrl}"
+                                    src="${not empty officePreviewUrl ? officePreviewUrl : material.fileUrl}"
                                     title="${material.title}">
                             </iframe>
                             <div class="office-actions">
@@ -119,27 +183,54 @@
                 </div>
             </article>
 
-            <c:if test="${not empty quizzes}">
-                <section class="comments-card lesson-quizzes">
+            <c:if test="${material.type == 'practice' || material.type == 'exercise'}">
+                <section class="comments-card" style="margin-bottom: 2rem; border: 1px solid var(--primary-light); background: #f8fbff;">
                     <div class="comments-header">
-                        <h2>Quiz của bài học</h2>
-                        <span>${quizzes.size()} quiz</span>
+                        <h2>📤 Nộp bài làm</h2>
+                        <c:if test="${not empty currentSubmission}">
+                            <span class="status-badge" style="background: #e8f5e9; color: #2e7d32; padding: 0.3rem 0.6rem; border-radius: 6px;">
+                                ✓ Đã nộp
+                            </span>
+                        </c:if>
                     </div>
-                    <div class="lesson-quiz-list">
-                        <c:forEach var="quiz" items="${quizzes}">
-                            <div class="lesson-quiz-item">
-                                <div>
-                                    <div class="lesson-quiz-title">${quiz.title}</div>
-                                    <div class="lesson-quiz-meta">
-                                        <span>${quiz.difficulty}</span>
-                                        <span>${quiz.timeLimit} phút</span>
-                                        <span>${quiz.questions.size()} câu hỏi</span>
-                                    </div>
-                                </div>
-                                <a href="/user/quiz/${quiz.id}/start" class="btn btn-primary btn-sm">Làm quiz</a>
-                            </div>
-                        </c:forEach>
-                    </div>
+
+                    <c:if test="${not empty success}">
+                        <div class="alert alert-success" style="margin-bottom: 1rem;">✅ ${success}</div>
+                    </c:if>
+                    <c:if test="${not empty error}">
+                        <div class="alert alert-error" style="margin-bottom: 1rem;">⚠️ ${error}</div>
+                    </c:if>
+
+                    <form action="/learn/material/${material.id}/submit" method="post" class="comment-form">
+                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                        <div style="margin-bottom: 1rem;">
+                            <label for="submissionUrl" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Link bài làm (GitHub, Google Drive, v.v.):</label>
+                            <input type="url" id="submissionUrl" name="submissionUrl" class="form-control"
+                                   placeholder="https://github.com/username/project"
+                                   value="${currentSubmission.submissionUrl}" required
+                                   style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px;">
+                        </div>
+                        <div class="comment-form-actions">
+                            <p style="font-size: 0.85rem; color: #64748b;">
+                                <c:choose>
+                                    <c:when test="${not empty currentSubmission}">
+                                        Nộp lại sẽ cập nhật link bài làm cũ. Cập nhật lúc:
+                                        <fmt:parseDate value="${currentSubmission.submittedAt}" pattern="yyyy-MM-dd'T'HH:mm:ss" var="subDate" type="both"/>
+                                        <fmt:formatDate value="${subDate}" pattern="dd/MM/yyyy HH:mm"/>
+                                    </c:when>
+                                    <c:otherwise>Hãy gửi link bài làm của bạn để admin có thể xem xét.</c:otherwise>
+                                </c:choose>
+                            </p>
+                            <button type="submit" class="btn btn-primary">${not empty currentSubmission ? 'Cập nhật bài nộp' : 'Gửi bài làm'}</button>
+                        </div>
+                    </form>
+
+                    <c:if test="${not empty currentSubmission && not empty currentSubmission.feedback}">
+                        <div style="margin-top: 1rem; padding: 0.9rem 1rem; background: #fff; border: 1px solid #dbeafe; border-radius: 8px;">
+                            <div style="font-weight: 600; margin-bottom: 0.4rem; color: #1e3a8a;">Nhận xét từ admin</div>
+                            <div style="white-space: pre-wrap; color: #334155;">${currentSubmission.feedback}</div>
+                        </div>
+                    </c:if>
                 </section>
             </c:if>
 
@@ -181,7 +272,33 @@
                 </div>
             </section>
 
-            <!-- Navigation -->
+            <!-- Quiz Section -->
+            <c:if test="${not empty quizzesForMaterial}">
+                <section class="comments-card">
+                    <div class="comments-header">
+                        <h2>📝 Quiz liên quan</h2>
+                        <span>${quizzesForMaterial.size()} quiz</span>
+                    </div>
+                    <div class="lessons-list">
+                        <c:forEach var="quiz" items="${quizzesForMaterial}">
+                            <div class="lesson-item" style="border-bottom: 1px solid #f0f1f3; padding: 0.7rem 0;">
+                                <div class="lesson-icon">📋</div>
+                                <a href="/user/quiz/${quiz.id}/start" class="lesson-name">
+                                    ${quiz.title}
+                                </a>
+                                <c:if test="${not empty quiz.difficulty}">
+                                    <span style="color:#9da3b4;font-size:0.92em;margin-left:0.7rem">Độ khó: ${quiz.difficulty}</span>
+                                </c:if>
+                                <c:if test="${not empty quiz.timeLimit}">
+                                    <span style="color:#b0b7c2;font-size:0.91em;margin-left:0.55rem">⏱ ${quiz.timeLimit} phút</span>
+                                </c:if>
+                            </div>
+                        </c:forEach>
+                    </div>
+                </section>
+            </c:if>
+
+
             <c:set var="prevMat" value="${null}"/>
             <c:set var="nextMat" value="${null}"/>
             <c:set var="currentIndex" value="0"/>

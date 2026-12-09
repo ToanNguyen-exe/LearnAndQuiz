@@ -13,7 +13,7 @@
 <div class="container">
     <div class="quiz-header">
         <h1>${quiz.title}</h1>
-        <div class="quiz-timer" id="timer">
+        <div class="quiz-timer" id="timer" style="margin-top:0.75rem;margin-bottom: 0.5rem">
             ⏱ Thời gian còn lại: <span id="time-display">${quiz.timeLimit}:00</span>
         </div>
     </div>
@@ -34,6 +34,11 @@
                 <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.75rem;font-weight:600">
                     ${question.questionType == 'single' ? 'Chọn 1 đáp án' : 'Chọn một hoặc nhiều đáp án'}
                 </div>
+                <c:if test="${question.questionType == 'multiple'}">
+                    <div style="font-size:0.72rem;color:#d97706;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:0.45rem 0.7rem;margin-bottom:0.75rem;line-height:1.45">
+                        Lưu ý: Câu hỏi này có thể có nhiều đáp án đúng, hãy chọn tất cả đáp án phù hợp.
+                    </div>
+                </c:if>
 
                 <div class="options-list">
                     <c:forEach var="option" items="${question.options}">
@@ -77,9 +82,7 @@
 
 <script src="/js/quiz-logic.js"></script>
 <script>
-    var timeLimit =
-    ${quiz.timeLimit} *
-    60;
+    var timeLimit = ${quiz.timeLimit} * 60;
     startTimer(timeLimit, document.getElementById('time-display'), document.getElementById('quiz-form'));
 </script>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>

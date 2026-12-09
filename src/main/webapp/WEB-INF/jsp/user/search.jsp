@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/learn-page.css">
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
@@ -61,25 +62,23 @@
             </div>
         </c:when>
         <c:otherwise>
-            <div class="material-list-box">
-                <c:forEach var="mat" items="${materials}" varStatus="st">
-                    <a href="/learn/material/${mat.id}" class="material-list-item">
-                        <div class="material-list-num">${st.index + 1}</div>
-                        <div class="material-list-info">
-                            <div class="material-list-title">${mat.title}</div>
-                            <div class="material-list-meta">
-                                <span class="type-badge type-${mat.type}">${mat.type}</span>
-                                <c:if test="${not empty mat.category}">
-                                    <span style="margin-left:0.5rem">${mat.category.name}</span>
-                                </c:if>
-                                <c:if test="${not empty mat.description}">
-                                    <span style="margin-left:0.5rem;color:var(--text-muted)">— ${mat.description}</span>
-                                </c:if>
-                            </div>
-                        </div>
-                        <div class="material-list-arrow">›</div>
-                    </a>
-                </c:forEach>
+            <div class="lesson-card">
+                <ul class="lessons-list">
+                    <c:forEach var="mat" items="${materials}" varStatus="st">
+                        <li class="lesson-item">
+                            <div class="lesson-icon">📄</div>
+                            <a href="/learn/material/${mat.id}" class="lesson-name">
+                                ${mat.title}
+                            </a>
+                            <c:if test="${not empty mat.category}">
+                                <span style="color:#9da3b4;font-size:0.92em;margin-left:0.7rem">${mat.category.name}</span>
+                            </c:if>
+                            <c:if test="${not empty mat.description}">
+                                <span style="color:#b0b7c2;font-size:0.91em;margin-left:0.55rem">— ${mat.description}</span>
+                            </c:if>
+                        </li>
+                    </c:forEach>
+                </ul>
             </div>
         </c:otherwise>
     </c:choose>

@@ -1,0 +1,130 @@
+.alert {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alert-error {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-info {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border: 1px solid #c7d2fe;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.difficulty-badge {
+    border-radius: 6px;
+}
+
+.difficulty-easy {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.difficulty-medium {
+    background: #fef9c3;
+    color: #ca8a04;
+}
+
+.difficulty-hard {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.role-admin {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.role-user {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.status-inactive {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.status-doing {
+    background: #fef9c3;
+    color: #ca8a04;
+}
+
+.status-submitted {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.status-timeout {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.type-pdf {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.type-video {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.type-link {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.option-badge {
+    min-width: 42px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}

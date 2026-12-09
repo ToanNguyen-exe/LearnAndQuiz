@@ -25,7 +25,7 @@
         <div class="alert alert-success">✅ ${success}</div>
     </c:if>
 
-    <div class="table-wrapper">
+    <div class="table-wrapper" style="margin-bottom:2rem">
         <table class="table">
             <thead>
             <tr>
@@ -48,6 +48,9 @@
                                 <c:choose>
                                     <c:when test="${mat.type == 'pdf'}">📄 PDF</c:when>
                                     <c:when test="${mat.type == 'video'}">🎬 Video</c:when>
+                                    <c:when test="${mat.type == 'video_link'}">📺 Video (Link)</c:when>
+                                    <c:when test="${mat.type == 'practice'}">🛠️ Thực hành</c:when>
+                                    <c:when test="${mat.type == 'exercise'}">📝 Luyện tập</c:when>
                                     <c:when test="${mat.type == 'image'}">🖼️ Ảnh</c:when>
                                     <c:when test="${mat.type == 'text'}">📝 Văn bản</c:when>
                                     <c:when test="${mat.type == 'office'}">📎 Office</c:when>

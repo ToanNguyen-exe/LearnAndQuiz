@@ -10,7 +10,9 @@ logs/
 work/
 temp/
 webapps/
+uploads/
 src/main/webapp/uploads/
+application-local.properties
 credentials-copy.json
 tokens/
 src/main/resources/credentials.json
@@ -56,3 +58,11 @@ bin/
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+
+### Log Files ###
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+### Claude Code ###
+.claude/

@@ -8,8 +8,8 @@ import java.util.List;
 
 @Repository
 public interface MaterialRepository extends JpaRepository<Material, Long> {
-    List<Material> findByCategoryIdOrderByCreatedAtAsc(Long categoryId);
-    List<Material> findAllByOrderByCategoryIdAscCreatedAtAsc();
+    List<Material> findByCategoryIdOrderBySortOrderAscCreatedAtAsc(Long categoryId);
+    List<Material> findAllByOrderByCategoryIdAscSortOrderAscCreatedAtAsc();
     List<Material> findByTitleContainingIgnoreCaseOrderByCreatedAtDesc(String keyword);
     List<Material> findByCategoryIdAndTitleContainingIgnoreCase(Long categoryId, String keyword);
 }

@@ -38,7 +38,7 @@ public class Material {
     private String thumbnailUrl;
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "ENUM('pdf','video','image','text','office','other') DEFAULT 'other'")
+    @Column(columnDefinition = "ENUM('pdf','video','video_link','image','text','office','practice','exercise','other') DEFAULT 'other'")
     @Builder.Default
     private Type type = Type.other;
 
@@ -60,6 +60,9 @@ public class Material {
     @Column(name = "code_snippet", columnDefinition = "LONGTEXT")
     private String codeSnippet;
 
+    @Column(name = "content", columnDefinition = "LONGTEXT")
+    private String content;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "uploaded_by")
     private User uploadedBy;
@@ -67,10 +70,14 @@ public class Material {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(name = "sort_order")
+    @Builder.Default
+    private Integer sortOrder = 0;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
     }
 
-    public enum Type { pdf, video, image, text, office, other }
+    public enum Type { pdf, video, video_link, image, text, office, practice, exercise, other }
 }

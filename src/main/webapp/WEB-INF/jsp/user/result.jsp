@@ -16,13 +16,13 @@
     <div class="result-hero">
         <div style="font-size:3rem;margin-bottom:0.5rem">
             <c:choose>
-                <c:when test="${result.score >= 8}">🏆</c:when>
-                <c:when test="${result.score >= 5}">👍</c:when>
+                <c:when test="${result.score >= 80}">🏆</c:when>
+                <c:when test="${result.score >= 50}">👍</c:when>
                 <c:otherwise>💪</c:otherwise>
             </c:choose>
         </div>
         <div class="result-score">${result.score}</div>
-        <div class="result-score-label">điểm / 10</div>
+        <div class="result-score-label">điểm / 100</div>
         <div class="result-stats">
             <div class="result-stat">
                 <div class="result-stat-num">${result.correctAnswers}</div>
@@ -43,8 +43,8 @@
         </div>
         <div style="margin-top:1rem;font-size:0.875rem;opacity:0.85">
             <c:choose>
-                <c:when test="${result.score >= 8}">Xuất sắc! Bạn nắm rất vững kiến thức 🎉</c:when>
-                <c:when test="${result.score >= 5}">Tốt! Tiếp tục ôn luyện để đạt điểm cao hơn 💪</c:when>
+                <c:when test="${result.score >= 80}">Xuất sắc! Bạn nắm rất vững kiến thức 🎉</c:when>
+                <c:when test="${result.score >= 50}">Tốt! Tiếp tục ôn luyện để đạt điểm cao hơn 💪</c:when>
                 <c:otherwise>Hãy ôn lại bài học và thử lại nhé! 📚</c:otherwise>
             </c:choose>
         </div>

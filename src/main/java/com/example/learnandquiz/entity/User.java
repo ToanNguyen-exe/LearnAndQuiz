@@ -36,6 +36,9 @@ public class User {
     @Builder.Default
     private String avatarUrl = "default-avatar.png";
 
+    @Column(name = "background_url", length = 255)
+    private String backgroundUrl;
+
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "ENUM('admin','user') DEFAULT 'user'")
     @Builder.Default
