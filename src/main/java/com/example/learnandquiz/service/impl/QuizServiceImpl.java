@@ -214,7 +214,6 @@ public class QuizServiceImpl implements QuizService {
                 correctCount++;
             }
 
-            // Lưu câu trả lời của user (tùy chọn, giữ nguyên logic cũ nếu cần)
             for (QuestionOption opt : question.getOptions()) {
                 if (chosenSet.contains(opt.getId())) {
                     userAnswerRepository.save(UserAnswer.builder()

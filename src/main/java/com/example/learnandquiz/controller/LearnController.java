@@ -11,6 +11,8 @@ import com.example.learnandquiz.service.MaterialService;
 import com.example.learnandquiz.service.CommentService;
 import com.example.learnandquiz.service.QuizService;
 import com.example.learnandquiz.service.UserService;
+import com.example.learnandquiz.service.UserMaterialProgressService;
+import com.example.learnandquiz.service.SubmissionService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -33,14 +35,19 @@ public class LearnController {
     private final CommentService commentService;
     private final QuizService quizService;
     private final UserService userService;
+    private final UserMaterialProgressService progressService;
+    private final SubmissionService submissionService;
 
     public LearnController(CategoryRepository categoryRepository, MaterialService materialService,
-                           CommentService commentService, QuizService quizService, UserService userService) {
+                           CommentService commentService, QuizService quizService, UserService userService,
+                           UserMaterialProgressService progressService, SubmissionService submissionService) {
         this.categoryRepository = categoryRepository;
         this.materialService = materialService;
         this.commentService = commentService;
         this.quizService = quizService;
         this.userService = userService;
+        this.progressService = progressService;
+        this.submissionService = submissionService;
     }
 
     @GetMapping
@@ -71,6 +78,11 @@ public class LearnController {
             courseMap.put("activities", activities);
             courseMap.put("materialCount", materials.size());
             courseMap.put("quizCount", quizzes.size());
+
+            if (currentUser != null) {
+                courseMap.put("progressMap", buildProgressMap(currentUser.getId(), activities));
+            }
+
             courseData.add(courseMap);
         }
 
@@ -85,6 +97,7 @@ public class LearnController {
         map.put("id", m.getId());
         map.put("title", m.getTitle());
         map.put("type", m.getType().name().toLowerCase());
+        map.put("progressKey", "material_" + m.getId());
         map.put("createdAt", m.getCreatedAt());
         map.put("sortOrder", m.getSortOrder() == null ? 0 : m.getSortOrder());
         return map;
@@ -95,6 +108,7 @@ public class LearnController {
         map.put("id", q.getId());
         map.put("title", q.getTitle());
         map.put("type", "quiz");
+        map.put("progressKey", "quiz_" + q.getId());
         map.put("createdAt", q.getCreatedAt());
         map.put("sortOrder", q.getSortOrder() == null ? 0 : q.getSortOrder());
         return map;
@@ -116,22 +130,55 @@ public class LearnController {
         return activities;
     }
 
+    private Map<String, Boolean> buildProgressMap(Long userId, List<Map<String, Object>> activities) {
+        Map<String, Boolean> progressMap = new HashMap<>();
+        for (Map<String, Object> act : activities) {
+            String key = (String) act.get("progressKey");
+            String type = (String) act.get("type");
+            Long id = (Long) act.get("id");
+            String dbType = "quiz".equals(type) ? "quiz" : "material";
+            progressMap.put(key, progressService.isCompleted(userId, dbType, id));
+        }
+        return progressMap;
+    }
+
     @GetMapping("/category/{categoryId}")
     public String categoryMaterials(@PathVariable Long categoryId,
                                     @RequestParam(required = false) String search,
                                     @AuthenticationPrincipal UserDetails userDetails,
                                     Model model) {
-        User currentUser = userService.findByUsername(userDetails.getUsername());
+        User currentUser = userDetails != null ? userService.findByUsername(userDetails.getUsername()) : null;
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy category"));
-        List<Material> materials = materialService.searchVisibleInCategory(categoryId, search, currentUser.getId());
+        List<Material> materials = currentUser != null
+                ? materialService.searchVisibleInCategory(categoryId, search, currentUser.getId())
+                : materialService.findByCategoryId(categoryId);
 
         List<Quiz> quizzesInCategory = quizService.findPublishedByCategoryId(category.getId());
+        List<Category> categories = categoryRepository.findAll();
+        Category nextCategory = null;
+        Category prevCategory = null;
+        for (int i = 0; i < categories.size(); i++) {
+            if (categories.get(i).getId().equals(categoryId)) {
+                if (i < categories.size() - 1) {
+                    nextCategory = categories.get(i + 1);
+                }
+                if (i > 0) {
+                    prevCategory = categories.get(i - 1);
+                }
+                break;
+            }
+        }
 
         List<Map<String, Object>> activities = buildSummaryActivities(materials, quizzesInCategory);
 
         model.addAttribute("category", category);
+        model.addAttribute("nextCategory", nextCategory);
+        model.addAttribute("prevCategory", prevCategory);
         model.addAttribute("materials", materials);
+        if (currentUser != null) {
+            model.addAttribute("currentUserProgressMap", buildProgressMap(currentUser.getId(), activities));
+        }
         model.addAttribute("search", search);
         model.addAttribute("allActivities", activities);
         model.addAttribute("currentUser", currentUser);
@@ -143,22 +190,16 @@ public class LearnController {
                                @AuthenticationPrincipal UserDetails userDetails,
                                Model model,
                                RedirectAttributes ra) {
-        User currentUser = userService.findByUsername(userDetails.getUsername());
+        User currentUser = userDetails != null ? userService.findByUsername(userDetails.getUsername()) : null;
         Material material = materialService.findById(id);
-        if (materialService.isLockedForUser(id, currentUser.getId())) {
+        if (currentUser != null && materialService.isLockedForUser(id, currentUser.getId())) {
             ra.addFlashAttribute("error", "Bạn không có quyền truy cập bài học này.");
             return "redirect:/learn/category/" + material.getCategory().getId();
         }
 
-        if (material.getContent() == null || material.getContent().isBlank()) {
-            try {
-                materialService.extractAndSaveContent(id);
-                material = materialService.findById(id);
-            } catch (Exception e) {
-            }
-        }
-
-        List<Material> siblings = materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId());
+        List<Material> siblings = currentUser != null
+                ? materialService.findVisibleByCategoryId(material.getCategory().getId(), currentUser.getId())
+                : materialService.findByCategoryId(material.getCategory().getId());
         List<Quiz> quizzesForMaterial = quizService.findPublishedByMaterialId(material.getId());
         List<Quiz> quizzesInCategory = quizService.findPublishedByCategoryId(material.getCategory().getId());
         List<Comment> comments = commentService.getCommentsByMaterialIdWithUser(material.getId());
@@ -169,8 +210,43 @@ public class LearnController {
 
         List<Map<String, Object>> activities = buildSummaryActivities(siblings, quizzesInCategory);
         model.addAttribute("activities", activities);
+        if (currentUser != null) {
+            model.addAttribute("currentUserProgressMap", buildProgressMap(currentUser.getId(), activities));
+            model.addAttribute("currentSubmission", submissionService.findByUserAndMaterial(currentUser.getId(), material.getId()).orElse(null));
+        }
         model.addAttribute("comments", comments);
         model.addAttribute("currentUser", currentUser);
         return "learn/learn-view";
+    }
+
+    @PostMapping("/material/{id}/submit")
+    public String submitMaterial(@PathVariable Long id,
+                                 @RequestParam String submissionUrl,
+                                 @AuthenticationPrincipal UserDetails userDetails,
+                                 RedirectAttributes ra) {
+        if (userDetails == null) {
+            ra.addFlashAttribute("error", "Vui lòng đăng nhập để nộp bài.");
+            return "redirect:/login";
+        }
+
+        Material material = materialService.findById(id);
+        if (material.getType() != Material.Type.practice && material.getType() != Material.Type.exercise) {
+            ra.addFlashAttribute("error", "Bài học này không yêu cầu nộp bài.");
+            return "redirect:/learn/material/" + id;
+        }
+
+        User currentUser = userService.findByUsername(userDetails.getUsername());
+        if (materialService.isLockedForUser(id, currentUser.getId())) {
+            ra.addFlashAttribute("error", "Bạn không có quyền nộp bài học này.");
+            return "redirect:/learn/category/" + material.getCategory().getId();
+        }
+        if (submissionUrl == null || submissionUrl.isBlank()) {
+            ra.addFlashAttribute("error", "Vui lòng nhập đường dẫn bài làm.");
+            return "redirect:/learn/material/" + id;
+        }
+
+        submissionService.submit(id, currentUser.getId(), submissionUrl);
+        ra.addFlashAttribute("success", "Đã gửi bài làm thành công.");
+        return "redirect:/learn/material/" + id;
     }
 }

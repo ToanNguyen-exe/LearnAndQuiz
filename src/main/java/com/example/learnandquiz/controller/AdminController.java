@@ -7,6 +7,7 @@ import com.example.learnandquiz.repository.CategoryRepository;
 import com.example.learnandquiz.service.GoogleDriveService;
 import com.example.learnandquiz.service.MaterialService;
 import com.example.learnandquiz.service.QuizService;
+import com.example.learnandquiz.service.SubmissionService;
 import com.example.learnandquiz.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -40,15 +41,17 @@ public class AdminController {
     private final MaterialService materialService;
     private final CategoryRepository categoryRepository;
     private final GoogleDriveService googleDriveService;
+    private final SubmissionService submissionService;
 
     public AdminController(UserService userService, QuizService quizService,
                            MaterialService materialService, CategoryRepository categoryRepository,
-                           GoogleDriveService googleDriveService) {
+                           GoogleDriveService googleDriveService, SubmissionService submissionService) {
         this.userService = userService;
         this.quizService = quizService;
         this.materialService = materialService;
         this.categoryRepository = categoryRepository;
         this.googleDriveService = googleDriveService;
+        this.submissionService = submissionService;
     }
 
     @GetMapping({"/", "/dashboard"})
@@ -113,9 +116,14 @@ public class AdminController {
     @GetMapping("/materials")
     public String manageMaterials(Model model) {
         model.addAttribute("materials", materialService.findAll());
+        return "admin/manage-materials";
+    }
+
+    @GetMapping("/reorder")
+    public String reorderPage(Model model) {
         model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("categoryActivities", buildAdminCategoryActivities());
-        return "admin/manage-materials";
+        return "admin/reorder-activities";
     }
 
     @GetMapping("/materials/create")
@@ -295,7 +303,7 @@ public class AdminController {
             }
         }
         ra.addFlashAttribute("success", "Đã cập nhật thứ tự bài học và quiz!");
-        return "redirect:/admin/materials";
+        return "redirect:/admin/reorder";
     }
 
 
@@ -602,6 +610,21 @@ public class AdminController {
         return "admin/manage-results";
     }
 
+    @GetMapping("/submissions")
+    public String viewSubmissions(Model model) {
+        model.addAttribute("submissions", submissionService.findAll());
+        return "admin/manage-submissions";
+    }
+
+    @PostMapping("/submissions/{id}/evaluate")
+    public String evaluateSubmission(@PathVariable Long id,
+                                     @RequestParam(required = false) String feedback,
+                                     RedirectAttributes ra) {
+        submissionService.evaluate(id, feedback);
+        ra.addFlashAttribute("success", "Đã lưu đánh giá bài nộp.");
+        return "redirect:/admin/submissions";
+    }
+
     private void applyDriveFile(Material material, MultipartFile file) throws Exception {
         DriveFileResponse uploadedFile = googleDriveService.uploadFile(file);
         material.setFileUrl(uploadedFile.getFileUrl());
@@ -671,7 +694,7 @@ public class AdminController {
                 map.put("id", m.getId());
                 map.put("key", "material:" + m.getId());
                 map.put("title", m.getTitle());
-                map.put("type", "material");
+                map.put("type", m.getType().name().toLowerCase());
                 map.put("sortOrder", m.getSortOrder());
                 activities.add(map);
             }

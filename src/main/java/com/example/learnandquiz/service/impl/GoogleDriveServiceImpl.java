@@ -78,8 +78,16 @@ public class GoogleDriveServiceImpl implements GoogleDriveService {
                 }
             }
 
-            String previewUrl = "https://drive.google.com/file/d/" + uploadedFile.getId() + "/preview";
-            String fileUrl = "https://drive.google.com/uc?id=" + uploadedFile.getId();
+            String fileUrl = "https://drive.google.com/uc?export=download&id=" + uploadedFile.getId();
+            String previewUrl;
+            if (uploadedFile.getMimeType() != null && (uploadedFile.getMimeType().contains("word") ||
+                uploadedFile.getMimeType().contains("officedocument") ||
+                uploadedFile.getMimeType().contains("excel") ||
+                uploadedFile.getMimeType().contains("powerpoint"))) {
+                previewUrl = "https://docs.google.com/gview?url=" + java.net.URLEncoder.encode(fileUrl, java.nio.charset.StandardCharsets.UTF_8) + "&embedded=true";
+            } else {
+                previewUrl = "https://drive.google.com/file/d/" + uploadedFile.getId() + "/preview";
+            }
 
             return DriveFileResponse.builder()
                     .fileId(uploadedFile.getId())

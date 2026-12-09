@@ -18,7 +18,6 @@
     <header class="module-header">
         <div class="module-title-wrap">
             <h1 class="module-title">${category.name}</h1>
-            <a href="#" class="next-module-link">Tiếp theo ▶</a>
         </div>
     </header>
 
@@ -33,23 +32,51 @@
                         <c:if test="${activity.type == 'video' || activity.type == 'video_link'}">
                             <i class="fas fa-film text-xl"></i>
                         </c:if>
-                        <c:if test="${activity.type != 'quiz' && activity.type != 'video' && activity.type != 'video_link'}">
+                        <c:if test="${activity.type == 'practice'}">
+                            <i class="fas fa-screwdriver-wrench text-xl"></i>
+                        </c:if>
+                        <c:if test="${activity.type == 'exercise'}">
+                            <i class="fas fa-pen-to-square text-xl"></i>
+                        </c:if>
+                        <c:if test="${activity.type != 'quiz' && activity.type != 'video' && activity.type != 'video_link' && activity.type != 'practice' && activity.type != 'exercise'}">
                             <i class="fas fa-file-lines text-xl"></i>
                         </c:if>
                     </div>
                     <a href="${activity.type == 'quiz' ? '/user/quiz/'.concat(activity.id).concat('/start') : '/learn/material/'.concat(activity.id)}" class="lesson-name">
                         <c:if test="${activity.type == 'quiz'}">[Quiz] </c:if>
                         <c:if test="${activity.type == 'video' || activity.type == 'video_link'}">[Video] </c:if>
-                        <c:if test="${activity.type != 'quiz' && activity.type != 'video' && activity.type != 'video_link'}">[Bài đọc] </c:if>${activity.title}
+                        <c:if test="${activity.type == 'practice'}">[Thực hành] </c:if>
+                        <c:if test="${activity.type == 'exercise'}">[Luyện tập] </c:if>
+                        <c:if test="${activity.type != 'quiz' && activity.type != 'video' && activity.type != 'video_link' && activity.type != 'practice' && activity.type != 'exercise'}">[Bài đọc] </c:if>${activity.title}
                     </a>
-                    <input type="checkbox" class="lesson-checkbox" data-id="${activity.id}" data-type="${activity.type}">
+                    <input type="checkbox" class="lesson-checkbox" data-progress-key="${activity.progressKey}">
                 </li>
             </c:forEach>
         </ul>
     </main>
 
     <div class="module-footer">
-        <a href="/learn" class="back-all-btn">← Tất cả chuyên mục</a>
+        <div class="footer-nav">
+            <c:choose>
+                <c:when test="${not empty prevCategory}">
+                    <a href="/learn/category/${prevCategory.id}" class="nav-btn prev-btn">◀ Bài trước</a>
+                </c:when>
+                <c:otherwise>
+                    <div class="nav-btn disabled">◀ Bài trước</div>
+                </c:otherwise>
+            </c:choose>
+
+            <a href="/learn" class="back-all-btn">Tất cả chuyên mục</a>
+
+            <c:choose>
+                <c:when test="${not empty nextCategory}">
+                    <a href="/learn/category/${nextCategory.id}" class="nav-btn next-btn">Bài tiếp theo ▶</a>
+                </c:when>
+                <c:otherwise>
+                    <div class="nav-btn disabled">Bài tiếp theo ▶</div>
+                </c:otherwise>
+            </c:choose>
+        </div>
     </div>
 </div>
 
@@ -57,25 +84,22 @@
     document.addEventListener('DOMContentLoaded', () => {
         const categoryId = '${category.id}';
         const checkboxes = document.querySelectorAll('.lesson-checkbox');
-        const storageKey = `progress_cat_${categoryId}`;
+        const storageKey = `course_progress_${categoryId}`;
 
         // Load progress
         const savedProgress = JSON.parse(localStorage.getItem(storageKey) || '{}');
         checkboxes.forEach(cb => {
-            const id = cb.dataset.id;
-            const type = cb.dataset.type;
-            const key = `${type}_${id}`;
-            if (savedProgress[key]) {
+            const progressKey = cb.dataset.progressKey;
+            if (savedProgress[progressKey]) {
                 cb.checked = true;
             }
 
-            // Save on change
             cb.addEventListener('change', (e) => {
                 const progress = JSON.parse(localStorage.getItem(storageKey) || '{}');
                 if (e.target.checked) {
-                    progress[key] = true;
+                    progress[progressKey] = true;
                 } else {
-                    delete progress[key];
+                    delete progress[progressKey];
                 }
                 localStorage.setItem(storageKey, JSON.stringify(progress));
             });

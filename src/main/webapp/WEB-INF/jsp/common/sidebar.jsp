@@ -17,10 +17,16 @@
     <a href="/admin/materials" class="admin-sidebar-item ${requestURI.startsWith('/admin/materials') ? 'active' : ''}">
         <span class="admin-sidebar-icon">📚</span> Bài học
     </a>
+    <a href="/admin/reorder" class="admin-sidebar-item ${requestURI.startsWith('/admin/reorder') ? 'active' : ''}">
+        <span class="admin-sidebar-icon">↕️</span> Sắp xếp bài học
+    </a>
     <a href="/admin/quizzes" class="admin-sidebar-item ${requestURI.startsWith('/admin/quizzes') ? 'active' : ''}">
         <span class="admin-sidebar-icon">🧠</span> Quiz
     </a>
     <a href="/admin/results" class="admin-sidebar-item ${requestURI.startsWith('/admin/results') ? 'active' : ''}">
         <span class="admin-sidebar-icon">📈</span> Kết quả
+    </a>
+    <a href="/admin/submissions" class="admin-sidebar-item ${requestURI.startsWith('/admin/submissions') ? 'active' : ''}">
+        <span class="admin-sidebar-icon">📨</span> Bài nộp
     </a>
 </aside>

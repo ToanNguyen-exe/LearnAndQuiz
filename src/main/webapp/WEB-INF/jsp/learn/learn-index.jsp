@@ -356,6 +356,7 @@
                     id: ${activity.id},
                     type: "${activity.type}",
                     title: "${activity.title}",
+                    progressKey: "${activity.progressKey}",
                     url: "${activity.type == 'quiz' ? '/user/quiz/'.concat(activity.id).concat('/start') : '/learn/material/'.concat(activity.id)}"
                 }<c:if test="${!actStatus.last}">,</c:if>
                 </c:forEach>
@@ -386,10 +387,21 @@
             const right = document.createElement('div');
             right.className = 'module-right';
 
+            const savedProgress = JSON.parse(localStorage.getItem(storagePrefix + course.id) || '{}');
+
+            // Count progress based on current activities list to avoid duplicates or old keys
+            const currentActivityKeys = new Set(course.activities.map(act => act.progressKey));
+            let completedCount = 0;
+            Object.keys(savedProgress).forEach(key => {
+                if (currentActivityKeys.has(key)) {
+                    completedCount++;
+                }
+            });
+
             const stats = [
                 { label: 'Pages', value: course.materialCount },
                 { label: 'Quizzes', value: course.quizCount },
-                { label: 'Progress', value: '0 / ' + course.activities.length }
+                { label: 'Progress', value: completedCount + ' / ' + course.activities.length }
             ];
 
             stats.forEach(stat => {
@@ -449,6 +461,12 @@
             } else if (activity.type === 'video' || activity.type === 'video_link') {
                 iconHtml = '<i class="fas fa-film text-xl"></i>';
                 prefix = '[Video] ';
+            } else if (activity.type === 'practice') {
+                iconHtml = '<i class="fas fa-screwdriver-wrench text-xl"></i>';
+                prefix = '[Thực hành] ';
+            } else if (activity.type === 'exercise') {
+                iconHtml = '<i class="fas fa-pen-to-square text-xl"></i>';
+                prefix = '[Luyện tập] ';
             }
             icon.innerHTML = iconHtml;
 
@@ -460,16 +478,17 @@
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
             checkbox.className = 'lesson-checkbox';
-            checkbox.checked = savedProgress[activity.type + '_' + activity.id] || false;
+            const progressKey = activity.progressKey;
+            checkbox.checked = savedProgress[progressKey] || false;
             checkbox.addEventListener('click', (e) => {
                 e.stopPropagation();
             });
             checkbox.addEventListener('change', (e) => {
                 const progress = JSON.parse(localStorage.getItem(storageKey) || '{}');
                 if (e.target.checked) {
-                    progress[activity.type + '_' + activity.id] = true;
+                    progress[progressKey] = true;
                 } else {
-                    delete progress[activity.type + '_' + activity.id];
+                    delete progress[progressKey];
                 }
                 localStorage.setItem(storageKey, JSON.stringify(progress));
             });

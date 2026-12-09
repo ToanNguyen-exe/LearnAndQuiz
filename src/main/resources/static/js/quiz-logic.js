@@ -1,8 +1,3 @@
-module.exports = {
-    content: ["./src/main/resources/templates/**/*.{html,js}"],
-    plugins: [require("daisyui")],
-}
-
 function startTimer(duration, display, form) {
     let remaining = duration;
 

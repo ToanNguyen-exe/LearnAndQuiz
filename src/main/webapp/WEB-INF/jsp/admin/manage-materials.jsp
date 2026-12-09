@@ -10,14 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-    <style>
-        .sortable-ghost { opacity: 0.4; background: var(--primary-light) !important; }
-        .drag-handle { cursor: grab; color: var(--text-hint); padding-right: 0.5rem; }
-        .drag-handle:active { cursor: grabbing; }
-        .category-group { margin-bottom: 2.5rem; background: white; border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); }
-        .category-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--primary); display: flex; align-items: center; justify-content: space-between; }
-    </style>
 </head>
 <body>
 <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
@@ -38,7 +30,6 @@
             <thead>
             <tr>
                 <th>#</th>
-                <th>Thứ tự</th>
                 <th>Tiêu đề</th>
                 <th>Danh mục</th>
                 <th>Loại</th>
@@ -49,14 +40,6 @@
             <c:forEach var="mat" items="${materials}" varStatus="st">
                 <tr>
                     <td>${st.index + 1}</td>
-                    <td>
-                        <form action="/admin/materials/${mat.id}/sort-order" method="post" style="display:flex;align-items:center;gap:0.4rem;margin:0">
-                            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-                            <input type="number" name="sortOrder" value="${mat.sortOrder != null ? mat.sortOrder : 0}" min="0"
-                                   style="width:70px;padding:0.3rem 0.45rem;border:1px solid var(--border);border-radius:6px">
-                            <button type="submit" class="btn btn-sm btn-secondary">Lưu</button>
-                        </form>
-                    </td>
                     <td><strong>${mat.title}</strong><br><span
                             style="font-size:0.775rem;color:var(--text-muted)">${mat.description}</span></td>
                     <td>${mat.category != null ? mat.category.name : '—'}</td>
@@ -89,36 +72,6 @@
             </tbody>
         </table>
     </div>
-
-    <c:forEach var="category" items="${categoryActivities}">
-        <section class="category-group">
-            <div class="category-title">
-                <span>${category.name}</span>
-                <button type="submit" form="sortForm-${category.id}" class="btn btn-sm btn-primary">Lưu thứ tự</button>
-            </div>
-            <form id="sortForm-${category.id}" action="/admin/activities/reorder" method="post">
-                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-                <table class="table">
-                    <tbody class="sortable-list">
-                    <c:forEach var="activity" items="${category.activities}" varStatus="st">
-                        <tr>
-                            <td style="width:64px"><span class="drag-handle">☰</span>${st.index + 1}</td>
-                            <td>
-                                <input type="hidden" name="activityKeys" value="${activity.key}">
-                                <strong>${activity.title}</strong>
-                            </td>
-                            <td style="width:140px">
-                                <span class="badge ${activity.type == 'quiz' ? 'role-admin' : 'role-user'}">
-                                    ${activity.type == 'quiz' ? 'Quiz' : 'Bài học'}
-                                </span>
-                            </td>
-                        </tr>
-                    </c:forEach>
-                    </tbody>
-                </table>
-            </form>
-        </section>
-    </c:forEach>
     </main>
 </div>
 <%@ include file="/WEB-INF/jsp/common/footer.jsp" %>
@@ -148,14 +101,6 @@
         document.getElementById('deleteForm').action = '/admin/materials/' + id + '/delete';
         document.getElementById('deleteModal').style.display = 'flex';
     }
-
-    document.querySelectorAll('.sortable-list').forEach(function(list) {
-        Sortable.create(list, {
-            handle: '.drag-handle',
-            animation: 150,
-            ghostClass: 'sortable-ghost'
-        });
-    });
 </script>
 </body>
 </html>
