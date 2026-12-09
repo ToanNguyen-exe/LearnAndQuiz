@@ -3,7 +3,7 @@
 Trước đây `src/test` trống — 4.090 dòng Java không có test nào. Mọi lần nâng cấp
 dependency (PR #4, #5) đều phải test tay bằng `curl` trên MySQL thật.
 
-Giờ có **45 test**, chạy trong ~16 giây, **không cần database**.
+Giờ có **70 test**, chạy trong ~35 giây, **không cần MySQL thật** cho phần lớn.
 
 ## Chạy
 
@@ -25,9 +25,29 @@ src/test/java/com/example/learnandquiz/
 │   ├── SubmissionServiceTest.java            7 test  (Mockito, không DB)
 │   ├── QuizServiceTest.java                 22 test  (Mockito, không DB)
 │   └── UserMaterialProgressServiceTest.java  4 test  (Mockito, không DB)
+├── repository/
+│   ├── QuizRepositoryTest.java               8 test  (@DataJpaTest + H2)
+│   ├── ResultRepositoryTest.java             7 test  (@DataJpaTest + H2)
+│   └── UserMaterialProgressRepositoryTest.java 10 test (@DataJpaTest + H2)
 └── web/
     └── SecurityAuthorizationTest.java       12 test  (MockMvc + Spring Security)
+
+src/test/resources/application-test.properties   # H2 MODE=MySQL
 ```
+
+### Test repository — `@DataJpaTest` + H2
+
+Trước đây các query JPQL tự viết **chưa từng được chạy thử**. Lỗi JPQL chỉ lộ ra
+khi thực thi, nên đây là vùng rủi ro cao nhất.
+
+H2 chạy ở `MODE=MySQL` trong bộ nhớ (`application-test.properties`), không cần
+Docker hay MySQL cài sẵn — ai clone repo cũng chạy test được.
+
+| File | Nội dung |
+|---|---|
+| `QuizRepositoryTest` | `findAllPublished` loại draft · `findPublishedByMaterialId` lọc đúng · `findPublishedByCategoryId` sắp xếp `sortOrder` tăng và không lẫn category khác · `findByIdWithCategoryAndMaterial` **fetch được quan hệ LAZY** sau `em.clear()` · `findByStatus` · `deleteByMaterialId` chỉ xoá đúng material · quiz không có category vẫn lưu |
+| `ResultRepositoryTest` | `getQuizStats` gom nhóm: count/avg/max/min · rỗng khi chưa có kết quả · sắp xếp theo title · `getUserStats` gom theo user · `getUserQuizStats` **chỉ tính lượt của user được chỉ định** · `findBySessionId` |
+| `UserMaterialProgressRepositoryTest` | **unique constraint `(user_id, activity_type, activity_id)` chặn trùng** · cùng `activityId` khác `type` là 2 bản ghi riêng · `@PrePersist` set `completed_at` khi `true` và để `NULL` khi `false` · `@PreUpdate` set khi `false→true` và **xoá về NULL** khi `true→false` · tiến độ user khác không lẫn sang |
 
 ### `QuizServiceTest` — chấm điểm và validate publish
 
@@ -133,20 +153,32 @@ Bỏ check "câu chọn-1 nhưng có nhiều đáp án đúng":
   publishQuiz() > cau chon 1 ma co 2 dap an dung -> tu choi  FAILED
 ```
 
+### Phá query repository
+
+Ba hướng, cả ba đều bị bắt:
+
+| Phá gì | Test fail |
+|---|---|
+| Bỏ `AND q.status = 'published'` khỏi `findPublishedByCategoryId` | `findPublishedByCategoryId loc dung category, sap xep sortOrder tang dan` |
+| Đổi `ORDER BY q.sortOrder ASC` → `DESC` | `findPublishedByCategoryId loc dung category, sap xep sortOrder tang dan` |
+| Bỏ `@UniqueConstraint` khỏi `UserMaterialProgress` | `unique constraint: khong the tao 2 ban ghi trung (user,type,id)` |
+
+Mỗi lần đều `git checkout` hoàn tác, xác nhận `git diff src/main/java` rỗng.
+
 ## Giới hạn hiện tại
 
 Test này **không** thay thế được integration test đầy đủ:
 
-- **Không chạm database thật.** Chưa test được mapping JPA, unique constraint
-  `(user_id, activity_type, activity_id)`, hay hành vi `@PrePersist` thật.
-  Toàn bộ `QuizServiceTest` chạy trên `Quiz` dựng tay, không qua Hibernate.
+- **Repository chỉ test trên H2**, không phải MySQL thật. H2 `MODE=MySQL` hiểu
+  phần lớn cú pháp, nhưng chưa kiểm chứng: `ENUM(...)` thật của MySQL,
+  collation `utf8mb4_unicode_ci`, index/optimizer, hay native query MySQL-specific.
 - **Không test luồng đăng ký/đăng nhập end-to-end.** `AuthController` được
   load nhưng `UserService` là mock.
 - **Không test upload file** (Google Drive, PDFBox, POI).
-- **Không test repository** — các query như `findPublishedByCategoryId`,
-  `getQuizStats()` (native query) chưa được kiểm chứng.
+- **Không test `MaterialLock`, `Comment`, `Material`, `QuizSession` repository**.
 - **Không test controller quiz** (`UserController` `/user/quiz/{id}/start`,
   `/user/quiz/submit`) ở tầng HTTP — mới test service.
 
-Bước tiếp theo nên làm: `@DataJpaTest` với H2 hoặc Testcontainers cho các
-repository, và `@SpringBootTest` với MockMvc cho luồng auth + quiz.
+Bước tiếp theo nên làm: Testcontainers với MySQL thật cho repository (để kiểm
+chứng `ENUM(...)`, collation, và optimizer), và `@SpringBootTest` + MockMvc cho
+luồng auth + quiz end-to-end.
