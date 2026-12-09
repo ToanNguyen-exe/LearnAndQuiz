@@ -1,0 +1,8 @@
+# Copy file nay thanh application-local.properties roi dien gia tri that.
+# application-local.properties da nam trong .gitignore -> khong bi commit.
+#
+# Chay: ./gradlew bootRun    (tu dong doc file local qua spring.config.import)
+
+spring.datasource.url=jdbc:mysql://localhost:3306/quiz_online?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+spring.datasource.username=root
+spring.datasource.password=YOUR_PASSWORD_HERE

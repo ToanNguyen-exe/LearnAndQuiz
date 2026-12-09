@@ -10,7 +10,9 @@ logs/
 work/
 temp/
 webapps/
+uploads/
 src/main/webapp/uploads/
+application-local.properties
 credentials-copy.json
 tokens/
 src/main/resources/credentials.json
