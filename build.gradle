@@ -73,3 +73,14 @@ dependencies {
 
     providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
 }
+
+// Gradle mac dinh dung JUnit 4 neu khong khai bao — can dong nay de
+// Gradle chay test JUnit 5 (Jupiter). Thieu no thi `gradlew test` bao
+// BUILD SUCCESSFUL nhung KHONG chay test nao (build/test-results rong).
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+}
