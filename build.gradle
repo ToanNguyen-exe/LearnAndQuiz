@@ -13,6 +13,28 @@ repositories {
     mavenCentral()
 }
 
+// Vá CVE: Spring Boot 3.2.5 đã hết hỗ trợ nên BOM vẫn kéo bản cũ.
+//
+// io.spring.dependency-management quản lý version qua PROPERTY của BOM,
+// không phải qua resolutionStrategy.force — dùng force sẽ bị BOM ghi đè
+// (đã thử và xác nhận: version vẫn là 10.1.20/6.1.6/...).
+// Nên phải override đúng tên property mà spring-boot-dependencies khai báo.
+ext {
+    // 38 CVE ở 10.1.20; 10.1.62 là bản vá mới nhất dòng 10.1
+    // (CVE-2025-55668 session fixation, CVE-2026-41853 multipart smuggling,
+    //  CVE-2026-43515 security constraints, ...)
+    set('tomcat.version', '10.1.62')
+    // 6.2.19 là bản vá mới nhất dòng 6.2 — nhảy từ 6.1.6 lên 6.2 vì các CVE
+    // XSS qua JSP form tags / path traversal chỉ được vá ở 6.2.x
+    set('spring-framework.version', '6.2.19')
+    // CVE-2024-38827 authorization bypass
+    set('spring-security.version', '6.2.8')
+    // 12 CVE ở 2.15.4 (CVE-2026-54512 polymorphic type bypass, ...)
+    set('jackson-bom.version', '2.21.9')
+}
+
+// POI không nằm trong BOM Spring Boot nên khai báo trực tiếp ở dependencies.
+
 dependencies {
     // spring core
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -43,7 +65,7 @@ dependencies {
 
     // document processing
     implementation 'org.apache.pdfbox:pdfbox:2.0.31'
-    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+    implementation 'org.apache.poi:poi-ooxml:5.4.1'
 
     // test
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
