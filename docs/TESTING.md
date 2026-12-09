@@ -3,7 +3,7 @@
 Trước đây `src/test` trống — 4.090 dòng Java không có test nào. Mọi lần nâng cấp
 dependency (PR #4, #5) đều phải test tay bằng `curl` trên MySQL thật.
 
-Giờ có **23 test**, chạy trong ~16 giây, **không cần database**.
+Giờ có **45 test**, chạy trong ~16 giây, **không cần database**.
 
 ## Chạy
 
@@ -23,10 +23,23 @@ Gradle mặc định dùng JUnit 4 và báo `BUILD SUCCESSFUL` mà **không ch�
 src/test/java/com/example/learnandquiz/
 ├── service/
 │   ├── SubmissionServiceTest.java            7 test  (Mockito, không DB)
+│   ├── QuizServiceTest.java                 22 test  (Mockito, không DB)
 │   └── UserMaterialProgressServiceTest.java  4 test  (Mockito, không DB)
 └── web/
     └── SecurityAuthorizationTest.java       12 test  (MockMvc + Spring Security)
 ```
+
+### `QuizServiceTest` — chấm điểm và validate publish
+
+Phần lớn nhất của ứng dụng, trước đây không có test nào.
+
+| Nhóm | Test |
+|---|---|
+| **Chấm điểm** | đúng hết → 100 · sai hết → 0 · 1/3 → **33.33** (làm tròn `HALF_UP`) · không trả lời → 0 · quiz rỗng → 0, **không chia cho 0** |
+| **Nhiều đáp án** | chọn đủ mới tính đúng · thiếu 1 → sai · chọn thêm đáp án sai → sai |
+| **Cờ `UserAnswer.isCorrect`** | chọn thiếu → `false` · chọn thừa → `false` · chọn đủ → `true` |
+| **Session** | session của user khác → `IllegalArgumentException`, không lưu gì · nộp lần 2 trả kết quả cũ, **không chấm lại** · nộp set `status=submitted` + `endedAt` |
+| **Publish** | không có câu hỏi → từ chối · câu hỏi < 2 đáp án → từ chối · không có đáp án đúng → từ chối · chọn-1 mà 2 đáp án đúng → từ chối · nhiều đáp án 2 cái đúng → hợp lệ |
 
 ### `SubmissionServiceTest` — luồng nộp bài
 
@@ -85,17 +98,55 @@ Lớp 2 vẫn chặn user thường.
 
 Cả hai lần đều hoàn tác code, xác nhận `git status` sạch và `.bak` không sót.
 
+### Phá logic chấm điểm quiz
+
+Đổi `correctSetEquals` từ so-sánh-tập-hợp sang "chỉ cần trùng 1 đáp án":
+
+```java
+// gốc
+return !chosen.isEmpty() && chosen.equals(correct);
+// phá
+return chosen.stream().anyMatch(correct::contains);
+```
+
+**Lần đầu thử: 0 fail** — phát hiện lỗ hổng trong chính bộ test. Lý do: điểm số
+dùng `.equals()` inline (dòng 213), còn `correctSetEquals` chỉ dùng cho cờ
+`UserAnswer.isCorrect`. Test cũ chỉ kiểm tra **điểm số**, không kiểm tra cờ
+từng đáp án.
+
+Đã thêm 3 test phủ đúng chỗ đó (`partialMultipleChoiceMarksAnswersIncorrect`,
+`extraWrongOptionMarksAnswersIncorrect`, `fullCorrectMarksAllAnswersCorrect`).
+Phá lại:
+
+```
+22 tests completed, 2 failed
+  chon thieu dap an dung: UserAnswer phai danh isCorrect=false  FAILED
+  chon them dap an sai: UserAnswer phai danh isCorrect=false    FAILED
+```
+
+### Phá validate publish
+
+Bỏ check "câu chọn-1 nhưng có nhiều đáp án đúng":
+
+```
+19 tests completed, 1 failed
+  publishQuiz() > cau chon 1 ma co 2 dap an dung -> tu choi  FAILED
+```
+
 ## Giới hạn hiện tại
 
 Test này **không** thay thế được integration test đầy đủ:
 
 - **Không chạm database thật.** Chưa test được mapping JPA, unique constraint
   `(user_id, activity_type, activity_id)`, hay hành vi `@PrePersist` thật.
+  Toàn bộ `QuizServiceTest` chạy trên `Quiz` dựng tay, không qua Hibernate.
 - **Không test luồng đăng ký/đăng nhập end-to-end.** `AuthController` được
   load nhưng `UserService` là mock.
 - **Không test upload file** (Google Drive, PDFBox, POI).
-- **Không test quiz** (`QuizService`, `QuizSession`, `UserAnswer`) — phần lớn
-  nhất của ứng dụng vẫn chưa có test.
+- **Không test repository** — các query như `findPublishedByCategoryId`,
+  `getQuizStats()` (native query) chưa được kiểm chứng.
+- **Không test controller quiz** (`UserController` `/user/quiz/{id}/start`,
+  `/user/quiz/submit`) ở tầng HTTP — mới test service.
 
 Bước tiếp theo nên làm: `@DataJpaTest` với H2 hoặc Testcontainers cho các
 repository, và `@SpringBootTest` với MockMvc cho luồng auth + quiz.
