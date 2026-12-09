@@ -49,7 +49,7 @@
                         <c:if test="${activity.type == 'exercise'}">[Luyện tập] </c:if>
                         <c:if test="${activity.type != 'quiz' && activity.type != 'video' && activity.type != 'video_link' && activity.type != 'practice' && activity.type != 'exercise'}">[Bài đọc] </c:if>${activity.title}
                     </a>
-                    <input type="checkbox" class="lesson-checkbox" data-progress-key="${activity.progressKey}">
+                    <input type="checkbox" class="lesson-checkbox" data-progress-key="${activity.progressKey}" data-activity-type="${activity.type == 'quiz' ? 'quiz' : 'material'}" data-activity-id="${activity.id}" ${currentUserProgressMap[activity.progressKey] ? 'checked' : ''}>
                 </li>
             </c:forEach>
         </ul>
@@ -82,26 +82,38 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const categoryId = '${category.id}';
         const checkboxes = document.querySelectorAll('.lesson-checkbox');
-        const storageKey = `course_progress_${categoryId}`;
+        const csrfToken = document.querySelector('meta[name="_csrf"]')?.content || '';
+        const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content || 'X-CSRF-TOKEN';
 
-        // Load progress
-        const savedProgress = JSON.parse(localStorage.getItem(storageKey) || '{}');
         checkboxes.forEach(cb => {
-            const progressKey = cb.dataset.progressKey;
-            if (savedProgress[progressKey]) {
-                cb.checked = true;
-            }
+            cb.addEventListener('change', () => {
+                const body = new URLSearchParams({
+                    activityType: cb.dataset.activityType,
+                    activityId: cb.dataset.activityId,
+                    completed: cb.checked ? 'true' : 'false'
+                });
 
-            cb.addEventListener('change', (e) => {
-                const progress = JSON.parse(localStorage.getItem(storageKey) || '{}');
-                if (e.target.checked) {
-                    progress[progressKey] = true;
-                } else {
-                    delete progress[progressKey];
-                }
-                localStorage.setItem(storageKey, JSON.stringify(progress));
+                fetch('/learn/progress', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                        [csrfHeader]: csrfToken
+                    },
+                    body: body.toString()
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.success) {
+                        cb.checked = !cb.checked;
+                        console.warn('Khong luu duoc tien do:', data.error);
+                    }
+                })
+                .catch(err => {
+                    cb.checked = !cb.checked;
+                    console.error('Loi luu tien do:', err);
+                });
             });
         });
     });

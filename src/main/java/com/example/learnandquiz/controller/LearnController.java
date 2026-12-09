@@ -18,6 +18,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDateTime;
@@ -217,6 +218,30 @@ public class LearnController {
         model.addAttribute("comments", comments);
         model.addAttribute("currentUser", currentUser);
         return "learn/learn-view";
+    }
+
+    @PostMapping("/progress")
+    @ResponseBody
+    public Map<String, Object> updateProgress(@RequestParam String activityType,
+                                              @RequestParam Long activityId,
+                                              @RequestParam(defaultValue = "true") boolean completed,
+                                              @AuthenticationPrincipal UserDetails userDetails) {
+        Map<String, Object> result = new HashMap<>();
+        if (userDetails == null) {
+            result.put("success", false);
+            result.put("error", "Chua dang nhap");
+            return result;
+        }
+        if (!"quiz".equals(activityType) && !"material".equals(activityType)) {
+            result.put("success", false);
+            result.put("error", "activityType khong hop le");
+            return result;
+        }
+        User currentUser = userService.findByUsername(userDetails.getUsername());
+        boolean state = progressService.updateProgress(currentUser.getId(), activityType, activityId, completed);
+        result.put("success", true);
+        result.put("completed", state);
+        return result;
     }
 
     @PostMapping("/material/{id}/submit")
